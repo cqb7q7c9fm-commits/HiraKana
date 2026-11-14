@@ -6,6 +6,7 @@
 /*
  * Cosmic palette (the app is dark-only: <html> never gets the `dark` class, so `.dark` mirrors `:root`).
  * Source: existing repo literals — #0a0e1a / #0f1529 (the old bg-cosmic gradient) and Tailwind purple-600 / purple-400.
+ * --success is Tailwind green-300 (the green already used for correct answers and "Saved").
  * Raw before/after values: context/archive/2026-11-14-dashboard-ui-cleanup/tokens.md
  */
 :root,
@@ -25,6 +26,7 @@
   --accent: oklch(1 0 0 / 20%);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.871 0.15 154.449);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.714 0.203 305.504);
@@ -83,6 +85,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
