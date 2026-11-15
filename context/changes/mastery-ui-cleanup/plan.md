@@ -301,30 +301,30 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes markup 
 
 #### Automated
 
-- [x] 3.1 Hard-coded scan on `mastery.astro`, `MasteryGrid.astro` and `badge.tsx` returns 0 lines (was 11)
-- [x] 3.2 `MasteryGrid.astro` imports `@/components/ui/badge` and `@/components/ui/card`; `mastery.astro` imports `@/components/ui/card` and `MasteryGrid`
-- [x] 3.3 Logic untouched: `git diff --stat src/lib src/middleware.ts` is empty
-- [x] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 3.1 Hard-coded scan on `mastery.astro`, `MasteryGrid.astro` and `badge.tsx` returns 0 lines (was 11) — e8a77bf
+- [x] 3.2 `MasteryGrid.astro` imports `@/components/ui/badge` and `@/components/ui/card`; `mastery.astro` imports `@/components/ui/card` and `MasteryGrid` — e8a77bf
+- [x] 3.3 Logic untouched: `git diff --stat src/lib src/middleware.ts` is empty — e8a77bf
+- [x] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build` — e8a77bf
 
 #### Manual
 
-- [x] 3.5 "After" screenshots saved as `mastery-<state>-after-<desktop|mobile>.png`; each difference from the baseline explained; no layout shift and no horizontal scroll at 390 px
-- [x] 3.6 Strength is still readable in greyscale (label and symbol visible)
-- [x] 3.7 Tab shows the focus ring on the back link; signed out, `/mastery` redirects to `/auth/signin`
+- [x] 3.5 "After" screenshots saved as `mastery-<state>-after-<desktop|mobile>.png`; each difference from the baseline explained; no layout shift and no horizontal scroll at 390 px — e8a77bf
+- [x] 3.6 Strength is still readable in greyscale (label and symbol visible) — e8a77bf
+- [x] 3.7 Tab shows the focus ring on the back link; signed out, `/mastery` redirects to `/auth/signin` — e8a77bf
 
 ### Phase 4: States and visual gate — kitchen sink
 
 #### Automated
 
-- [ ] 4.1 `kitchen-sink-mastery.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and 404 on a fresh production build served with `wrangler dev`
-- [ ] 4.2 Hard-coded scan on `kitchen-sink-mastery.astro` returns 0 lines
-- [ ] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 4.1 `kitchen-sink-mastery.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and 404 on a fresh production build served with `wrangler dev`
+- [x] 4.2 Hard-coded scan on `kitchen-sink-mastery.astro` returns 0 lines
+- [x] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
 
 #### Manual
 
-- [ ] 4.4 The page shows all four strength variants of `Badge`, the three grid fixtures and every matrix cell (shown or N/A with reason)
-- [ ] 4.5 Success, warning, destructive and muted text are readable on the card and page background (contrast by eye)
-- [ ] 4.6 Desktop and 390 px screenshots are saved in the change's `screens/`
+- [x] 4.4 The page shows all four strength variants of `Badge`, the three grid fixtures and every matrix cell (shown or N/A with reason)
+- [x] 4.5 Success, warning, destructive and muted text are readable on the card and page background (contrast by eye)
+- [x] 4.6 Desktop and 390 px screenshots are saved in the change's `screens/`
 
 ### Phase 5: Guard — rule and check
 

@@ -1,0 +1,177 @@
+---
+// Dev-only visual gate for the mastery view (10x-ui, change mastery-ui-cleanup). Never served in production builds.
+import Layout from "@/layouts/Layout.astro";
+import MasteryGrid from "@/components/mastery/MasteryGrid.astro";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { KANA, KANA_GROUPS } from "@/lib/kana";
+import { buildGroupMastery } from "@/lib/mastery";
+import type { CharStat } from "@/types";
+
+export const prerender = false;
+
+if (import.meta.env.PROD) {
+  return new Response(null, { status: 404 });
+}
+
+const badgeVariants = ["default", "secondary", "success", "warning", "destructive", "muted"] as const;
+const strengths = [
+  { label: "Strong", symbol: "▲", variant: "success" },
+  { label: "Medium", symbol: "◆", variant: "warning" },
+  { label: "Weak", symbol: "▼", variant: "destructive" },
+  { label: "New", symbol: "○", variant: "muted" },
+] as const;
+
+// strengthOf: new = fewer than 3 answers; strong >= 80% correct; medium >= 40%; weak below.
+const STRONG: Omit<CharStat, "romaji"> = { answers: 5, errors: 0 };
+const MEDIUM: Omit<CharStat, "romaji"> = { answers: 5, errors: 2 }; // 60% correct
+const WEAK: Omit<CharStat, "romaji"> = { answers: 5, errors: 4 }; // 20% correct
+
+// all-new: no stats at all (this is the empty state).
+const allNewStats: CharStat[] = [];
+
+// all-strong: every KANA romaji answered 5 times, 0 errors.
+const allStrongStats: CharStat[] = KANA.map((e) => ({ romaji: e.romaji, ...STRONG }));
+
+// mixed: the first group is fully mastered; the rest cycle strong, medium, weak, new (no stat), strong.
+const firstGroupId = KANA_GROUPS[0]?.id;
+const cycle = [STRONG, MEDIUM, WEAK, null, STRONG];
+const mixedStats: CharStat[] = KANA.flatMap((e, i) => {
+  const pattern = e.group === firstGroupId ? STRONG : cycle[i % cycle.length];
+  return pattern ? [{ romaji: e.romaji, ...pattern }] : [];
+});
+
+const fixtures = [
+  {
+    title: "All new (empty state)",
+    description: "No answers yet: every character and group is New. This is the empty state.",
+    groups: buildGroupMastery(allNewStats),
+  },
+  {
+    title: "Mixed",
+    description: "Strong, medium, weak and new characters; the first group is fully mastered.",
+    groups: buildGroupMastery(mixedStats),
+  },
+  {
+    title: "All strong",
+    description: "Every character answered 5 times with 0 errors: every group is Mastered.",
+    groups: buildGroupMastery(allStrongStats),
+  },
+];
+
+const states = [
+  {
+    state: "default",
+    how: "Shown: the three MasteryGrid fixtures below (all new, mixed, all strong) and every Badge variant.",
+    status: "shown",
+  },
+  {
+    state: "hover",
+    how: "The only interactive control is the back link; hover it below. Evidence: screens/kitchen-sink-mastery-hover-desktop.png.",
+    status: "interaction",
+  },
+  {
+    state: "focus-visible",
+    how: "Tab to the back link below. Evidence: screens/kitchen-sink-mastery-focus-desktop.png (3px --ring at 50%).",
+    status: "interaction",
+  },
+  { state: "disabled", how: "The page has no disabled control, so there is nothing to disable.", status: "N/A" },
+  {
+    state: "error",
+    how: "The page has no input or recoverable action; a database failure is not swallowed by design.",
+    status: "N/A",
+  },
+  {
+    state: "empty",
+    how: "Shown: the all-new fixture (every group New, 0/N strong). Empty-state guidance is deferred: the grid already explains itself.",
+    status: "shown",
+  },
+  {
+    state: "loading",
+    how: "The page is server-rendered with no client fetch, so there is no skeleton and no layout shift.",
+    status: "N/A",
+  },
+];
+---
+
+<Layout title="Kitchen sink: mastery">
+  <div class="bg-cosmic flex min-h-dvh flex-col items-center gap-6 p-4">
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>
+          <h1 class="text-foreground text-2xl font-bold">Kitchen sink: mastery</h1>
+        </CardTitle>
+        <CardDescription>Seven-state matrix. Dev only; returns 404 in production builds.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-muted-foreground border-b">
+              <th class="py-2 pr-4 font-medium">State</th>
+              <th class="py-2 pr-4 font-medium">Status</th>
+              <th class="py-2 font-medium">Where / why</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map((row) => (
+              <tr class="border-b align-top">
+                <td class="text-foreground py-2 pr-4 font-medium">{row.state}</td>
+                <td class="py-2 pr-4">{row.status}</td>
+                <td class="text-muted-foreground py-2">{row.how}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </CardContent>
+    </Card>
+
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>Back link</CardTitle>
+        <CardDescription>Hover and Tab here (same classes as the mastery page).</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <a
+          href="/dashboard"
+          class="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 mb-4 inline-block self-start rounded-sm py-2 text-sm outline-none hover:underline focus-visible:ring-3"
+        >
+          ← Back to dashboard
+        </a>
+      </CardContent>
+    </Card>
+
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>Badge variants</CardTitle>
+        <CardDescription>Every variant, then the four strength badges with symbols.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <ul class="flex flex-wrap gap-2">
+          {badgeVariants.map((variant) => (
+            <li class="flex">
+              <Badge variant={variant}>{variant}</Badge>
+            </li>
+          ))}
+        </ul>
+        <ul class="flex flex-wrap gap-2">
+          {strengths.map((s) => (
+            <li class="flex">
+              <Badge variant={s.variant}>
+                <span aria-hidden="true">{s.symbol}</span>
+                {s.label}
+              </Badge>
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
+
+    {fixtures.map((fixture) => (
+      <Card className="w-full max-w-5xl gap-0 rounded-2xl p-6 shadow-none backdrop-blur-xl sm:p-8">
+        <h2 class="text-foreground mb-1 text-2xl font-bold">{fixture.title}</h2>
+        <p class="text-muted-foreground mb-4 text-sm">{fixture.description}</p>
+        <MasteryGrid groups={fixture.groups} />
+      </Card>
+    ))}
+  </div>
+</Layout>
