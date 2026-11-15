@@ -1,0 +1,54 @@
+---
+import { KANA } from "@/lib/kana";
+import { uniqueRomaji } from "@/lib/services/session";
+import { formatSessionDate, DIRECTION_LABELS, ALPHABET_LABELS } from "@/lib/results-format";
+import type { SessionResult } from "@/types";
+
+interface Props {
+  result: SessionResult | null;
+}
+
+const { result } = Astro.props;
+const session = result?.session;
+const mistakes = uniqueRomaji(result?.mistakes ?? []).map((romaji) => ({
+  romaji,
+  kana: session ? KANA.find((entry) => entry.romaji === romaji)?.[session.alphabet] : undefined,
+}));
+---
+
+{session ? (
+  <div class="space-y-6">
+    <div class="text-center">
+      <h1 class="text-foreground text-3xl font-bold">Session result</h1>
+      <p class="text-foreground mt-3 text-5xl font-bold">
+        {session.score ?? 0}/{session.total}
+      </p>
+      <p class="text-muted-foreground mt-2 text-sm">{formatSessionDate(session.completedAt ?? session.createdAt)}</p>
+      <p class="text-muted-foreground text-sm">
+        {ALPHABET_LABELS[session.alphabet]} · {DIRECTION_LABELS[session.direction]}
+      </p>
+    </div>
+    {mistakes.length === 0 ? (
+      <p class="text-foreground text-center">Perfect session! Every character was recognised correctly.</p>
+    ) : (
+      <div class="space-y-2">
+        <h2 class="text-muted-foreground text-sm font-medium">Characters to review</h2>
+        <ul class="space-y-2">
+          {mistakes.map(({ romaji, kana }) => (
+            <li class="border-border bg-muted flex items-center justify-between rounded-xl border px-4 py-3">
+              <span class="text-foreground text-3xl" lang="ja">
+                {kana}
+              </span>
+              <span class="text-muted-foreground text-lg">{romaji}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+) : (
+  <div class="text-center">
+    <h1 class="text-foreground text-2xl font-bold">Result not found</h1>
+    <p class="text-muted-foreground mt-2">This session does not exist or is not yours.</p>
+  </div>
+)}
