@@ -27,6 +27,9 @@ const CLEANED_VIEWS = [
   "src/pages/results/index.astro",
   "src/components/results/ResultsList.astro",
   "src/pages/dev/kitchen-sink-results.astro",
+  "src/pages/results/[id].astro",
+  "src/components/results/ResultDetail.astro",
+  "src/pages/dev/kitchen-sink-results-detail.astro",
 ];
 
 const PALETTE =

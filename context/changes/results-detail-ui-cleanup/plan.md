@@ -243,29 +243,29 @@ Presentation only; no data or API change. Rollback is reverting the page, compon
 
 #### Automated
 
-- [x] 2.1 Hard-coded scan on the three detail files returns 0 lines
-- [x] 2.2 Kitchen sink returns 200 in dev and 404 in production build
-- [x] 2.3 Linting, types and build pass
-- [x] 2.4 npm run smoke passes
+- [x] 2.1 Hard-coded scan on the three detail files returns 0 lines — 8a25ebd
+- [x] 2.2 Kitchen sink returns 200 in dev and 404 in production build — 8a25ebd
+- [x] 2.3 Linting, types and build pass — 8a25ebd
+- [x] 2.4 npm run smoke passes — 8a25ebd
 
 #### Manual
 
-- [x] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved
-- [x] 2.6 Forced failure shows in-layout error with working links and HTTP 500, unknown id still 404
-- [x] 2.7 Focus ring visible on back link and Try again
-- [x] 2.8 Perfect session fraction and message are text-success, imperfect is not, readable in greyscale
-- [x] 2.9 A repeated mistake is shown once
+- [x] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved — 8a25ebd
+- [x] 2.6 Forced failure shows in-layout error with working links and HTTP 500, unknown id still 404 — 8a25ebd
+- [x] 2.7 Focus ring visible on back link and Try again — 8a25ebd
+- [x] 2.8 Perfect session fraction and message are text-success, imperfect is not, readable in greyscale — 8a25ebd
+- [x] 2.9 A repeated mistake is shown once — 8a25ebd
 
 ### Phase 3: Guard and rule
 
 #### Automated
 
-- [ ] 3.1 npm run check:ui passes and includes the three detail files
-- [ ] 3.2 A deliberate literal makes the check exit non-zero
-- [ ] 3.3 Linting, types and build pass
+- [x] 3.1 npm run check:ui passes and includes the three detail files
+- [x] 3.2 A deliberate literal makes the check exit non-zero
+- [x] 3.3 Linting, types and build pass
 
 #### Manual
 
-- [ ] 3.4 Staged literal triggers the lint-staged check on commit
-- [ ] 3.5 CLAUDE.md mentions the detail gate and ResultDetail
-- [ ] 3.6 Review findings fixed or deferred with reasons in change.md
+- [x] 3.4 Staged literal triggers the lint-staged check on commit
+- [x] 3.5 CLAUDE.md mentions the detail gate and ResultDetail
+- [x] 3.6 Review findings fixed or deferred with reasons in change.md
