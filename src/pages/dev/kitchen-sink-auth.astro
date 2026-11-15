@@ -1,0 +1,122 @@
+---
+// Dev-only visual gate for the auth screens (10x-ui, change auth-ui-cleanup). Never served in production builds.
+import Layout from "@/layouts/Layout.astro";
+import { AuthStatesFixture } from "@/components/auth/AuthStatesFixture";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+
+export const prerender = false;
+
+if (import.meta.env.PROD) {
+  return new Response(null, { status: 404 });
+}
+
+// Mirrors the two content variants of src/pages/auth/confirm-email.astro (production only ever renders the second one).
+const confirmVariants = [
+  {
+    label: "Confirm email · dev (auto-confirmed)",
+    emoji: "✅",
+    heading: "Registration successful",
+    description: "Your account has been created. You can now sign in.",
+    linkText: "Go to sign in",
+  },
+  {
+    label: "Confirm email · production",
+    emoji: "📧",
+    heading: "Check your email",
+    description: "We've sent a confirmation link to your email address. Click it to activate your account.",
+    linkText: "Back to sign in",
+  },
+];
+
+const link = buttonVariants({ variant: "link", className: "h-auto p-0" });
+
+const states = [
+  { state: "default", how: "Shown: default fields, Submit, links in the confirm-email cards.", status: "shown" },
+  {
+    state: "hover",
+    how: "Hover the eye toggle, Submit and links. Evidence: screens/auth-kitchen-sink-hover-desktop.png (--accent / --primary/90).",
+    status: "interaction",
+  },
+  {
+    state: "focus-visible",
+    how: "Tab through fields, eye toggle, Submit, links. Evidence: screens/auth-kitchen-sink-focus-input-desktop.png and auth-kitchen-sink-focus-eye-desktop.png (3px --ring at 50%).",
+    status: "interaction",
+  },
+  { state: "disabled", how: "Shown: disabled Input and disabled Submit.", status: "shown" },
+  {
+    state: "error",
+    how: "Shown: field errors (destructive border + icon + text, aria-invalid) and the server error (role=alert).",
+    status: "shown",
+  },
+  {
+    state: "empty",
+    how: "Shown: blank fields with placeholders (no ?error). Confirm-email has no data of its own: N/A.",
+    status: "shown",
+  },
+  {
+    state: "loading",
+    how: 'Shown: Submit with spinner and "Signing in...". Real submit is a full-page POST, so the cell is a fixture.',
+    status: "shown",
+  },
+];
+---
+
+<Layout title="Kitchen sink: auth">
+  <div class="bg-cosmic flex min-h-screen flex-col items-center gap-6 p-4">
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>
+          <h1 class="text-foreground text-2xl font-bold">Kitchen sink: auth</h1>
+        </CardTitle>
+        <CardDescription>Seven-state matrix on fixtures. Dev only; returns 404 in production builds.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-muted-foreground border-b">
+              <th class="py-2 pr-4 font-medium">State</th>
+              <th class="py-2 pr-4 font-medium">Status</th>
+              <th class="py-2 font-medium">Where / why</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map((row) => (
+              <tr class="border-b align-top">
+                <td class="text-foreground py-2 pr-4 font-medium">{row.state}</td>
+                <td class="py-2 pr-4">{row.status}</td>
+                <td class="text-muted-foreground py-2">{row.how}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </CardContent>
+    </Card>
+
+    <AuthStatesFixture />
+
+    <div class="grid w-full max-w-5xl gap-6 lg:grid-cols-2">
+      {confirmVariants.map((item) => (
+        <div>
+          <p class="text-muted-foreground mb-2 text-xs">{item.label}</p>
+          <Card className="w-full text-center backdrop-blur-xl">
+            <CardHeader>
+              <div class="text-5xl" aria-hidden="true">
+                {item.emoji}
+              </div>
+              <CardTitle>
+                <h2 class="text-foreground text-2xl font-bold">{item.heading}</h2>
+              </CardTitle>
+              <CardDescription>{item.description}</CardDescription>
+            </CardHeader>
+            <CardFooter className="justify-center text-sm">
+              <a href="/auth/signin" class:list={link}>
+                {item.linkText}
+              </a>
+            </CardFooter>
+          </Card>
+        </div>
+      ))}
+    </div>
+  </div>
+</Layout>

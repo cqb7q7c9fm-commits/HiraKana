@@ -366,29 +366,29 @@ None. No data, schema or API contract changes. Phase 1 adds a shadcn file only; 
 
 #### Automated
 
-- [x] 3.1 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [x] 3.2 `npm run smoke` passes with the three new auth-page steps
-- [x] 3.3 `aria-invalid`, `role="alert"` and `autoComplete` are present in the expected auth components
+- [x] 3.1 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`) — ade51b8
+- [x] 3.2 `npm run smoke` passes with the three new auth-page steps — ade51b8
+- [x] 3.3 `aria-invalid`, `role="alert"` and `autoComplete` are present in the expected auth components — ade51b8
 
 #### Manual
 
-- [x] 3.4 Signed in, `/auth/signin` and `/auth/signup` redirect to `/dashboard`; `/auth/confirm-email` still renders
-- [x] 3.5 Sign out and sign in still work and post-login still lands on `/`
-- [x] 3.6 Empty submit shows field errors with the destructive border and the message is announced
-- [x] 3.7 Password manager offers autofill on sign-in and a new-password suggestion on sign-up
+- [x] 3.4 Signed in, `/auth/signin` and `/auth/signup` redirect to `/dashboard`; `/auth/confirm-email` still renders — ade51b8
+- [x] 3.5 Sign out and sign in still work and post-login still lands on `/` — ade51b8
+- [x] 3.6 Empty submit shows field errors with the destructive border and the message is announced — ade51b8
+- [x] 3.7 Password manager offers autofill on sign-in and a new-password suggestion on sign-up — ade51b8
 
 ### Phase 4: States and visual gate
 
 #### Automated
 
-- [ ] 4.1 `/dev/kitchen-sink-auth` returns 200 in dev and 404 against the production preview
-- [ ] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-auth.astro` returns 0 lines
-- [ ] 4.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 4.1 `/dev/kitchen-sink-auth` returns 200 in dev and 404 against the production preview
+- [x] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-auth.astro` returns 0 lines
+- [x] 4.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
 
 #### Manual
 
-- [ ] 4.4 All 7 states (default, hover, focus-visible, disabled, error, empty, loading) are shown or marked N/A with a reason
-- [ ] 4.5 Desktop and 390 px "after" screenshots exist and each difference from "before" is explained
+- [x] 4.4 All 7 states (default, hover, focus-visible, disabled, error, empty, loading) are shown or marked N/A with a reason
+- [x] 4.5 Desktop and 390 px "after" screenshots exist and each difference from "before" is explained
 
 ### Phase 5: Guard
 
