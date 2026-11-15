@@ -350,26 +350,26 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes only cl
 
 #### Automated
 
-- [x] 4.1 `src/pages/dev/kitchen-sink-practice.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and `404` on a fresh production build served with `wrangler dev`
-- [x] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-practice.astro` returns 0 lines
-- [x] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 4.1 `src/pages/dev/kitchen-sink-practice.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and `404` on a fresh production build served with `wrangler dev` — 8e2fc1f
+- [x] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-practice.astro` returns 0 lines — 8e2fc1f
+- [x] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build` — 8e2fc1f
 
 #### Manual
 
-- [x] 4.4 The page shows default, disabled, error, empty and loading cells; hover and focus-visible are demonstrated by interaction screenshots
-- [x] 4.5 Success, destructive and muted text are readable on the card and on the page background (minimum contrast check by eye)
-- [x] 4.6 Desktop and 390 px screenshots are saved in `context/changes/practice-ui-cleanup/screens/`
+- [x] 4.4 The page shows default, disabled, error, empty and loading cells; hover and focus-visible are demonstrated by interaction screenshots — 8e2fc1f
+- [x] 4.5 Success, destructive and muted text are readable on the card and on the page background (minimum contrast check by eye) — 8e2fc1f
+- [x] 4.6 Desktop and 390 px screenshots are saved in `context/changes/practice-ui-cleanup/screens/` — 8e2fc1f
 
 ### Phase 5: Guard — rule and check
 
 #### Automated
 
-- [ ] 5.1 `npm run check:ui` exits 0 on the default list (now including the practice files), and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-green-500`
-- [ ] 5.2 Staging a throwaway `bg-purple-600` in `src/components/practice/SetupStep.tsx` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards
-- [ ] 5.3 `CLAUDE.md` mentions `--success`, `choice-button` and `kitchen-sink-practice`, and passes `npx prettier --check CLAUDE.md`
-- [ ] 5.4 Build and smoke pass: `npm run build` and `npm run smoke` (needs local Supabase and a production-build server, as in the CI `smoke` job)
+- [x] 5.1 `npm run check:ui` exits 0 on the default list (now including the practice files), and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-green-500`
+- [x] 5.2 Staging a throwaway `bg-purple-600` in `src/components/practice/SetupStep.tsx` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards
+- [x] 5.3 `CLAUDE.md` mentions `--success`, `choice-button` and `kitchen-sink-practice`, and passes `npx prettier --check CLAUDE.md`
+- [x] 5.4 Build and smoke pass: `npm run build` and `npm run smoke` (needs local Supabase and a production-build server, as in the CI `smoke` job)
 
 #### Manual
 
 - [ ] 5.5 `/10x-impl-review practice-ui-cleanup` was run and every UI finding is fixed or recorded as deferred with a reason
-- [ ] 5.6 The merge checklist `.claude/skills/10x-ui/references/ui-quality-checklist.md` was walked, and CI is not treated as the gate
+- [x] 5.6 The merge checklist `.claude/skills/10x-ui/references/ui-quality-checklist.md` was walked, and CI is not treated as the gate

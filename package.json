@@ -61,7 +61,10 @@
     "*.{ts,tsx,astro}": [
       "eslint --fix"
     ],
-    "src/pages/{dashboard,dev/kitchen-sink}.astro": [
+    "src/pages/{dashboard,practice,dev/kitchen-sink,dev/kitchen-sink-practice}.astro": [
+      "node scripts/check-hardcoded-ui.mjs"
+    ],
+    "src/components/{practice/*,ui/choice-button}.tsx": [
       "node scripts/check-hardcoded-ui.mjs"
     ],
     "*.{json,css,md}": [

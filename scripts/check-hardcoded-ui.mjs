@@ -5,7 +5,18 @@
 import { readFileSync } from "node:fs";
 
 // Extend this list whenever another view is cleaned up (and add it to "lint-staged" in package.json).
-const CLEANED_VIEWS = ["src/pages/dashboard.astro", "src/pages/dev/kitchen-sink.astro"];
+const CLEANED_VIEWS = [
+  "src/pages/dashboard.astro",
+  "src/pages/dev/kitchen-sink.astro",
+  "src/pages/practice.astro",
+  "src/pages/dev/kitchen-sink-practice.astro",
+  "src/components/practice/PracticeApp.tsx",
+  "src/components/practice/SetupStep.tsx",
+  "src/components/practice/QuestionStep.tsx",
+  "src/components/practice/SummaryStep.tsx",
+  "src/components/practice/SyncBanner.tsx",
+  "src/components/ui/choice-button.tsx",
+];
 
 const PALETTE =
   "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black";
