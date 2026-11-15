@@ -1,10 +1,10 @@
 ---
 change_id: mastery-ui-cleanup
 title: Mastery UI cleanup
-status: impl_reviewed
+status: archived
 created: 2026-11-15
 updated: 2026-11-15
-archived_at: null
+archived_at: 2026-11-15T11:56:22Z
 ---
 
 ## Notes
