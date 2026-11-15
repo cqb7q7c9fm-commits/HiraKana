@@ -3,6 +3,7 @@ import { Play } from "lucide-react";
 import { useRadioGroup } from "@/components/hooks/useRadioGroup";
 import { Button } from "@/components/ui/button";
 import { ChoiceButton } from "@/components/ui/choice-button";
+import { Spinner } from "@/components/ui/spinner";
 import { KANA_GROUPS } from "@/lib/kana";
 import { cn } from "@/lib/utils";
 import type { Alphabet, Direction } from "@/types";
@@ -132,7 +133,7 @@ export function SetupStep({ initialAlphabet, initialDirection, initialGroup, sta
       >
         {starting ? (
           <>
-            <span className="border-primary-foreground/30 border-t-primary-foreground size-4 animate-spin rounded-full border-2" />
+            <Spinner />
             Starting…
           </>
         ) : (

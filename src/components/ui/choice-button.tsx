@@ -12,7 +12,7 @@ const choiceButtonVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-input bg-secondary text-foreground hover:bg-accent",
+        default: "border-input bg-secondary text-foreground enabled:hover:bg-accent",
         selected: "border-ring bg-primary/40 text-foreground",
         correct: "border-success bg-success/30 text-foreground ring-success ring-2",
         wrong: "border-destructive bg-destructive/30 text-foreground ring-destructive ring-2",

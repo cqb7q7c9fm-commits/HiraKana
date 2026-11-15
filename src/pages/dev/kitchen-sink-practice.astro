@@ -200,8 +200,8 @@ const states = [
         <p class="text-muted-foreground mb-4 text-xs">Summary · with mistakes</p>
         <SummaryStep
           alphabet="hiragana"
-          score={7}
-          total={10}
+          score={0}
+          total={3}
           answers={wrongAnswers}
           result={null}
           syncStatus="saved"
@@ -215,8 +215,8 @@ const states = [
         <p class="text-muted-foreground mb-4 text-xs">Summary · perfect, loading, sync failed</p>
         <SummaryStep
           alphabet="hiragana"
-          score={10}
-          total={10}
+          score={2}
+          total={2}
           answers={perfectAnswers}
           result={null}
           syncStatus="failed"

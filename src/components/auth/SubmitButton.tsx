@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 
 interface SubmitButtonProps {
   pendingText: string;
@@ -15,7 +16,7 @@ export function SubmitButton({ pendingText, icon, children }: SubmitButtonProps)
     <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
         <span className="flex items-center gap-2">
-          <span className="border-primary-foreground/30 border-t-primary-foreground size-4 animate-spin rounded-full border-2" />
+          <Spinner />
           {pendingText}
         </span>
       ) : (

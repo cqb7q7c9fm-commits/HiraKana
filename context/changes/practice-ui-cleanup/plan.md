@@ -364,12 +364,12 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes only cl
 
 #### Automated
 
-- [x] 5.1 `npm run check:ui` exits 0 on the default list (now including the practice files), and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-green-500`
-- [x] 5.2 Staging a throwaway `bg-purple-600` in `src/components/practice/SetupStep.tsx` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards
-- [x] 5.3 `CLAUDE.md` mentions `--success`, `choice-button` and `kitchen-sink-practice`, and passes `npx prettier --check CLAUDE.md`
-- [x] 5.4 Build and smoke pass: `npm run build` and `npm run smoke` (needs local Supabase and a production-build server, as in the CI `smoke` job)
+- [x] 5.1 `npm run check:ui` exits 0 on the default list (now including the practice files), and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-green-500` — a3b9630
+- [x] 5.2 Staging a throwaway `bg-purple-600` in `src/components/practice/SetupStep.tsx` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards — a3b9630
+- [x] 5.3 `CLAUDE.md` mentions `--success`, `choice-button` and `kitchen-sink-practice`, and passes `npx prettier --check CLAUDE.md` — a3b9630
+- [x] 5.4 Build and smoke pass: `npm run build` and `npm run smoke` (needs local Supabase and a production-build server, as in the CI `smoke` job) — a3b9630
 
 #### Manual
 
-- [ ] 5.5 `/10x-impl-review practice-ui-cleanup` was run and every UI finding is fixed or recorded as deferred with a reason
-- [x] 5.6 The merge checklist `.claude/skills/10x-ui/references/ui-quality-checklist.md` was walked, and CI is not treated as the gate
+- [x] 5.5 `/10x-impl-review practice-ui-cleanup` was run and every UI finding is fixed or recorded as deferred with a reason
+- [x] 5.6 The merge checklist `.claude/skills/10x-ui/references/ui-quality-checklist.md` was walked, and CI is not treated as the gate — a3b9630

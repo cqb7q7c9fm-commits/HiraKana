@@ -3,6 +3,7 @@ import { useFocusOnChange } from "@/components/hooks/useFocusOnChange";
 import type { SyncStatus } from "@/components/hooks/useAnswerSync";
 import { SyncBanner } from "@/components/practice/SyncBanner";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { KANA } from "@/lib/kana";
 import { uniqueRomaji } from "@/lib/services/session";
 import type { Alphabet, AnswerRecord, SessionResult } from "@/types";
@@ -91,7 +92,7 @@ export function SummaryStep({
         >
           {starting ? (
             <>
-              <span className="border-primary-foreground/30 border-t-primary-foreground size-4 animate-spin rounded-full border-2" />
+              <Spinner />
               Starting…
             </>
           ) : (
