@@ -227,34 +227,34 @@ Presentation only; no data or API change. Rollback is reverting the page, compon
 
 #### Automated
 
-- [x] 1.1 Hard-coded scan on [id].astro and ResultDetail.astro returns 0 lines
-- [x] 1.2 [id].astro imports Card and ResultDetail
-- [x] 1.3 src/lib is untouched
-- [x] 1.4 Linting, types and build pass
+- [x] 1.1 Hard-coded scan on [id].astro and ResultDetail.astro returns 0 lines — d9e373a
+- [x] 1.2 [id].astro imports Card and ResultDetail — d9e373a
+- [x] 1.3 src/lib is untouched — d9e373a
+- [x] 1.4 Linting, types and build pass — d9e373a
 
 #### Manual
 
-- [x] 1.5 Before/after screenshots at 1280 px and 390 px with differences explained
-- [x] 1.6 Keyboard focus ring on the back link
-- [x] 1.7 Signed-out redirect to /auth/signin
-- [x] 1.8 Contrast of muted and foreground text on card and muted backgrounds is readable
+- [x] 1.5 Before/after screenshots at 1280 px and 390 px with differences explained — d9e373a
+- [x] 1.6 Keyboard focus ring on the back link — d9e373a
+- [x] 1.7 Signed-out redirect to /auth/signin — d9e373a
+- [x] 1.8 Contrast of muted and foreground text on card and muted backgrounds is readable — d9e373a
 
 ### Phase 2: States and visual gate
 
 #### Automated
 
-- [ ] 2.1 Hard-coded scan on the three detail files returns 0 lines
-- [ ] 2.2 Kitchen sink returns 200 in dev and 404 in production build
-- [ ] 2.3 Linting, types and build pass
-- [ ] 2.4 npm run smoke passes
+- [x] 2.1 Hard-coded scan on the three detail files returns 0 lines
+- [x] 2.2 Kitchen sink returns 200 in dev and 404 in production build
+- [x] 2.3 Linting, types and build pass
+- [x] 2.4 npm run smoke passes
 
 #### Manual
 
-- [ ] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved
-- [ ] 2.6 Forced failure shows in-layout error with working links and HTTP 500, unknown id still 404
-- [ ] 2.7 Focus ring visible on back link and Try again
-- [ ] 2.8 Perfect session fraction and message are text-success, imperfect is not, readable in greyscale
-- [ ] 2.9 A repeated mistake is shown once
+- [x] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved
+- [x] 2.6 Forced failure shows in-layout error with working links and HTTP 500, unknown id still 404
+- [x] 2.7 Focus ring visible on back link and Try again
+- [x] 2.8 Perfect session fraction and message are text-success, imperfect is not, readable in greyscale
+- [x] 2.9 A repeated mistake is shown once
 
 ### Phase 3: Guard and rule
 

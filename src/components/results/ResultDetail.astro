@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from "@/components/ui/button";
 import { KANA } from "@/lib/kana";
 import { uniqueRomaji } from "@/lib/services/session";
 import { formatSessionDate, DIRECTION_LABELS, ALPHABET_LABELS } from "@/lib/results-format";
@@ -6,21 +7,33 @@ import type { SessionResult } from "@/types";
 
 interface Props {
   result: SessionResult | null;
+  failed?: boolean;
+  retryHref?: string;
 }
 
-const { result } = Astro.props;
+const { result, failed = false, retryHref = "/results" } = Astro.props;
+const retry = buttonVariants({ variant: "outline", size: "lg" });
 const session = result?.session;
 const mistakes = uniqueRomaji(result?.mistakes ?? []).map((romaji) => ({
   romaji,
   kana: session ? KANA.find((entry) => entry.romaji === romaji)?.[session.alphabet] : undefined,
 }));
+const perfect = session ? (session.score ?? 0) === session.total : false;
 ---
 
-{session ? (
+{failed ? (
+  <div class="text-center" role="alert">
+    <p class="text-destructive font-medium">Couldn't load this result.</p>
+    <p class="text-muted-foreground mt-1 text-sm">Something went wrong on our side. Try again in a moment.</p>
+    <a href={retryHref} class:list={[retry, "mt-4"]}>
+      Try again
+    </a>
+  </div>
+) : session ? (
   <div class="space-y-6">
     <div class="text-center">
       <h1 class="text-foreground text-3xl font-bold">Session result</h1>
-      <p class="text-foreground mt-3 text-5xl font-bold">
+      <p class:list={["mt-3 text-5xl font-bold", perfect ? "text-success" : "text-foreground"]}>
         {session.score ?? 0}/{session.total}
       </p>
       <p class="text-muted-foreground mt-2 text-sm">{formatSessionDate(session.completedAt ?? session.createdAt)}</p>
@@ -29,7 +42,7 @@ const mistakes = uniqueRomaji(result?.mistakes ?? []).map((romaji) => ({
       </p>
     </div>
     {mistakes.length === 0 ? (
-      <p class="text-foreground text-center">Perfect session! Every character was recognised correctly.</p>
+      <p class="text-success text-center">Perfect session! Every character was recognised correctly.</p>
     ) : (
       <div class="space-y-2">
         <h2 class="text-muted-foreground text-sm font-medium">Characters to review</h2>

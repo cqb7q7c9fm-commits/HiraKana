@@ -3,17 +3,28 @@ import Layout from "@/layouts/Layout.astro";
 import ResultDetail from "@/components/results/ResultDetail.astro";
 import { Card } from "@/components/ui/card";
 import { getResult } from "@/lib/services/session-store";
+import type { SessionResult } from "@/types";
 
 const user = Astro.locals.user;
 const supabase = Astro.locals.supabase;
-if (!user || !supabase) {
-  return new Response("Supabase is not configured", { status: 500 });
-}
-const result = Astro.params.id ? await getResult(supabase, user.id, Astro.params.id) : null;
 
-if (!result) {
-  Astro.response.status = 404;
+let result: SessionResult | null = null;
+let failed = false;
+if (!user || !supabase) {
+  // eslint-disable-next-line no-console -- the only trace of a failed result load
+  console.error("results: Supabase is not configured");
+  failed = true;
+} else {
+  try {
+    result = Astro.params.id ? await getResult(supabase, user.id, Astro.params.id) : null;
+  } catch (error) {
+    // eslint-disable-next-line no-console -- the only trace of a failed result load
+    console.error("results: failed to load result", error);
+    failed = true;
+  }
 }
+if (failed) Astro.response.status = 500;
+else if (!result) Astro.response.status = 404;
 ---
 
 <Layout title="Result">
@@ -25,7 +36,7 @@ if (!result) {
       >
         ← Back to results
       </a>
-      <ResultDetail result={result} />
+      <ResultDetail result={result} failed={failed} retryHref={Astro.url.pathname} />
     </Card>
   </div>
 </Layout>
