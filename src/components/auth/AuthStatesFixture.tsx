@@ -6,7 +6,6 @@ import { SubmitButton } from "@/components/auth/SubmitButton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
 
 // Dev-only fixtures for /dev/kitchen-sink-auth (change auth-ui-cleanup). Static props, no state; never imported by app views.
 const noop = () => undefined;
@@ -109,12 +108,9 @@ export function AuthStatesFixture() {
             Sign in
           </span>
         </Button>
-        <Button type="button" disabled className="w-full">
-          <span className="flex items-center gap-2">
-            <Spinner />
-            Signing in...
-          </span>
-        </Button>
+        <SubmitButton pending pendingText="Signing in..." icon={<LogIn className="size-4" />}>
+          Sign in
+        </SubmitButton>
       </Panel>
     </div>
   );

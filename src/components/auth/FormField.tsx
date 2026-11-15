@@ -49,7 +49,10 @@ export function FormField({
           placeholder={placeholder}
           autoComplete={autoComplete}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
+          spellCheck={false}
+          autoCapitalize="off"
+          autoCorrect="off"
           className="pr-10 pl-10"
         />
         {endContent}
@@ -59,9 +62,9 @@ export function FormField({
           <CircleAlert className="size-3" />
           {error}
         </p>
-      ) : (
-        hint
-      )}
+      ) : hint ? (
+        <div id={`${id}-hint`}>{hint}</div>
+      ) : null}
     </div>
   );
 }

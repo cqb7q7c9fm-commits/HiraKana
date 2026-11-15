@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Mail, Lock, LogIn } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
 import { PasswordToggle } from "@/components/auth/PasswordToggle";
@@ -13,6 +13,8 @@ export default function SignInForm({ serverError }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverErrorHidden, setServerErrorHidden] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   function validate() {
@@ -26,17 +28,35 @@ export default function SignInForm({ serverError }: Props) {
       next.password = "Password is required";
     }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return next;
   }
 
   function clearError(field: keyof typeof errors) {
+    setServerErrorHidden(true);
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   }
 
+  // bfcache restore (back button) keeps the submitting state alive; reset it.
+  useEffect(() => {
+    const reset = (e: PageTransitionEvent) => {
+      if (e.persisted) setSubmitting(false);
+    };
+    window.addEventListener("pageshow", reset);
+    return () => {
+      window.removeEventListener("pageshow", reset);
+    };
+  }, []);
+
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (!validate()) {
+    const next = validate();
+    const firstInvalid = (["email", "password"] as const).find((field) => next[field]);
+    if (firstInvalid) {
       e.preventDefault();
+      setServerErrorHidden(true);
+      (e.currentTarget.elements.namedItem(firstInvalid) as HTMLElement | null)?.focus();
+      return;
     }
+    setSubmitting(true);
   }
 
   return (
@@ -79,9 +99,9 @@ export default function SignInForm({ serverError }: Props) {
         }
       />
 
-      <ServerError message={serverError} />
+      <ServerError message={serverErrorHidden ? null : serverError} />
 
-      <SubmitButton pendingText="Signing in..." icon={<LogIn className="size-4" />}>
+      <SubmitButton pending={submitting} pendingText="Signing in..." icon={<LogIn className="size-4" />}>
         Sign in
       </SubmitButton>
     </form>

@@ -92,6 +92,17 @@ const steps = [
     () => request("/auth/signin"),
     { status: 302, location: "/dashboard" },
   ],
+  [
+    "signup page redirects signed-in user to dashboard",
+    () => request("/auth/signup"),
+    { status: 302, location: "/dashboard" },
+  ],
+  [
+    "signin page with trailing slash redirects signed-in user",
+    () => request("/auth/signin/"),
+    { status: 302, location: "/dashboard" },
+  ],
+  ["confirm-email stays reachable for signed-in user", () => request("/auth/confirm-email"), { status: 200 }],
   ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
   ["practice renders for signed-in user", () => request("/practice"), { status: 200 }],
   [

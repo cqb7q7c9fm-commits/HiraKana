@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { AuthStatesFixture } from "@/components/auth/AuthStatesFixture";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const prerender = false;
@@ -29,7 +30,7 @@ const confirmVariants = [
   },
 ];
 
-const link = buttonVariants({ variant: "link", className: "h-auto p-0" });
+const link = cn(buttonVariants({ variant: "link" }), "text-ring underline");
 
 const states = [
   { state: "default", how: "Shown: default fields, Submit, links in the confirm-email cards.", status: "shown" },
@@ -56,7 +57,7 @@ const states = [
   },
   {
     state: "loading",
-    how: 'Shown: Submit with spinner and "Signing in...". Real submit is a full-page POST, so the cell is a fixture.',
+    how: 'Shown: Submit with spinner and "Signing in..." (the forms set pending on submit; the POST then navigates away).',
     status: "shown",
   },
 ];

@@ -2,10 +2,11 @@
 import Layout from "@/layouts/Layout.astro";
 import SignInForm from "@/components/auth/SignInForm";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
 const error = Astro.url.searchParams.get("error");
-const inlineLink = buttonVariants({ variant: "link", className: "h-auto p-0" });
+const inlineLink = cn(buttonVariants({ variant: "link" }), "text-ring h-auto p-0 underline");
 ---
 
 <Layout title="Sign in">

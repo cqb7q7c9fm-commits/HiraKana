@@ -27,7 +27,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
   }
 
-  if (AUTH_ROUTES.includes(pathname) && context.locals.user) {
+  if (AUTH_ROUTES.includes(pathname.replace(/\/+$/, "")) && context.locals.user) {
     return context.redirect("/dashboard");
   }
 

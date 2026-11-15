@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Mail, Lock, UserPlus } from "lucide-react";
 import { FormField } from "@/components/auth/FormField";
 import { PasswordToggle } from "@/components/auth/PasswordToggle";
@@ -17,6 +17,8 @@ export default function SignUpForm({ serverError }: Props) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverErrorHidden, setServerErrorHidden] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
 
   function validate() {
@@ -41,17 +43,35 @@ export default function SignUpForm({ serverError }: Props) {
     }
 
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return next;
   }
 
   function clearError(field: keyof typeof errors) {
+    setServerErrorHidden(true);
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }));
   }
 
+  // bfcache restore (back button) keeps the submitting state alive; reset it.
+  useEffect(() => {
+    const reset = (e: PageTransitionEvent) => {
+      if (e.persisted) setSubmitting(false);
+    };
+    window.addEventListener("pageshow", reset);
+    return () => {
+      window.removeEventListener("pageshow", reset);
+    };
+  }, []);
+
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    if (!validate()) {
+    const next = validate();
+    const firstInvalid = (["email", "password", "confirmPassword"] as const).find((field) => next[field]);
+    if (firstInvalid) {
       e.preventDefault();
+      setServerErrorHidden(true);
+      (e.currentTarget.elements.namedItem(firstInvalid) as HTMLElement | null)?.focus();
+      return;
     }
+    setSubmitting(true);
   }
 
   const passwordHint =
@@ -119,6 +139,7 @@ export default function SignUpForm({ serverError }: Props) {
         icon={<Lock className="size-4" />}
         endContent={
           <PasswordToggle
+            label="confirm password"
             visible={showConfirmPassword}
             onToggle={() => {
               setShowConfirmPassword(!showConfirmPassword);
@@ -127,9 +148,9 @@ export default function SignUpForm({ serverError }: Props) {
         }
       />
 
-      <ServerError message={serverError} />
+      <ServerError message={serverErrorHidden ? null : serverError} />
 
-      <SubmitButton pendingText="Creating account..." icon={<UserPlus className="size-4" />}>
+      <SubmitButton pending={submitting} pendingText="Creating account..." icon={<UserPlus className="size-4" />}>
         Create account
       </SubmitButton>
     </form>
