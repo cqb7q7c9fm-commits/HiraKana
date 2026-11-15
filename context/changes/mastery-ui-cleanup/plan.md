@@ -337,5 +337,5 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes markup 
 
 #### Manual
 
-- [x] 5.5 `/10x-impl-review mastery-ui-cleanup` was run and every UI finding is fixed or recorded as deferred with a reason
-- [ ] 5.6 The merge checklist `.claude/skills/10x-ui/references/ui-quality-checklist.md` was walked, and CI is not treated as the gate
+- [x] 5.5 `/10x-impl-review mastery-ui-cleanup` was run and every UI finding is fixed or recorded as deferred with a reason — a636e26
+- [x] 5.6 The merge checklist `.claude/skills/10x-ui/references/ui-quality-checklist.md` was walked, and CI is not treated as the gate
