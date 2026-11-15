@@ -50,13 +50,13 @@ On the inspected file `src/pages/mastery.astro` (one Astro page, 0 React islands
 
 ## Charges
 
-| # | Category | Evidence | User impact | Proposed fix |
-|---|---|---|---|---|
-| C1 | Missing tokens | `mastery.astro:15-18,56` palette classes in `STRENGTH` | The strength colours cannot follow a theme change and drift from the `success`/`destructive` used in practice. | Map to `success`, `destructive`, `secondary`/`muted-foreground`; decide `medium` (below). |
-| C2 | Missing shared component | `:27`, `:46` hand-built surfaces; `:21-22,36,49,69` repeated pill markup | Cards and pills diverge from `Card` and from other views. | `Card` for panel and tiles; one local marker helper, or `npx shadcn@latest add badge` (check `ui/` first; it is not present). |
-| C3 | Missing tokens | `:28` purple back link | Link colour is the only purple text; hover jumps to a different shade. | `text-muted-foreground hover:text-foreground` (as in the practice plan). |
-| C4 | Missing tokens | `:31` gradient h1 | Heading is lower contrast at the gradient's blue end than plain foreground. | Plain `text-foreground`. |
-| C5 | Accidental architecture | `:8-10`, `:11`, empty case above | Missing config shows plain text; DB failure behaviour unverified; new user sees 13 identical "New" tiles without guidance. | Decide in plan: keep (consistent with other views) or add an empty hint with a `buttonVariants()` link to `/practice`. |
+| #   | Category                 | Evidence                                                                 | User impact                                                                                                                | Proposed fix                                                                                                                  |
+| --- | ------------------------ | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Missing tokens           | `mastery.astro:15-18,56` palette classes in `STRENGTH`                   | The strength colours cannot follow a theme change and drift from the `success`/`destructive` used in practice.             | Map to `success`, `destructive`, `secondary`/`muted-foreground`; decide `medium` (below).                                     |
+| C2  | Missing shared component | `:27`, `:46` hand-built surfaces; `:21-22,36,49,69` repeated pill markup | Cards and pills diverge from `Card` and from other views.                                                                  | `Card` for panel and tiles; one local marker helper, or `npx shadcn@latest add badge` (check `ui/` first; it is not present). |
+| C3  | Missing tokens           | `:28` purple back link                                                   | Link colour is the only purple text; hover jumps to a different shade.                                                     | `text-muted-foreground hover:text-foreground` (as in the practice plan).                                                      |
+| C4  | Missing tokens           | `:31` gradient h1                                                        | Heading is lower contrast at the gradient's blue end than plain foreground.                                                | Plain `text-foreground`.                                                                                                      |
+| C5  | Accidental architecture  | `:8-10`, `:11`, empty case above                                         | Missing config shows plain text; DB failure behaviour unverified; new user sees 13 identical "New" tiles without guidance. | Decide in plan: keep (consistent with other views) or add an empty hint with a `buttonVariants()` link to `/practice`.        |
 
 Deferred (not this change): purple links in `hot-5.astro:22`, `results/index.astro:17`, `results/[id].astro:29`, `Topbar.astro` (all from grep of `purple-300` on 2026-11-15); the same panel/back-link/h1 pattern appears in `hot-5.astro:21-25` and `results/index.astro:16-20`. A shared page shell would remove it but spans three views.
 
@@ -78,11 +78,11 @@ Deferred (not this change): purple links in `hot-5.astro:22`, `results/index.ast
 
 - `context/archive/2026-11-14-group-mastery-view/plan.md:43,131` - symbol plus label, scale distinguishable in greyscale: supported by the current markup.
 - `context/archive/2026-11-14-group-mastery-view/plan.md:99` - `getCharStats` error is not swallowed: supported (`mastery.astro:11`).
-- `context/changes/practice-ui-cleanup/plan.md` - adds `--success`, `ChoiceButton`, kitchen-sink-practice; its `global.css` work is committed at `dffbf3f` (p2), later phases still in progress.
+- `context/archive/2026-11-14-practice-ui-cleanup/plan.md` - adds `--success`, `ChoiceButton`, kitchen-sink-practice; its `global.css` work is committed at `dffbf3f` (p2), later phases still in progress.
 
 ## Related Research
 
-- `context/changes/practice-ui-cleanup/research.md`; `context/changes/hot-5-ui-cleanup/change.md` (same panel pattern).
+- `context/archive/2026-11-14-practice-ui-cleanup/research.md`; `context/archive/2026-11-15-hot-5-ui-cleanup/change.md` (same panel pattern).
 
 ## Open Questions
 

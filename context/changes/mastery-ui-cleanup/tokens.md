@@ -2,7 +2,7 @@
 
 Source: existing repo literals. `--warning` is Tailwind amber-300, the amber already used for the "Medium" strength marker on
 /mastery (`mastery.astro:16`). All other token values are unchanged and documented in
-`context/archive/2026-11-14-dashboard-ui-cleanup/tokens.md` and `context/changes/practice-ui-cleanup/tokens.md`.
+`context/archive/2026-11-14-dashboard-ui-cleanup/tokens.md` and `context/archive/2026-11-14-practice-ui-cleanup/tokens.md`.
 
 ## New token
 

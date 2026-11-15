@@ -38,7 +38,7 @@ const SCALE: Strength[] = ["weak", "medium", "strong", "new"];
       <Card className="min-w-0 gap-0 bg-secondary p-4 shadow-none">
         <div class="mb-2 flex items-center justify-between gap-2">
           <h2 class="text-foreground text-xl font-bold">{group.label}</h2>
-          <Badge variant={g.variant} aria-label={`Group ${group.label}: ${g.label}`}>
+          <Badge variant={g.variant} role="img" aria-label={`Group ${group.label}: ${g.label}`}>
             <span aria-hidden="true">{g.symbol}</span>
             {g.label}
           </Badge>
@@ -58,7 +58,7 @@ const SCALE: Strength[] = ["weak", "medium", "strong", "new"];
                   </span>
                   <span class="text-muted-foreground text-base break-words">{c.romaji}</span>
                 </span>
-                <Badge variant={s.variant} aria-label={`${c.romaji}: ${s.label}`}>
+                <Badge variant={s.variant} role="img" aria-label={`${c.romaji}: ${s.label}`}>
                   <span aria-hidden="true">{s.symbol}</span>
                   {s.label}
                 </Badge>

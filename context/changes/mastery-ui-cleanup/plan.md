@@ -6,7 +6,7 @@ Make `/mastery` (`src/pages/mastery.astro`) read the design tokens and shared co
 
 ## Current State Analysis
 
-- Contract variant: existing design system, extended (`dashboard-ui-cleanup`, `practice-ui-cleanup`). Values: `src/styles/global.css`; raw values and mapping: `context/archive/2026-11-14-dashboard-ui-cleanup/tokens.md`, `context/changes/practice-ui-cleanup/tokens.md`.
+- Contract variant: existing design system, extended (`dashboard-ui-cleanup`, `practice-ui-cleanup`). Values: `src/styles/global.css`; raw values and mapping: `context/archive/2026-11-14-dashboard-ui-cleanup/tokens.md`, `context/archive/2026-11-14-practice-ui-cleanup/tokens.md`.
 - `mastery.astro` has 11 scan hits, 0 role-token classes, 0 imports from `ui/` (`research.md` § View → source).
 - Strength map `STRENGTH` uses green/amber/red/white palette classes (`mastery.astro:15-18`); "Mastered" text `text-green-200` (`:56`); pills share `markerBase` (`:21-22,36,49,69`).
 - Page surface and group tiles are hand-built (`:27`, `:46`); back link purple (`:28`); h1 gradient (`:31`).
@@ -264,7 +264,7 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes markup 
 ## References
 
 - Related research: `context/changes/mastery-ui-cleanup/research.md`
-- Sibling change: `context/changes/practice-ui-cleanup/plan.md` (token `--success`, kitchen sink pattern)
+- Sibling change: `context/archive/2026-11-14-practice-ui-cleanup/plan.md` (token `--success`, kitchen sink pattern)
 - Token source: `src/styles/global.css`; view: `src/pages/mastery.astro`; logic: `src/lib/mastery.ts:32-69`
 - Archived design decisions: `context/archive/2026-11-14-group-mastery-view/plan.md`
 
@@ -330,12 +330,12 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes markup 
 
 #### Automated
 
-- [x] 5.1 `npm run check:ui` exits 0 on the default list (now including the mastery files) and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-amber-500`
-- [x] 5.2 Staging a throwaway `bg-green-600` in `src/pages/mastery.astro` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards
-- [x] 5.3 `CLAUDE.md` mentions `--warning`, `badge` and `kitchen-sink-mastery`, and passes `npx prettier --check CLAUDE.md`
-- [x] 5.4 Build and smoke pass: `npm run build` and `npm run smoke`
+- [x] 5.1 `npm run check:ui` exits 0 on the default list (now including the mastery files) and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-amber-500` — c81c580
+- [x] 5.2 Staging a throwaway `bg-green-600` in `src/pages/mastery.astro` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards — c81c580
+- [x] 5.3 `CLAUDE.md` mentions `--warning`, `badge` and `kitchen-sink-mastery`, and passes `npx prettier --check CLAUDE.md` — c81c580
+- [x] 5.4 Build and smoke pass: `npm run build` and `npm run smoke` — c81c580
 
 #### Manual
 
-- [ ] 5.5 `/10x-impl-review mastery-ui-cleanup` was run and every UI finding is fixed or recorded as deferred with a reason
+- [x] 5.5 `/10x-impl-review mastery-ui-cleanup` was run and every UI finding is fixed or recorded as deferred with a reason
 - [ ] 5.6 The merge checklist `.claude/skills/10x-ui/references/ui-quality-checklist.md` was walked, and CI is not treated as the gate

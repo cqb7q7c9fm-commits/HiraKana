@@ -17,13 +17,13 @@ Make `/mastery` use the design tokens and shared components that already exist i
 
 ## Key Decisions Made
 
-| Decision | Choice | Why | Source |
-| --- | --- | --- | --- |
-| Colour of `medium` | New `--warning` token (amber-300) | Keeps the green/amber/red scale and mirrors `--success` | Plan |
-| Strength pills | `ui/badge` via shadcn, status variants | One shared component, reusable for hot-5/results | Plan |
-| Empty state / error UI | Deferred | Keeps it a cleanup; all-"New" page is valid, error not swallowed by design | Plan |
-| Kitchen sink input | Extract `MasteryGrid.astro` taking `groups` | Page and sink share markup; `buildGroupMastery` is pure | Research |
-| Colour-only status | Keep label, symbol, `aria-label` | Archived requirement (`group-mastery-view` plan) | Research |
+| Decision               | Choice                                      | Why                                                                        | Source   |
+| ---------------------- | ------------------------------------------- | -------------------------------------------------------------------------- | -------- |
+| Colour of `medium`     | New `--warning` token (amber-300)           | Keeps the green/amber/red scale and mirrors `--success`                    | Plan     |
+| Strength pills         | `ui/badge` via shadcn, status variants      | One shared component, reusable for hot-5/results                           | Plan     |
+| Empty state / error UI | Deferred                                    | Keeps it a cleanup; all-"New" page is valid, error not swallowed by design | Plan     |
+| Kitchen sink input     | Extract `MasteryGrid.astro` taking `groups` | Page and sink share markup; `buildGroupMastery` is pure                    | Research |
+| Colour-only status     | Keep label, symbol, `aria-label`            | Archived requirement (`group-mastery-view` plan)                           | Research |
 
 ## Scope
 
@@ -37,13 +37,13 @@ Contract before pixels: library (`Badge`, baseline screenshots), token (`--warni
 
 ## Phases at a Glance
 
-| Phase | What it delivers | Key risk |
-| --- | --- | --- |
-| 1. Baseline and library | `ui/badge.tsx`, 4 before screenshots | shadcn CLI may add a stray `cn` dependency |
-| 2. Token `warning` | `--warning` + `tokens.md` | `global.css` shared with practice-ui-cleanup |
-| 3. View | Page on `Card`/`Badge`, `MasteryGrid.astro`, scan 11 → 0 | Shade shifts; no layout shift allowed |
-| 4. States and gate | `/dev/kitchen-sink-mastery` + screenshots | N/A cells need explicit reasons |
-| 5. Guard | `CLEANED_VIEWS`, `lint-staged`, `CLAUDE.md` | Merge with practice's edits to the same files |
+| Phase                   | What it delivers                                         | Key risk                                      |
+| ----------------------- | -------------------------------------------------------- | --------------------------------------------- |
+| 1. Baseline and library | `ui/badge.tsx`, 4 before screenshots                     | shadcn CLI may add a stray `cn` dependency    |
+| 2. Token `warning`      | `--warning` + `tokens.md`                                | `global.css` shared with practice-ui-cleanup  |
+| 3. View                 | Page on `Card`/`Badge`, `MasteryGrid.astro`, scan 11 → 0 | Shade shifts; no layout shift allowed         |
+| 4. States and gate      | `/dev/kitchen-sink-mastery` + screenshots                | N/A cells need explicit reasons               |
+| 5. Guard                | `CLEANED_VIEWS`, `lint-staged`, `CLAUDE.md`              | Merge with practice's edits to the same files |
 
 **Prerequisites:** `global.css` clean in `git status` before Phase 2; local Supabase and a test account for screenshots.
 **Estimated effort:** ~2-3 sessions across 5 phases.
