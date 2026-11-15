@@ -42,7 +42,7 @@ const perfect = session ? (session.score ?? 0) === session.total : false;
       </p>
     </div>
     {mistakes.length === 0 ? (
-      <p class="text-success text-center">Perfect session! Every character was recognised correctly.</p>
+      perfect && <p class="text-success text-center">Perfect session! Every character was recognised correctly.</p>
     ) : (
       <div class="space-y-2">
         <h2 class="text-muted-foreground text-sm font-medium">Characters to review</h2>
