@@ -258,12 +258,12 @@ Presentation only; no data or API change. Rollback is reverting the page, compon
 
 #### Automated
 
-- [x] 3.1 npm run check:ui passes and includes the three results files
-- [x] 3.2 A deliberate literal makes the check exit non-zero
-- [x] 3.3 Linting, types and build pass
+- [x] 3.1 npm run check:ui passes and includes the three results files — 4ca59a3
+- [x] 3.2 A deliberate literal makes the check exit non-zero — 4ca59a3
+- [x] 3.3 Linting, types and build pass — 4ca59a3
 
 #### Manual
 
-- [x] 3.4 Staged literal triggers the lint-staged check on commit
-- [x] 3.5 CLAUDE.md mentions the results gate and ResultsList
-- [x] 3.6 Review findings fixed or deferred with reasons in change.md
+- [x] 3.4 Staged literal triggers the lint-staged check on commit — 4ca59a3
+- [x] 3.5 CLAUDE.md mentions the results gate and ResultsList — 4ca59a3
+- [x] 3.6 Review findings fixed or deferred with reasons in change.md — 4ca59a3
