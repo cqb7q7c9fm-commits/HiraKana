@@ -316,24 +316,24 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes markup 
 
 #### Automated
 
-- [x] 4.1 `kitchen-sink-mastery.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and 404 on a fresh production build served with `wrangler dev`
-- [x] 4.2 Hard-coded scan on `kitchen-sink-mastery.astro` returns 0 lines
-- [x] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 4.1 `kitchen-sink-mastery.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and 404 on a fresh production build served with `wrangler dev` — c9ac979
+- [x] 4.2 Hard-coded scan on `kitchen-sink-mastery.astro` returns 0 lines — c9ac979
+- [x] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build` — c9ac979
 
 #### Manual
 
-- [x] 4.4 The page shows all four strength variants of `Badge`, the three grid fixtures and every matrix cell (shown or N/A with reason)
-- [x] 4.5 Success, warning, destructive and muted text are readable on the card and page background (contrast by eye)
-- [x] 4.6 Desktop and 390 px screenshots are saved in the change's `screens/`
+- [x] 4.4 The page shows all four strength variants of `Badge`, the three grid fixtures and every matrix cell (shown or N/A with reason) — c9ac979
+- [x] 4.5 Success, warning, destructive and muted text are readable on the card and page background (contrast by eye) — c9ac979
+- [x] 4.6 Desktop and 390 px screenshots are saved in the change's `screens/` — c9ac979
 
 ### Phase 5: Guard — rule and check
 
 #### Automated
 
-- [ ] 5.1 `npm run check:ui` exits 0 on the default list (now including the mastery files) and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-amber-500`
-- [ ] 5.2 Staging a throwaway `bg-green-600` in `src/pages/mastery.astro` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards
-- [ ] 5.3 `CLAUDE.md` mentions `--warning`, `badge` and `kitchen-sink-mastery`, and passes `npx prettier --check CLAUDE.md`
-- [ ] 5.4 Build and smoke pass: `npm run build` and `npm run smoke`
+- [x] 5.1 `npm run check:ui` exits 0 on the default list (now including the mastery files) and `node scripts/check-hardcoded-ui.mjs` exits 1 on a throwaway file containing `bg-amber-500`
+- [x] 5.2 Staging a throwaway `bg-green-600` in `src/pages/mastery.astro` makes `npx lint-staged` exit non-zero, and the tree is restored afterwards
+- [x] 5.3 `CLAUDE.md` mentions `--warning`, `badge` and `kitchen-sink-mastery`, and passes `npx prettier --check CLAUDE.md`
+- [x] 5.4 Build and smoke pass: `npm run build` and `npm run smoke`
 
 #### Manual
 

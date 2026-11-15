@@ -20,6 +20,10 @@ const CLEANED_VIEWS = [
   "src/pages/hot-5.astro",
   "src/components/HotFiveList.astro",
   "src/pages/dev/kitchen-sink-hot-5.astro",
+  "src/pages/mastery.astro",
+  "src/components/mastery/MasteryGrid.astro",
+  "src/components/ui/badge.tsx",
+  "src/pages/dev/kitchen-sink-mastery.astro",
 ];
 
 const PALETTE =

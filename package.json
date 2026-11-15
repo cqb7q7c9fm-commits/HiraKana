@@ -70,6 +70,12 @@
     "src/{pages/hot-5,pages/dev/kitchen-sink-hot-5,components/HotFiveList}.astro": [
       "node scripts/check-hardcoded-ui.mjs"
     ],
+    "src/{pages/mastery,pages/dev/kitchen-sink-mastery,components/mastery/MasteryGrid}.astro": [
+      "node scripts/check-hardcoded-ui.mjs"
+    ],
+    "src/components/ui/badge.tsx": [
+      "node scripts/check-hardcoded-ui.mjs"
+    ],
     "*.{json,css,md}": [
       "prettier --write"
     ]
