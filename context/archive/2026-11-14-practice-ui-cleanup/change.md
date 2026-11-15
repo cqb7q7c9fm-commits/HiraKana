@@ -1,10 +1,10 @@
 ---
 change_id: practice-ui-cleanup
 title: Practice UI cleanup
-status: impl_reviewed
+status: archived
 created: 2026-11-14
 updated: 2026-11-15
-archived_at: null
+archived_at: 2026-11-15T11:33:34Z
 ---
 
 ## Notes
