@@ -8,11 +8,20 @@ interface Props {
   failed?: boolean;
 }
 
-const { sessions } = Astro.props;
+const { sessions, failed = false } = Astro.props;
 const cta = buttonVariants({ size: "lg" });
+const retry = buttonVariants({ variant: "outline", size: "lg" });
 ---
 
-{sessions.length === 0 ? (
+{failed ? (
+  <div class="text-center" role="alert">
+    <p class="text-destructive font-medium">Couldn't load your results.</p>
+    <p class="text-muted-foreground mt-1 text-sm">Something went wrong on our side. Try again in a moment.</p>
+    <a href="/results" class:list={[retry, "mt-4"]}>
+      Try again
+    </a>
+  </div>
+) : sessions.length === 0 ? (
   <div class="text-center">
     <p class="text-muted-foreground">No completed sessions yet.</p>
     <a href="/practice" class:list={[cta, "mt-4"]}>
@@ -35,7 +44,12 @@ const cta = buttonVariants({ size: "lg" });
               {ALPHABET_LABELS[session.alphabet]} · {DIRECTION_LABELS[session.direction]}
             </span>
           </span>
-          <span class="text-foreground shrink-0 text-2xl font-bold">
+          <span
+            class:list={[
+              "shrink-0 text-2xl font-bold",
+              session.score === session.total ? "text-success" : "text-foreground",
+            ]}
+          >
             {session.score ?? 0}/{session.total}
           </span>
         </a>

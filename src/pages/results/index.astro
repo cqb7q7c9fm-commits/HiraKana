@@ -3,13 +3,27 @@ import Layout from "@/layouts/Layout.astro";
 import ResultsList from "@/components/results/ResultsList.astro";
 import { Card } from "@/components/ui/card";
 import { listResults } from "@/lib/services/session-store";
+import type { SessionRecord } from "@/types";
 
 const user = Astro.locals.user;
 const supabase = Astro.locals.supabase;
+
+let sessions: SessionRecord[] = [];
+let failed = false;
 if (!user || !supabase) {
-  return new Response("Supabase is not configured", { status: 500 });
+  // eslint-disable-next-line no-console -- the only trace of a failed results load
+  console.error("results: Supabase is not configured");
+  failed = true;
+} else {
+  try {
+    sessions = await listResults(supabase, user.id);
+  } catch (error) {
+    // eslint-disable-next-line no-console -- the only trace of a failed results load
+    console.error("results: failed to list sessions", error);
+    failed = true;
+  }
 }
-const sessions = await listResults(supabase, user.id);
+if (failed) Astro.response.status = 500;
 ---
 
 <Layout title="Results">
@@ -22,7 +36,7 @@ const sessions = await listResults(supabase, user.id);
         ← Back to dashboard
       </a>
       <h1 class="text-foreground mb-6 text-3xl font-bold">Results</h1>
-      <ResultsList sessions={sessions} />
+      <ResultsList sessions={sessions} failed={failed} />
     </Card>
   </div>
 </Layout>
