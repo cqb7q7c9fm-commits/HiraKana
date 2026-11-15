@@ -1,0 +1,40 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+import type { HotFiveItem } from "@/types";
+
+interface Props {
+  items: HotFiveItem[];
+}
+
+const { items } = Astro.props;
+const cta = buttonVariants({ size: "lg" });
+---
+
+{items.length === 0 ? (
+  <div class="text-center">
+    <p class="text-muted-foreground">No mistakes in your recent answers.</p>
+    <a href="/practice" class:list={[cta, "mt-4"]}>
+      Start practice
+    </a>
+  </div>
+) : (
+  <ol class="space-y-2" aria-label="Your five most difficult characters">
+    {items.map((item, index) => (
+      <li
+        class="border-border bg-muted flex items-center justify-between gap-3 rounded-xl border px-4 py-3"
+        aria-label={`${index + 1}. ${item.romaji}, ${item.errors} errors out of ${item.answers} answers`}
+      >
+        <span class="flex min-w-0 items-center gap-3">
+          <span class="text-muted-foreground w-6 shrink-0 text-lg font-bold">{index + 1}</span>
+          <span class="text-foreground text-3xl" lang="ja">
+            {item.hiragana} {item.katakana}
+          </span>
+          <span class="text-muted-foreground text-lg break-words">{item.romaji}</span>
+        </span>
+        <span class="text-foreground shrink-0 text-lg font-bold">
+          {item.errors}/{item.answers}
+        </span>
+      </li>
+    ))}
+  </ol>
+)}

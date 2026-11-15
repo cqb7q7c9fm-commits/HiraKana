@@ -38,6 +38,9 @@ export interface CharStat {
   errors: number;
 }
 
+/** One row of the Hot 5 list: a hard character with both kana forms. */
+export type HotFiveItem = CharStat & { hiragana: string; katakana: string };
+
 export type PracticeStep = "setup" | "question" | "feedback" | "summary";
 
 /** A saved practice session as exposed to the client. */
