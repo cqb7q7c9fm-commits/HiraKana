@@ -336,29 +336,29 @@ None. No data, schema or API contract changes. Phase 1 adds a shadcn file only; 
 
 #### Automated
 
-- [x] 1.1 `ui/input.tsx` exists, exports `Input`, and no new dependency appears in `package.json`/`package-lock.json`
-- [x] 1.2 Hard-coded scan on `src/components/ui/input.tsx` returns 0 lines
-- [x] 1.3 Linting and types pass (`npm run lint`, `npx astro check`)
-- [x] 1.4 6 baseline screenshots and `tokens.md` exist in the change folder
+- [x] 1.1 `ui/input.tsx` exists, exports `Input`, and no new dependency appears in `package.json`/`package-lock.json` — 5f2d200
+- [x] 1.2 Hard-coded scan on `src/components/ui/input.tsx` returns 0 lines — 5f2d200
+- [x] 1.3 Linting and types pass (`npm run lint`, `npx astro check`) — 5f2d200
+- [x] 1.4 6 baseline screenshots and `tokens.md` exist in the change folder — 5f2d200
 
 #### Manual
 
-- [x] 1.5 Baseline screenshots show signin, signup, confirm-email at both widths, plus a field error on signin
+- [x] 1.5 Baseline screenshots show signin, signup, confirm-email at both widths, plus a field error on signin — 5f2d200
 
 ### Phase 2: Views from tokens and components
 
 #### Automated
 
-- [ ] 2.1 Hard-coded scan returns 0 on the 9 auth view files
-- [ ] 2.2 Pages import `ui/card`, `FormField` imports `ui/input`, `PasswordToggle` imports `ui/button`
-- [ ] 2.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 2.1 Hard-coded scan returns 0 on the 9 auth view files
+- [x] 2.2 Pages import `ui/card`, `FormField` imports `ui/input`, `PasswordToggle` imports `ui/button`
+- [x] 2.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
 
 #### Manual
 
-- [ ] 2.4 Desktop and 390 px "after" screenshots show every difference from baseline explained
-- [ ] 2.5 A 30+ character password no longer runs under the eye icon
-- [ ] 2.6 Tab order is email, password, eye, submit, link, and the eye button shows the focus ring
-- [ ] 2.7 Link and muted-text contrast is acceptable on the cosmic background
+- [x] 2.4 Desktop and 390 px "after" screenshots show every difference from baseline explained
+- [x] 2.5 A 30+ character password no longer runs under the eye icon
+- [x] 2.6 Tab order is email, password, eye, submit, link, and the eye button shows the focus ring
+- [x] 2.7 Link and muted-text contrast is acceptable on the cosmic background
 
 ### Phase 3: Entry point and error semantics
 
