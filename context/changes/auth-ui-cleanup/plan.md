@@ -381,25 +381,25 @@ None. No data, schema or API contract changes. Phase 1 adds a shadcn file only; 
 
 #### Automated
 
-- [x] 4.1 `/dev/kitchen-sink-auth` returns 200 in dev and 404 against the production preview
-- [x] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-auth.astro` returns 0 lines
-- [x] 4.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 4.1 `/dev/kitchen-sink-auth` returns 200 in dev and 404 against the production preview — 42e37e6
+- [x] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-auth.astro` returns 0 lines — 42e37e6
+- [x] 4.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`) — 42e37e6
 
 #### Manual
 
-- [x] 4.4 All 7 states (default, hover, focus-visible, disabled, error, empty, loading) are shown or marked N/A with a reason
-- [x] 4.5 Desktop and 390 px "after" screenshots exist and each difference from "before" is explained
+- [x] 4.4 All 7 states (default, hover, focus-visible, disabled, error, empty, loading) are shown or marked N/A with a reason — 42e37e6
+- [x] 4.5 Desktop and 390 px "after" screenshots exist and each difference from "before" is explained — 42e37e6
 
 ### Phase 5: Guard
 
 #### Automated
 
-- [ ] 5.1 `npm run check:ui` passes and `CLEANED_VIEWS` lists the auth files
-- [ ] 5.2 A deliberately dirtied file fails the check and is then removed
-- [ ] 5.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [ ] 5.4 `npm run smoke` passes
+- [x] 5.1 `npm run check:ui` passes and `CLEANED_VIEWS` lists the auth files
+- [x] 5.2 A deliberately dirtied file fails the check and is then removed
+- [x] 5.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 5.4 `npm run smoke` passes
 
 #### Manual
 
-- [ ] 5.5 `CLAUDE.md` names `/dev/kitchen-sink-auth` and the `AUTH_ROUTES` rule, with no one-off-value instruction
-- [ ] 5.6 A staged edit adding a palette class to a cleaned auth file is blocked by the hook
+- [x] 5.5 `CLAUDE.md` names `/dev/kitchen-sink-auth` and the `AUTH_ROUTES` rule, with no one-off-value instruction
+- [x] 5.6 A staged edit adding a palette class to a cleaned auth file is blocked by the hook

@@ -30,6 +30,18 @@ const CLEANED_VIEWS = [
   "src/pages/results/[id].astro",
   "src/components/results/ResultDetail.astro",
   "src/pages/dev/kitchen-sink-results-detail.astro",
+  "src/pages/auth/signin.astro",
+  "src/pages/auth/signup.astro",
+  "src/pages/auth/confirm-email.astro",
+  "src/components/auth/FormField.tsx",
+  "src/components/auth/PasswordToggle.tsx",
+  "src/components/auth/ServerError.tsx",
+  "src/components/auth/SignInForm.tsx",
+  "src/components/auth/SignUpForm.tsx",
+  "src/components/auth/SubmitButton.tsx",
+  "src/components/auth/AuthStatesFixture.tsx",
+  "src/components/ui/input.tsx",
+  "src/pages/dev/kitchen-sink-auth.astro",
 ];
 
 const PALETTE =
