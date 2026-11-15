@@ -27,6 +27,8 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.871 0.15 154.449);
+  /* --warning is Tailwind amber-300 (see context/changes/mastery-ui-cleanup/tokens.md) */
+  --warning: oklch(0.879 0.169 91.605);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.714 0.203 305.504);
@@ -86,6 +88,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

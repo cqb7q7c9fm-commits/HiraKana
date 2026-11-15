@@ -276,26 +276,26 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes markup 
 
 #### Automated
 
-- [x] 1.1 `src/components/ui/badge.tsx` exists, exports `Badge` and `badgeVariants`, and `git diff --stat package.json package-lock.json` shows no new dependency besides what shadcn lists for badge (expected: none)
-- [x] 1.2 Hard-coded scan on `src/components/ui/badge.tsx` returns 0 lines
-- [x] 1.3 Linting and types pass: `npm run lint` and `npx astro check`
-- [x] 1.4 4 baseline files exist: `ls context/changes/mastery-ui-cleanup/screens/mastery-*-before-*.png | wc -l` prints `4`
+- [x] 1.1 `src/components/ui/badge.tsx` exists, exports `Badge` and `badgeVariants`, and `git diff --stat package.json package-lock.json` shows no new dependency besides what shadcn lists for badge (expected: none) — 04a921f
+- [x] 1.2 Hard-coded scan on `src/components/ui/badge.tsx` returns 0 lines — 04a921f
+- [x] 1.3 Linting and types pass: `npm run lint` and `npx astro check` — 04a921f
+- [x] 1.4 4 baseline files exist: `ls context/changes/mastery-ui-cleanup/screens/mastery-*-before-*.png | wc -l` prints `4` — 04a921f
 
 #### Manual
 
-- [x] 1.5 Baseline screenshots show the empty and mixed states at both widths
+- [x] 1.5 Baseline screenshots show the empty and mixed states at both widths — 04a921f
 
 ### Phase 2: Token values — `warning`
 
 #### Automated
 
-- [ ] 2.1 `tokens.md` exists in the change folder; `global.css` has `--warning:` in the shared block and `--color-warning:` in `@theme inline`
-- [ ] 2.2 The change to `global.css` is additive: `git diff --numstat src/styles/global.css` shows 0 deleted lines
-- [ ] 2.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 2.1 `tokens.md` exists in the change folder; `global.css` has `--warning:` in the shared block and `--color-warning:` in `@theme inline`
+- [x] 2.2 The change to `global.css` is additive: `git diff --numstat src/styles/global.css` shows 0 deleted lines
+- [x] 2.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
 
 #### Manual
 
-- [ ] 2.4 A signed-in `/dashboard` and `/practice` render unchanged (the token is additive)
+- [x] 2.4 A signed-in `/dashboard` and `/practice` render unchanged (the token is additive)
 
 ### Phase 3: View — mastery from tokens and components
 
