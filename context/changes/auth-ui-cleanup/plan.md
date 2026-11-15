@@ -394,12 +394,12 @@ None. No data, schema or API contract changes. Phase 1 adds a shadcn file only; 
 
 #### Automated
 
-- [x] 5.1 `npm run check:ui` passes and `CLEANED_VIEWS` lists the auth files
-- [x] 5.2 A deliberately dirtied file fails the check and is then removed
-- [x] 5.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [x] 5.4 `npm run smoke` passes
+- [x] 5.1 `npm run check:ui` passes and `CLEANED_VIEWS` lists the auth files — c1e7487
+- [x] 5.2 A deliberately dirtied file fails the check and is then removed — c1e7487
+- [x] 5.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`) — c1e7487
+- [x] 5.4 `npm run smoke` passes — c1e7487
 
 #### Manual
 
-- [x] 5.5 `CLAUDE.md` names `/dev/kitchen-sink-auth` and the `AUTH_ROUTES` rule, with no one-off-value instruction
-- [x] 5.6 A staged edit adding a palette class to a cleaned auth file is blocked by the hook
+- [x] 5.5 `CLAUDE.md` names `/dev/kitchen-sink-auth` and the `AUTH_ROUTES` rule, with no one-off-value instruction — c1e7487
+- [x] 5.6 A staged edit adding a palette class to a cleaned auth file is blocked by the hook — c1e7487
