@@ -50,6 +50,7 @@ const retry = buttonVariants({ variant: "outline", size: "lg" });
               session.score === session.total ? "text-success" : "text-foreground",
             ]}
           >
+            <span class="sr-only">Score </span>
             {session.score ?? 0}/{session.total}
           </span>
         </a>

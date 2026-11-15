@@ -24,6 +24,9 @@ const CLEANED_VIEWS = [
   "src/components/mastery/MasteryGrid.astro",
   "src/components/ui/badge.tsx",
   "src/pages/dev/kitchen-sink-mastery.astro",
+  "src/pages/results/index.astro",
+  "src/components/results/ResultsList.astro",
+  "src/pages/dev/kitchen-sink-results.astro",
 ];
 
 const PALETTE =

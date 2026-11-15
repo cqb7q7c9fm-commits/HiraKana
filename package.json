@@ -76,6 +76,9 @@
     "src/components/ui/badge.tsx": [
       "node scripts/check-hardcoded-ui.mjs"
     ],
+    "src/{pages/results/index,pages/dev/kitchen-sink-results,components/results/ResultsList}.astro": [
+      "node scripts/check-hardcoded-ui.mjs"
+    ],
     "*.{json,css,md}": [
       "prettier --write"
     ]
