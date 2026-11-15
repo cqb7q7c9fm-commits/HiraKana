@@ -1,0 +1,45 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+import { formatSessionDate, DIRECTION_LABELS, ALPHABET_LABELS } from "@/lib/results-format";
+import type { SessionRecord } from "@/types";
+
+interface Props {
+  sessions: SessionRecord[];
+  failed?: boolean;
+}
+
+const { sessions } = Astro.props;
+const cta = buttonVariants({ size: "lg" });
+---
+
+{sessions.length === 0 ? (
+  <div class="text-center">
+    <p class="text-muted-foreground">No completed sessions yet.</p>
+    <a href="/practice" class:list={[cta, "mt-4"]}>
+      Start practice
+    </a>
+  </div>
+) : (
+  <ul class="space-y-2">
+    {sessions.map((session) => (
+      <li>
+        <a
+          href={`/results/${session.id}`}
+          class="border-border bg-muted hover:bg-accent focus-visible:ring-ring/50 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 outline-none transition-colors focus-visible:ring-3"
+        >
+          <span class="min-w-0">
+            <span class="text-muted-foreground block text-sm">
+              {formatSessionDate(session.completedAt ?? session.createdAt)}
+            </span>
+            <span class="text-foreground block break-words">
+              {ALPHABET_LABELS[session.alphabet]} · {DIRECTION_LABELS[session.direction]}
+            </span>
+          </span>
+          <span class="text-foreground shrink-0 text-2xl font-bold">
+            {session.score ?? 0}/{session.total}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
