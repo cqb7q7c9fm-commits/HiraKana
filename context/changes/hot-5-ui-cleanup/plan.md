@@ -245,12 +245,12 @@ Presentation only; no data or API change. Rollback is reverting the page, compon
 
 #### Automated
 
-- [x] 3.1 npm run check:ui passes and includes the three hot-5 files
-- [x] 3.2 A deliberate literal makes the check exit non-zero
-- [x] 3.3 Linting, types and build pass
+- [x] 3.1 npm run check:ui passes and includes the three hot-5 files — 2e6ac93
+- [x] 3.2 A deliberate literal makes the check exit non-zero — 2e6ac93
+- [x] 3.3 Linting, types and build pass — 2e6ac93
 
 #### Manual
 
-- [x] 3.4 Staged literal triggers the lint-staged check on commit
-- [x] 3.5 CLAUDE.md mentions the hot-5 gate and HotFiveList
-- [x] 3.6 Review findings fixed or deferred with reasons in change.md
+- [x] 3.4 Staged literal triggers the lint-staged check on commit — 2e6ac93
+- [x] 3.5 CLAUDE.md mentions the hot-5 gate and HotFiveList — 2e6ac93
+- [x] 3.6 Review findings fixed or deferred with reasons in change.md — 2e6ac93

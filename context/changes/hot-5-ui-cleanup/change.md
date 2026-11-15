@@ -1,7 +1,7 @@
 ---
 change_id: hot-5-ui-cleanup
 title: Hot 5 UI cleanup
-status: implementing
+status: implemented
 created: 2026-11-15
 updated: 2026-11-15
 archived_at: null
