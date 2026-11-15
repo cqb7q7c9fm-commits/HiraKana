@@ -1,0 +1,232 @@
+---
+// Dev-only visual gate for /practice (10x-ui, change practice-ui-cleanup). Never served in production builds.
+import Layout from "@/layouts/Layout.astro";
+import { QuestionStep } from "@/components/practice/QuestionStep";
+import { SetupStep } from "@/components/practice/SetupStep";
+import { SummaryStep } from "@/components/practice/SummaryStep";
+import { SyncBanner } from "@/components/practice/SyncBanner";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChoiceButton } from "@/components/ui/choice-button";
+import { KANA } from "@/lib/kana";
+import type { AnswerRecord, Question } from "@/types";
+
+export const prerender = false;
+
+if (import.meta.env.PROD) {
+  return new Response(null, { status: 404 });
+}
+
+const noop = () => undefined;
+
+function question(entryIndex: number, options: string[]): Question {
+  const entry = KANA[entryIndex];
+  return { entry, prompt: entry.hiragana, options, correctIndex: options.indexOf(entry.romaji) };
+}
+
+const sample = question(0, ["to", "a", "so", "zu"]);
+const wrongAnswers: AnswerRecord[] = [
+  { question: question(1, ["a", "i", "ka", "ru"]), chosenIndex: 0 },
+  { question: question(5, ["ka", "ki", "ku", "ke"]), chosenIndex: 1 },
+  { question: question(10, ["sa", "shi", "su", "se"]), chosenIndex: 2 },
+];
+const perfectAnswers: AnswerRecord[] = [
+  { question: question(1, ["a", "i", "ka", "ru"]), chosenIndex: 1 },
+  { question: question(5, ["ka", "ki", "ku", "ke"]), chosenIndex: 0 },
+];
+
+const states = [
+  {
+    state: "default",
+    how: "Shown: Setup, Question (unanswered) and the ChoiceButton default/selected variants below.",
+    status: "shown",
+  },
+  {
+    state: "hover",
+    how: "Hover any button below. Evidence: screens/kitchen-sink-practice-hover-desktop.png (ChoiceButton and Button use --accent).",
+    status: "interaction",
+  },
+  {
+    state: "focus-visible",
+    how: "Tab through the buttons below. Evidence: screens/kitchen-sink-practice-focus-desktop.png (3px --ring at 50%).",
+    status: "interaction",
+  },
+  {
+    state: "disabled",
+    how: "Shown: ChoiceButton disabled, answered Question options, Start while loading.",
+    status: "shown",
+  },
+  {
+    state: "error",
+    how: "Shown: wrong answer (destructive) and Sync banner failed / session expired.",
+    status: "shown",
+  },
+  { state: "empty", how: 'Shown: Summary "Perfect session" (no mistakes to review).', status: "shown" },
+  {
+    state: "loading",
+    how: 'Shown: Setup and Summary buttons with spinner and "Starting…", Sync banner "Saving…".',
+    status: "shown",
+  },
+];
+---
+
+<Layout title="Kitchen sink: practice">
+  <div class="bg-cosmic flex min-h-screen flex-col items-center gap-6 p-4">
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>
+          <h1 class="text-foreground text-2xl font-bold">Kitchen sink: practice</h1>
+        </CardTitle>
+        <CardDescription>Seven-state matrix on fixtures. Dev only; returns 404 in production builds.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-muted-foreground border-b">
+              <th class="py-2 pr-4 font-medium">State</th>
+              <th class="py-2 pr-4 font-medium">Status</th>
+              <th class="py-2 font-medium">Where / why</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map((row) => (
+              <tr class="border-b align-top">
+                <td class="text-foreground py-2 pr-4 font-medium">{row.state}</td>
+                <td class="py-2 pr-4">{row.status}</td>
+                <td class="text-muted-foreground py-2">{row.how}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </CardContent>
+    </Card>
+
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>ChoiceButton</CardTitle>
+        <CardDescription>default · selected · correct · wrong · dimmed · disabled</CardDescription>
+      </CardHeader>
+      <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <ChoiceButton className="min-h-16 px-3 py-2 text-xl">default</ChoiceButton>
+        <ChoiceButton variant="selected" className="min-h-16 px-3 py-2 text-xl">
+          selected
+        </ChoiceButton>
+        <ChoiceButton variant="correct" className="min-h-16 px-3 py-2 text-xl">
+          correct
+        </ChoiceButton>
+        <ChoiceButton variant="wrong" className="min-h-16 px-3 py-2 text-xl">
+          wrong
+        </ChoiceButton>
+        <ChoiceButton variant="dimmed" className="min-h-16 px-3 py-2 text-xl">
+          dimmed
+        </ChoiceButton>
+        <ChoiceButton disabled className="min-h-16 px-3 py-2 text-xl">
+          disabled
+        </ChoiceButton>
+      </CardContent>
+    </Card>
+
+    <div class="grid w-full max-w-5xl gap-6 lg:grid-cols-2">
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Setup · idle</p>
+        <SetupStep
+          initialAlphabet="hiragana"
+          initialDirection="kana-to-romaji"
+          initialGroup={null}
+          starting={false}
+          onStart={noop}
+        />
+      </Card>
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Setup · loading (Start pressed)</p>
+        <SetupStep
+          initialAlphabet="katakana"
+          initialDirection="romaji-to-kana"
+          initialGroup="k"
+          starting={true}
+          onStart={noop}
+        />
+      </Card>
+
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Question · unanswered</p>
+        <QuestionStep
+          question={sample}
+          index={0}
+          total={10}
+          direction="kana-to-romaji"
+          alphabet="hiragana"
+          selected={null}
+          onAnswer={noop}
+          onNext={noop}
+        />
+      </Card>
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Question · answered correctly</p>
+        <QuestionStep
+          question={sample}
+          index={1}
+          total={10}
+          direction="kana-to-romaji"
+          alphabet="hiragana"
+          selected={sample.correctIndex}
+          onAnswer={noop}
+          onNext={noop}
+        />
+      </Card>
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Question · answered wrongly</p>
+        <QuestionStep
+          question={sample}
+          index={2}
+          total={10}
+          direction="kana-to-romaji"
+          alphabet="hiragana"
+          selected={0}
+          onAnswer={noop}
+          onNext={noop}
+        />
+      </Card>
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Sync banner · pending / saved / failed / session expired</p>
+        <div class="space-y-3">
+          <SyncBanner status="pending" onRetry={noop} />
+          <SyncBanner status="saved" onRetry={noop} />
+          <SyncBanner status="failed" onRetry={noop} />
+          <SyncBanner status="failed" sessionExpired={true} onRetry={noop} />
+        </div>
+      </Card>
+
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Summary · with mistakes</p>
+        <SummaryStep
+          alphabet="hiragana"
+          score={7}
+          total={10}
+          answers={wrongAnswers}
+          result={null}
+          syncStatus="saved"
+          sessionExpired={false}
+          onRetry={noop}
+          onPracticeAgain={noop}
+          onChangeSettings={noop}
+        />
+      </Card>
+      <Card className="gap-0 rounded-2xl p-6">
+        <p class="text-muted-foreground mb-4 text-xs">Summary · perfect, loading, sync failed</p>
+        <SummaryStep
+          alphabet="hiragana"
+          score={10}
+          total={10}
+          answers={perfectAnswers}
+          result={null}
+          syncStatus="failed"
+          sessionExpired={false}
+          starting={true}
+          onRetry={noop}
+          onPracticeAgain={noop}
+          onChangeSettings={noop}
+        />
+      </Card>
+    </div>
+  </div>
+</Layout>

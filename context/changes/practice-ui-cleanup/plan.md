@@ -334,31 +334,31 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes only cl
 
 #### Automated
 
-- [x] 3.1 Hard-coded scan on `practice.astro`, `SetupStep.tsx`, `QuestionStep.tsx`, `SummaryStep.tsx` and `SyncBanner.tsx` returns 0 lines (was 36)
-- [x] 3.2 `SetupStep.tsx` and `QuestionStep.tsx` import `@/components/ui/choice-button`, and `practice.astro` imports `@/components/ui/card`
-- [x] 3.3 Hooks are untouched: `git diff --stat src/components/hooks src/components/practice/PracticeApp.tsx` is empty
-- [x] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 3.1 Hard-coded scan on `practice.astro`, `SetupStep.tsx`, `QuestionStep.tsx`, `SummaryStep.tsx` and `SyncBanner.tsx` returns 0 lines (was 36) — 6a3db29
+- [x] 3.2 `SetupStep.tsx` and `QuestionStep.tsx` import `@/components/ui/choice-button`, and `practice.astro` imports `@/components/ui/card` — 6a3db29
+- [x] 3.3 Hooks are untouched: `git diff --stat src/components/hooks src/components/practice/PracticeApp.tsx` is empty — 6a3db29
+- [x] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build` — 6a3db29
 
 #### Manual
 
-- [x] 3.5 "After" screenshots of the six steps at 1280 px and 390 px are saved as `practice-<step>-after-<desktop|mobile>.png`, and each difference from the baseline is explained; no layout shift
-- [x] 3.6 Keyboard: Tab enters each choice group, arrows/Home/End move selection as before, every control shows the focus ring, and after answering focus lands on Next
-- [x] 3.7 Start shows the spinner and "Starting…" while stats load (verified with a deliberately slow `/api/practice/stats`) and returns to "Start" if the session is restarted
-- [x] 3.8 Signed out, `/practice` redirects to `/auth/signin`
+- [x] 3.5 "After" screenshots of the six steps at 1280 px and 390 px are saved as `practice-<step>-after-<desktop|mobile>.png`, and each difference from the baseline is explained; no layout shift — 6a3db29
+- [x] 3.6 Keyboard: Tab enters each choice group, arrows/Home/End move selection as before, every control shows the focus ring, and after answering focus lands on Next — 6a3db29
+- [x] 3.7 Start shows the spinner and "Starting…" while stats load (verified with a deliberately slow `/api/practice/stats`) and returns to "Start" if the session is restarted — 6a3db29
+- [x] 3.8 Signed out, `/practice` redirects to `/auth/signin` — 6a3db29
 
 ### Phase 4: States and visual gate — kitchen sink
 
 #### Automated
 
-- [ ] 4.1 `src/pages/dev/kitchen-sink-practice.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and `404` on a fresh production build served with `wrangler dev`
-- [ ] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-practice.astro` returns 0 lines
-- [ ] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 4.1 `src/pages/dev/kitchen-sink-practice.astro` exists, exports `prerender = false`, returns 200 in `npm run dev` and `404` on a fresh production build served with `wrangler dev`
+- [x] 4.2 Hard-coded scan on `src/pages/dev/kitchen-sink-practice.astro` returns 0 lines
+- [x] 4.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
 
 #### Manual
 
-- [ ] 4.4 The page shows default, disabled, error, empty and loading cells; hover and focus-visible are demonstrated by interaction screenshots
-- [ ] 4.5 Success, destructive and muted text are readable on the card and on the page background (minimum contrast check by eye)
-- [ ] 4.6 Desktop and 390 px screenshots are saved in `context/changes/practice-ui-cleanup/screens/`
+- [x] 4.4 The page shows default, disabled, error, empty and loading cells; hover and focus-visible are demonstrated by interaction screenshots
+- [x] 4.5 Success, destructive and muted text are readable on the card and on the page background (minimum contrast check by eye)
+- [x] 4.6 Desktop and 390 px screenshots are saved in `context/changes/practice-ui-cleanup/screens/`
 
 ### Phase 5: Guard — rule and check
 
