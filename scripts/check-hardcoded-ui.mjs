@@ -17,6 +17,9 @@ const CLEANED_VIEWS = [
   "src/components/practice/SyncBanner.tsx",
   "src/components/ui/choice-button.tsx",
   "src/components/ui/spinner.tsx",
+  "src/pages/hot-5.astro",
+  "src/components/HotFiveList.astro",
+  "src/pages/dev/kitchen-sink-hot-5.astro",
 ];
 
 const PALETTE =

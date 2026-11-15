@@ -230,27 +230,27 @@ Presentation only; no data or API change. Rollback is reverting the page, compon
 
 #### Automated
 
-- [x] 2.1 Hard-coded scan on the three hot-5 files returns 0 lines
-- [x] 2.2 Kitchen sink returns 200 in dev and 404 in production build
-- [x] 2.3 Linting, types and build pass
-- [x] 2.4 npm run smoke passes
+- [x] 2.1 Hard-coded scan on the three hot-5 files returns 0 lines — 0cd8975
+- [x] 2.2 Kitchen sink returns 200 in dev and 404 in production build — 0cd8975
+- [x] 2.3 Linting, types and build pass — 0cd8975
+- [x] 2.4 npm run smoke passes — 0cd8975
 
 #### Manual
 
-- [x] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved
-- [x] 2.6 Forced failure shows in-layout error with working links and HTTP 500
-- [x] 2.7 Focus ring visible on back link, Start practice and Try again
+- [x] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved — 0cd8975
+- [x] 2.6 Forced failure shows in-layout error with working links and HTTP 500 — 0cd8975
+- [x] 2.7 Focus ring visible on back link, Start practice and Try again — 0cd8975
 
 ### Phase 3: Guard and rule
 
 #### Automated
 
-- [ ] 3.1 npm run check:ui passes and includes the three hot-5 files
-- [ ] 3.2 A deliberate literal makes the check exit non-zero
-- [ ] 3.3 Linting, types and build pass
+- [x] 3.1 npm run check:ui passes and includes the three hot-5 files
+- [x] 3.2 A deliberate literal makes the check exit non-zero
+- [x] 3.3 Linting, types and build pass
 
 #### Manual
 
-- [ ] 3.4 Staged literal triggers the lint-staged check on commit
-- [ ] 3.5 CLAUDE.md mentions the hot-5 gate and HotFiveList
-- [ ] 3.6 Review findings fixed or deferred with reasons in change.md
+- [x] 3.4 Staged literal triggers the lint-staged check on commit
+- [x] 3.5 CLAUDE.md mentions the hot-5 gate and HotFiveList
+- [x] 3.6 Review findings fixed or deferred with reasons in change.md

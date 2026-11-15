@@ -17,3 +17,9 @@ UI change via /10x-ui (cleanup, not restyle). Follows `dashboard-ui-cleanup` (ar
 - **Pre-audit:** 8 hard-coded scan hits in 1 file, 0 token-role classes, 0 imports from `src/components/ui/` (hand-built panel, rows and CTA link).
 - **Open points for research:** (1) `Card` for panel/rows and `buttonVariants()` on a plain `<a>` for "Start practice" (`Button asChild` does not work in Astro); (2) architecture: bare-text 500 when Supabase is missing, no error handling if `getCharStats` fails; (3) 7-state matrix: loading is N/A (SSR), empty/error need real states; kitchen sink coverage.
 - **Sequencing:** `practice-ui-cleanup` is still implementing and adds a `success` token; finish it before planning here to avoid colliding in `global.css`.
+
+## Deferred
+
+- **C5, shared back link:** the "← Back to dashboard" link is still copied per view (`hot-5.astro`, `mastery`, `practice`, `results`). Only the local link got `focus-visible`. A shared `BackLink` component belongs in its own change.
+- **Copy:** dashboard says "Hot-5", the page title and heading say "Hot 5". Copy-only, the dashboard is another view.
+- **Error state in other views:** `mastery.astro` and `results/index.astro` still throw on a failed `getCharStats`/load; they should copy the `HotFiveList` `failed` pattern.

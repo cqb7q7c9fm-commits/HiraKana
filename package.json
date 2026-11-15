@@ -67,6 +67,9 @@
     "src/components/{practice/*,ui/choice-button,ui/spinner}.tsx": [
       "node scripts/check-hardcoded-ui.mjs"
     ],
+    "src/{pages/hot-5,pages/dev/kitchen-sink-hot-5,components/HotFiveList}.astro": [
+      "node scripts/check-hardcoded-ui.mjs"
+    ],
     "*.{json,css,md}": [
       "prettier --write"
     ]
