@@ -1,0 +1,72 @@
+---
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import type { GroupMastery, Strength } from "@/lib/mastery";
+
+interface Props {
+  groups: GroupMastery[];
+}
+
+const { groups } = Astro.props;
+
+const STRENGTH: Record<
+  Strength,
+  { label: string; symbol: string; variant: "success" | "warning" | "destructive" | "muted" }
+> = {
+  strong: { label: "Strong", symbol: "▲", variant: "success" },
+  medium: { label: "Medium", symbol: "◆", variant: "warning" },
+  weak: { label: "Weak", symbol: "▼", variant: "destructive" },
+  new: { label: "New", symbol: "○", variant: "muted" },
+};
+const SCALE: Strength[] = ["weak", "medium", "strong", "new"];
+---
+
+<ul class="mb-6 flex flex-wrap gap-2" aria-label="Strength scale">
+  {SCALE.map((key) => (
+    <li class="flex">
+      <Badge variant={STRENGTH[key].variant}>
+        <span aria-hidden="true">{STRENGTH[key].symbol}</span>
+        {STRENGTH[key].label}
+      </Badge>
+    </li>
+  ))}
+</ul>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {groups.map((group) => {
+    const g = STRENGTH[group.strength];
+    return (
+      <Card className="min-w-0 gap-0 bg-secondary p-4 shadow-none">
+        <div class="mb-2 flex items-center justify-between gap-2">
+          <h2 class="text-foreground text-xl font-bold">{group.label}</h2>
+          <Badge variant={g.variant} aria-label={`Group ${group.label}: ${g.label}`}>
+            <span aria-hidden="true">{g.symbol}</span>
+            {g.label}
+          </Badge>
+        </div>
+        <p class="text-muted-foreground mb-3 text-sm">
+          {group.strongCount}/{group.total} strong
+          {group.mastered && <span class="text-success ml-2 font-semibold">Mastered</span>}
+        </p>
+        <ul class="space-y-1">
+          {group.chars.map((c) => {
+            const s = STRENGTH[c.strength];
+            return (
+              <li class="flex items-center justify-between gap-2 py-1">
+                <span class="flex min-w-0 items-center gap-2">
+                  <span class="text-2xl" lang="ja">
+                    {c.hiragana} {c.katakana}
+                  </span>
+                  <span class="text-muted-foreground text-base break-words">{c.romaji}</span>
+                </span>
+                <Badge variant={s.variant} aria-label={`${c.romaji}: ${s.label}`}>
+                  <span aria-hidden="true">{s.symbol}</span>
+                  {s.label}
+                </Badge>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+    );
+  })}
+</div>

@@ -289,28 +289,28 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes markup 
 
 #### Automated
 
-- [x] 2.1 `tokens.md` exists in the change folder; `global.css` has `--warning:` in the shared block and `--color-warning:` in `@theme inline`
-- [x] 2.2 The change to `global.css` is additive: `git diff --numstat src/styles/global.css` shows 0 deleted lines
-- [x] 2.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 2.1 `tokens.md` exists in the change folder; `global.css` has `--warning:` in the shared block and `--color-warning:` in `@theme inline` — 8ad5915
+- [x] 2.2 The change to `global.css` is additive: `git diff --numstat src/styles/global.css` shows 0 deleted lines — 8ad5915
+- [x] 2.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build` — 8ad5915
 
 #### Manual
 
-- [x] 2.4 A signed-in `/dashboard` and `/practice` render unchanged (the token is additive)
+- [x] 2.4 A signed-in `/dashboard` and `/practice` render unchanged (the token is additive) — 8ad5915
 
 ### Phase 3: View — mastery from tokens and components
 
 #### Automated
 
-- [ ] 3.1 Hard-coded scan on `mastery.astro`, `MasteryGrid.astro` and `badge.tsx` returns 0 lines (was 11)
-- [ ] 3.2 `MasteryGrid.astro` imports `@/components/ui/badge` and `@/components/ui/card`; `mastery.astro` imports `@/components/ui/card` and `MasteryGrid`
-- [ ] 3.3 Logic untouched: `git diff --stat src/lib src/middleware.ts` is empty
-- [ ] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 3.1 Hard-coded scan on `mastery.astro`, `MasteryGrid.astro` and `badge.tsx` returns 0 lines (was 11)
+- [x] 3.2 `MasteryGrid.astro` imports `@/components/ui/badge` and `@/components/ui/card`; `mastery.astro` imports `@/components/ui/card` and `MasteryGrid`
+- [x] 3.3 Logic untouched: `git diff --stat src/lib src/middleware.ts` is empty
+- [x] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
 
 #### Manual
 
-- [ ] 3.5 "After" screenshots saved as `mastery-<state>-after-<desktop|mobile>.png`; each difference from the baseline explained; no layout shift and no horizontal scroll at 390 px
-- [ ] 3.6 Strength is still readable in greyscale (label and symbol visible)
-- [ ] 3.7 Tab shows the focus ring on the back link; signed out, `/mastery` redirects to `/auth/signin`
+- [x] 3.5 "After" screenshots saved as `mastery-<state>-after-<desktop|mobile>.png`; each difference from the baseline explained; no layout shift and no horizontal scroll at 390 px
+- [x] 3.6 Strength is still readable in greyscale (label and symbol visible)
+- [x] 3.7 Tab shows the focus ring on the back link; signed out, `/mastery` redirects to `/auth/signin`
 
 ### Phase 4: States and visual gate — kitchen sink
 
