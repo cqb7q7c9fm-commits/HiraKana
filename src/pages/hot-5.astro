@@ -9,14 +9,27 @@ import { getCharStats } from "@/lib/services/session-store";
 
 const user = Astro.locals.user;
 const supabase = Astro.locals.supabase;
+
+let items: HotFiveItem[] = [];
+let failed = false;
 if (!user || !supabase) {
-  return new Response("Supabase is not configured", { status: 500 });
+  // eslint-disable-next-line no-console -- the only trace of a failed Hot 5 load
+  console.error("hot-5: Supabase is not configured");
+  failed = true;
+} else {
+  try {
+    const stats = await getCharStats(supabase);
+    items = rankHotFive(stats).flatMap((stat) => {
+      const entry = KANA.find((kana) => kana.romaji === stat.romaji);
+      return entry ? [{ ...stat, hiragana: entry.hiragana, katakana: entry.katakana }] : [];
+    });
+  } catch (error) {
+    // eslint-disable-next-line no-console -- the only trace of a failed Hot 5 load
+    console.error("hot-5: failed to load character stats", error);
+    failed = true;
+  }
 }
-const stats = await getCharStats(supabase);
-const items: HotFiveItem[] = rankHotFive(stats).flatMap((stat) => {
-  const entry = KANA.find((kana) => kana.romaji === stat.romaji);
-  return entry ? [{ ...stat, hiragana: entry.hiragana, katakana: entry.katakana }] : [];
-});
+if (failed) Astro.response.status = 500;
 ---
 
 <Layout title="Hot 5">
@@ -29,7 +42,7 @@ const items: HotFiveItem[] = rankHotFive(stats).flatMap((stat) => {
         ← Back to dashboard
       </a>
       <h1 class="text-foreground mb-6 text-3xl font-bold">Hot 5</h1>
-      <HotFiveList items={items} />
+      <HotFiveList items={items} failed={failed} />
     </Card>
   </div>
 </Layout>

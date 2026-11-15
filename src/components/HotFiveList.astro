@@ -4,13 +4,23 @@ import type { HotFiveItem } from "@/types";
 
 interface Props {
   items: HotFiveItem[];
+  failed?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, failed = false } = Astro.props;
 const cta = buttonVariants({ size: "lg" });
+const retry = buttonVariants({ variant: "outline", size: "lg" });
 ---
 
-{items.length === 0 ? (
+{failed ? (
+  <div class="text-center" role="alert">
+    <p class="text-destructive font-medium">Couldn't load your Hot 5.</p>
+    <p class="text-muted-foreground mt-1 text-sm">Something went wrong on our side. Try again in a moment.</p>
+    <a href="/hot-5" class:list={[retry, "mt-4"]}>
+      Try again
+    </a>
+  </div>
+) : items.length === 0 ? (
   <div class="text-center">
     <p class="text-muted-foreground">No mistakes in your recent answers.</p>
     <a href="/practice" class:list={[cta, "mt-4"]}>

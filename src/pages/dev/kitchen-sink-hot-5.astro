@@ -1,0 +1,117 @@
+---
+// Dev-only visual gate for /hot-5 (10x-ui, change hot-5-ui-cleanup). Never served in production builds.
+import Layout from "@/layouts/Layout.astro";
+import HotFiveList from "@/components/HotFiveList.astro";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { KANA } from "@/lib/kana";
+import type { HotFiveItem } from "@/types";
+
+export const prerender = false;
+
+if (import.meta.env.PROD) {
+  return new Response(null, { status: 404 });
+}
+
+function item(romaji: string, answers: number, errors: number): HotFiveItem {
+  const entry = KANA.find((kana) => kana.romaji === romaji);
+  if (!entry) throw new Error(`Unknown romaji in fixture: ${romaji}`);
+  return { romaji, answers, errors, hiragana: entry.hiragana, katakana: entry.katakana };
+}
+
+const five = [item("shi", 5, 4), item("tsu", 5, 3), item("so", 4, 2), item("nu", 5, 2), item("ru", 3, 1)];
+const one = [item("fu", 2, 1)];
+
+const states = [
+  {
+    state: "default",
+    how: "Shown: the five-row and one-row lists below, built only from tokens and ui/ components.",
+    status: "shown",
+  },
+  {
+    state: "hover",
+    how: "Hover the back link, Start practice and Try again. Evidence: screens/kitchen-sink-hot-5-hover-desktop.png (outline hover uses --accent).",
+    status: "interaction",
+  },
+  {
+    state: "focus-visible",
+    how: "Tab through the links below. Evidence: screens/kitchen-sink-hot-5-focus-desktop.png (3px --ring at 50%).",
+    status: "interaction",
+  },
+  {
+    state: "disabled",
+    how: "No control on this page can be disabled: rows are static and the only controls are links.",
+    status: "N/A",
+  },
+  {
+    state: "error",
+    how: "Shown: the failed card (text-destructive, role=alert, Try again). The real page answers HTTP 500.",
+    status: "shown",
+  },
+  { state: "empty", how: 'Shown: "No mistakes in your recent answers" with the Start practice CTA.', status: "shown" },
+  {
+    state: "loading",
+    how: "The page is server-rendered and awaits the data before rendering, so there is no skeleton and no layout shift.",
+    status: "N/A",
+  },
+];
+
+const shell = "gap-0 rounded-2xl p-6 backdrop-blur-xl";
+const backLink =
+  "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 mb-4 inline-block rounded-sm py-2 text-sm outline-none hover:underline focus-visible:ring-3";
+---
+
+<Layout title="Kitchen sink: hot-5">
+  <div class="bg-cosmic flex min-h-screen flex-col items-center gap-6 p-4">
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>
+          <h1 class="text-foreground text-2xl font-bold">Kitchen sink: hot-5</h1>
+        </CardTitle>
+        <CardDescription>Seven-state matrix on fixtures. Dev only; returns 404 in production builds.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-muted-foreground border-b">
+              <th class="py-2 pr-4 font-medium">State</th>
+              <th class="py-2 pr-4 font-medium">Status</th>
+              <th class="py-2 font-medium">Where / why</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map((row) => (
+              <tr class="border-b align-top">
+                <td class="text-foreground py-2 pr-4 font-medium">{row.state}</td>
+                <td class="py-2 pr-4">{row.status}</td>
+                <td class="text-muted-foreground py-2">{row.how}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </CardContent>
+    </Card>
+
+    <div class="grid w-full max-w-5xl gap-6 md:grid-cols-2">
+      <Card className={shell}>
+        <a href="/dev/kitchen-sink-hot-5" class:list={backLink}>
+          ← Back to dashboard
+        </a>
+        <h2 class="text-foreground mb-6 text-3xl font-bold">Hot 5</h2>
+        <p class="text-muted-foreground mb-4 text-xs">List · five rows</p>
+        <HotFiveList items={five} />
+      </Card>
+      <Card className={shell}>
+        <p class="text-muted-foreground mb-4 text-xs">List · one row</p>
+        <HotFiveList items={one} />
+      </Card>
+      <Card className={shell}>
+        <p class="text-muted-foreground mb-4 text-xs">Empty</p>
+        <HotFiveList items={[]} />
+      </Card>
+      <Card className={shell}>
+        <p class="text-muted-foreground mb-4 text-xs">Error</p>
+        <HotFiveList items={[]} failed={true} />
+      </Card>
+    </div>
+  </div>
+</Layout>

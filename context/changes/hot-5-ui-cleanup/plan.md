@@ -214,32 +214,32 @@ Presentation only; no data or API change. Rollback is reverting the page, compon
 
 #### Automated
 
-- [x] 1.1 Hard-coded scan on hot-5.astro and HotFiveList.astro returns 0 lines
-- [x] 1.2 hot-5.astro imports Card and HotFiveList.astro imports buttonVariants
-- [x] 1.3 src/lib is untouched
-- [x] 1.4 Linting, types and build pass
+- [x] 1.1 Hard-coded scan on hot-5.astro and HotFiveList.astro returns 0 lines — 43a3be8
+- [x] 1.2 hot-5.astro imports Card and HotFiveList.astro imports buttonVariants — 43a3be8
+- [x] 1.3 src/lib is untouched — 43a3be8
+- [x] 1.4 Linting, types and build pass — 43a3be8
 
 #### Manual
 
-- [x] 1.5 Before/after screenshots at 1280 px and 390 px with differences explained
-- [x] 1.6 Keyboard focus ring on back link and Start practice
-- [x] 1.7 Signed-out redirect to /auth/signin
-- [x] 1.8 Contrast of muted and foreground text on bg-muted is readable
+- [x] 1.5 Before/after screenshots at 1280 px and 390 px with differences explained — 43a3be8
+- [x] 1.6 Keyboard focus ring on back link and Start practice — 43a3be8
+- [x] 1.7 Signed-out redirect to /auth/signin — 43a3be8
+- [x] 1.8 Contrast of muted and foreground text on bg-muted is readable — 43a3be8
 
 ### Phase 2: States and visual gate
 
 #### Automated
 
-- [ ] 2.1 Hard-coded scan on the three hot-5 files returns 0 lines
-- [ ] 2.2 Kitchen sink returns 200 in dev and 404 in production build
-- [ ] 2.3 Linting, types and build pass
-- [ ] 2.4 npm run smoke passes
+- [x] 2.1 Hard-coded scan on the three hot-5 files returns 0 lines
+- [x] 2.2 Kitchen sink returns 200 in dev and 404 in production build
+- [x] 2.3 Linting, types and build pass
+- [x] 2.4 npm run smoke passes
 
 #### Manual
 
-- [ ] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved
-- [ ] 2.6 Forced failure shows in-layout error with working links and HTTP 500
-- [ ] 2.7 Focus ring visible on back link, Start practice and Try again
+- [x] 2.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved
+- [x] 2.6 Forced failure shows in-layout error with working links and HTTP 500
+- [x] 2.7 Focus ring visible on back link, Start practice and Try again
 
 ### Phase 3: Guard and rule
 
