@@ -27,7 +27,7 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.871 0.15 154.449);
-  /* --warning is Tailwind amber-300 (see context/changes/mastery-ui-cleanup/tokens.md) */
+  /* --warning is Tailwind amber-300 (see context/archive/2026-11-15-mastery-ui-cleanup/tokens.md) */
   --warning: oklch(0.879 0.169 91.605);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
