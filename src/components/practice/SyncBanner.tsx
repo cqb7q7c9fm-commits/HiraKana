@@ -12,23 +12,17 @@ interface Props {
 export function SyncBanner({ status, sessionExpired = false, onRetry, className }: Props) {
   return (
     <div aria-live="polite" className={cn("min-h-8 text-center text-sm", className)}>
-      {status === "pending" ? <p className="text-blue-100/70">Saving…</p> : null}
-      {status === "saved" ? <p className="text-green-200">Saved</p> : null}
+      {status === "pending" ? <p className="text-muted-foreground">Saving…</p> : null}
+      {status === "saved" ? <p className="text-success">Saved</p> : null}
       {status === "failed" ? (
-        <p className="flex flex-wrap items-center justify-center gap-2 text-red-200">
+        <p className="text-destructive flex flex-wrap items-center justify-center gap-2">
           <span>{sessionExpired ? "Not saved — session expired" : "Not saved"}</span>
           {sessionExpired ? (
-            <a href="/auth/signin" className="underline hover:text-red-100">
+            <a href="/auth/signin" className="hover:text-foreground underline">
               Sign in again
             </a>
           ) : (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white"
-              onClick={onRetry}
-            >
+            <Button type="button" size="sm" variant="outline" onClick={onRetry}>
               Retry
             </Button>
           )}

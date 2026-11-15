@@ -51,34 +51,30 @@ export function SummaryStep({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-3xl font-bold text-transparent outline-none"
-        >
+        <h1 ref={headingRef} tabIndex={-1} className="text-foreground text-3xl font-bold outline-none">
           Session complete
         </h1>
-        <p className="mt-3 text-5xl font-bold text-white">
+        <p className="text-foreground mt-3 text-5xl font-bold">
           {shownScore}/{shownTotal}
         </p>
         <SyncBanner status={syncStatus} sessionExpired={sessionExpired} onRetry={onRetry} className="mt-2" />
       </div>
 
       {wrong.length === 0 ? (
-        <p className="text-center text-green-200">Perfect session! Every character was recognised correctly.</p>
+        <p className="text-success text-center">Perfect session! Every character was recognised correctly.</p>
       ) : (
         <div className="space-y-2">
-          <h2 className="text-sm font-medium text-blue-100/80">Characters to review</h2>
+          <h2 className="text-muted-foreground text-sm font-medium">Characters to review</h2>
           <ul className="space-y-2">
             {wrong.map(({ romaji, kana }) => (
               <li
                 key={romaji}
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3"
+                className="border-border bg-secondary flex items-center justify-between rounded-xl border px-4 py-3"
               >
                 <span className="text-3xl" lang="ja">
                   {kana}
                 </span>
-                <span className="text-lg text-blue-100/80">{romaji}</span>
+                <span className="text-muted-foreground text-lg">{romaji}</span>
               </li>
             ))}
           </ul>
@@ -88,25 +84,33 @@ export function SummaryStep({
       <div className="flex flex-col gap-3 sm:flex-row">
         <Button
           size="lg"
-          className="h-14 flex-1 bg-purple-600 text-base text-white hover:bg-purple-500"
+          className="h-14 flex-1 text-base"
           disabled={starting}
+          aria-busy={starting}
           onClick={onPracticeAgain}
         >
-          <RotateCcw />
-          Practice again
+          {starting ? (
+            <>
+              <span className="border-primary-foreground/30 border-t-primary-foreground size-4 animate-spin rounded-full border-2" />
+              Starting…
+            </>
+          ) : (
+            <>
+              <RotateCcw />
+              Practice again
+            </>
+          )}
         </Button>
-        <Button
-          size="lg"
-          variant="outline"
-          className="h-14 flex-1 border-white/20 bg-white/10 text-base text-white hover:bg-white/20 hover:text-white"
-          onClick={onChangeSettings}
-        >
+        <Button size="lg" variant="outline" className="h-14 flex-1 text-base" onClick={onChangeSettings}>
           <Settings />
           Change settings
         </Button>
       </div>
       <p className="text-center">
-        <a href="/results" className="text-sm text-purple-300 transition-colors hover:text-purple-100 hover:underline">
+        <a
+          href="/results"
+          className="text-muted-foreground hover:text-foreground text-sm transition-colors hover:underline"
+        >
           View history
         </a>
       </p>

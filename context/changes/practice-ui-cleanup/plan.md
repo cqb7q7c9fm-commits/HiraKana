@@ -322,29 +322,29 @@ Phase 2 is additive; rollback is reverting `global.css`. Phase 3 changes only cl
 
 #### Automated
 
-- [x] 2.1 `tokens.md` exists in the change folder; `global.css` has `--success:` in the shared block and `--color-success:` in `@theme inline`
-- [x] 2.2 The change to `global.css` is additive: `git diff --numstat src/styles/global.css` shows 0 deleted lines
-- [x] 2.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 2.1 `tokens.md` exists in the change folder; `global.css` has `--success:` in the shared block and `--color-success:` in `@theme inline` — dffbf3f
+- [x] 2.2 The change to `global.css` is additive: `git diff --numstat src/styles/global.css` shows 0 deleted lines — dffbf3f
+- [x] 2.3 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build` — dffbf3f
 
 #### Manual
 
-- [x] 2.4 A signed-in `/dashboard` renders unchanged (the token is additive)
+- [x] 2.4 A signed-in `/dashboard` renders unchanged (the token is additive) — dffbf3f
 
 ### Phase 3: View — practice from tokens and components
 
 #### Automated
 
-- [ ] 3.1 Hard-coded scan on `practice.astro`, `SetupStep.tsx`, `QuestionStep.tsx`, `SummaryStep.tsx` and `SyncBanner.tsx` returns 0 lines (was 36)
-- [ ] 3.2 `SetupStep.tsx` and `QuestionStep.tsx` import `@/components/ui/choice-button`, and `practice.astro` imports `@/components/ui/card`
-- [ ] 3.3 Hooks are untouched: `git diff --stat src/components/hooks src/components/practice/PracticeApp.tsx` is empty
-- [ ] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
+- [x] 3.1 Hard-coded scan on `practice.astro`, `SetupStep.tsx`, `QuestionStep.tsx`, `SummaryStep.tsx` and `SyncBanner.tsx` returns 0 lines (was 36)
+- [x] 3.2 `SetupStep.tsx` and `QuestionStep.tsx` import `@/components/ui/choice-button`, and `practice.astro` imports `@/components/ui/card`
+- [x] 3.3 Hooks are untouched: `git diff --stat src/components/hooks src/components/practice/PracticeApp.tsx` is empty
+- [x] 3.4 Linting, types and build pass: `npm run lint`, `npx astro check`, `npm run build`
 
 #### Manual
 
-- [ ] 3.5 "After" screenshots of the six steps at 1280 px and 390 px are saved as `practice-<step>-after-<desktop|mobile>.png`, and each difference from the baseline is explained; no layout shift
-- [ ] 3.6 Keyboard: Tab enters each choice group, arrows/Home/End move selection as before, every control shows the focus ring, and after answering focus lands on Next
-- [ ] 3.7 Start shows the spinner and "Starting…" while stats load (verified with a deliberately slow `/api/practice/stats`) and returns to "Start" if the session is restarted
-- [ ] 3.8 Signed out, `/practice` redirects to `/auth/signin`
+- [x] 3.5 "After" screenshots of the six steps at 1280 px and 390 px are saved as `practice-<step>-after-<desktop|mobile>.png`, and each difference from the baseline is explained; no layout shift
+- [x] 3.6 Keyboard: Tab enters each choice group, arrows/Home/End move selection as before, every control shows the focus ring, and after answering focus lands on Next
+- [x] 3.7 Start shows the spinner and "Starting…" while stats load (verified with a deliberately slow `/api/practice/stats`) and returns to "Start" if the session is restarted
+- [x] 3.8 Signed out, `/practice` redirects to `/auth/signin`
 
 ### Phase 4: States and visual gate — kitchen sink
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 import { useRadioGroup } from "@/components/hooks/useRadioGroup";
 import { Button } from "@/components/ui/button";
+import { ChoiceButton } from "@/components/ui/choice-button";
 import { KANA_GROUPS } from "@/lib/kana";
 import { cn } from "@/lib/utils";
 import type { Alphabet, Direction } from "@/types";
@@ -39,30 +40,25 @@ function ChoiceGroup<T extends string>({ label, value, options, onChange }: Choi
   );
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-blue-100/80">{label}</p>
+      <p className="text-muted-foreground text-sm font-medium">{label}</p>
       <div role="radiogroup" aria-label={label} className="grid grid-cols-2 gap-3" onKeyDown={radio.onKeyDown}>
         {options.map((option) => {
           const checked = option.value === value;
           return (
-            <button
+            <ChoiceButton
               key={option.value}
-              type="button"
               role="radio"
               aria-checked={checked}
               {...radio.itemProps(option.value)}
               onClick={() => {
                 onChange(option.value);
               }}
-              className={cn(
-                "flex min-h-16 flex-col items-center justify-center rounded-xl border px-3 py-2 text-base font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-purple-300/60",
-                checked
-                  ? "border-purple-300 bg-purple-500/40 text-white"
-                  : "border-white/20 bg-white/5 text-blue-100/80 hover:bg-white/15",
-              )}
+              variant={checked ? "selected" : "default"}
+              className={cn("min-h-16 flex-col px-3 py-2 text-base", !checked && "text-muted-foreground")}
             >
               {option.sample ? <span className="text-2xl">{option.sample}</span> : null}
               <span>{option.label}</span>
-            </button>
+            </ChoiceButton>
           );
         })}
       </div>
@@ -83,7 +79,7 @@ function GroupChoice({ value, onChange }: { value: string; onChange: (value: str
   const radio = useRadioGroup(GROUP_VALUES, value, onChange);
   return (
     <div className="space-y-2">
-      <p className="text-sm font-medium text-blue-100/80">Group</p>
+      <p className="text-muted-foreground text-sm font-medium">Group</p>
       <div
         role="radiogroup"
         aria-label="Group"
@@ -93,25 +89,20 @@ function GroupChoice({ value, onChange }: { value: string; onChange: (value: str
         {GROUP_OPTIONS.map((option) => {
           const checked = option.value === value;
           return (
-            <button
+            <ChoiceButton
               key={option.value}
-              type="button"
               role="radio"
               aria-checked={checked}
               {...radio.itemProps(option.value)}
               onClick={() => {
                 onChange(option.value);
               }}
-              className={cn(
-                "flex min-h-11 flex-col items-center justify-center rounded-xl border px-1.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-purple-300/60",
-                checked
-                  ? "border-purple-300 bg-purple-500/40 text-white"
-                  : "border-white/20 bg-white/5 text-blue-100/80 hover:bg-white/15",
-              )}
+              variant={checked ? "selected" : "default"}
+              className={cn("min-h-11 flex-col px-1.5 py-1.5 text-sm", !checked && "text-muted-foreground")}
             >
               <span>{option.label}</span>
               {option.romaji ? <span className="text-xs leading-tight">{option.romaji}</span> : null}
-            </button>
+            </ChoiceButton>
           );
         })}
       </div>
@@ -126,22 +117,30 @@ export function SetupStep({ initialAlphabet, initialDirection, initialGroup, sta
 
   return (
     <div className="space-y-6">
-      <h1 className="bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-center text-3xl font-bold text-transparent">
-        Practice
-      </h1>
+      <h1 className="text-foreground text-center text-3xl font-bold">Practice</h1>
       <ChoiceGroup label="Alphabet" value={alphabet} options={ALPHABETS} onChange={setAlphabet} />
       <ChoiceGroup label="Direction" value={direction} options={DIRECTIONS} onChange={setDirection} />
       <GroupChoice value={group} onChange={setGroup} />
       <Button
         size="lg"
-        className="h-14 w-full bg-purple-600 text-base text-white hover:bg-purple-500"
+        className="h-14 w-full text-base"
         disabled={starting}
+        aria-busy={starting}
         onClick={() => {
           void onStart(alphabet, direction, group === ALL_GROUPS ? null : group);
         }}
       >
-        <Play />
-        Start
+        {starting ? (
+          <>
+            <span className="border-primary-foreground/30 border-t-primary-foreground size-4 animate-spin rounded-full border-2" />
+            Starting…
+          </>
+        ) : (
+          <>
+            <Play />
+            Start
+          </>
+        )}
       </Button>
     </div>
   );

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useFocusOnChange } from "@/components/hooks/useFocusOnChange";
 import { Button } from "@/components/ui/button";
+import { ChoiceButton } from "@/components/ui/choice-button";
 import { cn } from "@/lib/utils";
 import type { Alphabet, Direction, Question } from "@/types";
 
@@ -34,12 +35,12 @@ export function QuestionStep({ question, index, total, direction, alphabet, sele
   return (
     <div className="space-y-6">
       <div ref={headingRef} tabIndex={-1} className="space-y-6 outline-none">
-        <p className="text-center text-sm font-medium text-blue-100/70">
+        <p className="text-muted-foreground text-center text-sm font-medium">
           {index + 1} / {total}
         </p>
         <p
           className={cn(
-            "text-center font-bold text-white",
+            "text-foreground text-center font-bold",
             promptIsKana ? "text-7xl leading-tight" : "text-6xl leading-tight",
           )}
           lang={promptIsKana ? "ja" : undefined}
@@ -53,28 +54,21 @@ export function QuestionStep({ question, index, total, direction, alphabet, sele
           const isCorrectOption = answered && i === question.correctIndex;
           const isWrongChoice = answered && i === selected && i !== question.correctIndex;
           return (
-            <button
+            <ChoiceButton
               key={`${String(index)}-${option}`}
-              type="button"
               disabled={answered}
               onClick={() => {
                 onAnswer(i);
               }}
-              className={cn(
-                "flex min-h-16 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-2xl font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-purple-300/60",
-                !answered && "border-white/20 bg-white/10 text-white hover:bg-white/20",
-                answered && "cursor-default",
-                answered && !isCorrectOption && !isWrongChoice && "border-white/10 bg-white/5 text-white/50",
-                isCorrectOption && "border-green-300 bg-green-500/30 text-white ring-2 ring-green-300",
-                isWrongChoice && "border-red-300 bg-red-500/30 text-white ring-2 ring-red-300",
-              )}
+              variant={isCorrectOption ? "correct" : isWrongChoice ? "wrong" : answered ? "dimmed" : "default"}
+              className="min-h-16 gap-2 px-3 py-2 text-2xl"
             >
               {isCorrectOption ? <Check className="size-6 shrink-0" aria-hidden="true" /> : null}
               {isWrongChoice ? <X className="size-6 shrink-0" aria-hidden="true" /> : null}
               <span lang={optionsAreKana ? "ja" : undefined}>{option}</span>
               {isCorrectOption ? <span className="sr-only">(correct answer)</span> : null}
               {isWrongChoice ? <span className="sr-only">(your answer)</span> : null}
-            </button>
+            </ChoiceButton>
           );
         })}
       </div>
@@ -82,10 +76,10 @@ export function QuestionStep({ question, index, total, direction, alphabet, sele
       <div aria-live="polite" className="min-h-14 text-center">
         {answered ? (
           <>
-            <p className={cn("text-lg font-semibold", isCorrect ? "text-green-200" : "text-red-200")}>
+            <p className={cn("text-lg font-semibold", isCorrect ? "text-success" : "text-destructive")}>
               {isCorrect ? "Correct" : "Incorrect"}
             </p>
-            <p className="text-blue-100/80">
+            <p className="text-muted-foreground">
               <span lang="ja">{question.entry[alphabet]}</span>
               {` = ${question.entry.romaji}`}
               <span className="sr-only"> (correct answer: {correctText})</span>
@@ -95,12 +89,7 @@ export function QuestionStep({ question, index, total, direction, alphabet, sele
       </div>
 
       {answered ? (
-        <Button
-          ref={nextRef}
-          size="lg"
-          className="h-14 w-full bg-purple-600 text-base text-white hover:bg-purple-500"
-          onClick={onNext}
-        >
+        <Button ref={nextRef} size="lg" className="h-14 w-full text-base" onClick={onNext}>
           {isLast ? "Finish" : "Next"}
           <ArrowRight />
         </Button>
