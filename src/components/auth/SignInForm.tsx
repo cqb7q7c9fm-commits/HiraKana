@@ -44,6 +44,7 @@ export default function SignInForm({ serverError }: Props) {
       <FormField
         id="email"
         type="email"
+        autoComplete="email"
         label="Email"
         value={email}
         onChange={(v) => {
@@ -65,6 +66,7 @@ export default function SignInForm({ serverError }: Props) {
           clearError("password");
         }}
         placeholder="Your password"
+        autoComplete="current-password"
         error={errors.password}
         icon={<Lock className="size-4" />}
         endContent={

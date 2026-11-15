@@ -204,6 +204,8 @@ Fix the "accidental architecture" charges: signed-in users on auth pages (C3) an
 
 **Implementation Note**: Pause for manual confirmation before Phase 4.
 
+**Gate note (3.2)**: Smoke was run against the dev server (`BASE_URL=http://localhost:4321`, all steps passed). The pre-existing preview server on port 4322 (pid 24279, not started by this change) served a stale build and failed the new redirect step, so it was not used; CI runs its own production preview.
+
 ---
 
 ## Phase 4: States and visual gate
@@ -349,31 +351,31 @@ None. No data, schema or API contract changes. Phase 1 adds a shadcn file only; 
 
 #### Automated
 
-- [x] 2.1 Hard-coded scan returns 0 on the 9 auth view files
-- [x] 2.2 Pages import `ui/card`, `FormField` imports `ui/input`, `PasswordToggle` imports `ui/button`
-- [x] 2.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 2.1 Hard-coded scan returns 0 on the 9 auth view files — eef6e95
+- [x] 2.2 Pages import `ui/card`, `FormField` imports `ui/input`, `PasswordToggle` imports `ui/button` — eef6e95
+- [x] 2.3 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`) — eef6e95
 
 #### Manual
 
-- [x] 2.4 Desktop and 390 px "after" screenshots show every difference from baseline explained
-- [x] 2.5 A 30+ character password no longer runs under the eye icon
-- [x] 2.6 Tab order is email, password, eye, submit, link, and the eye button shows the focus ring
-- [x] 2.7 Link and muted-text contrast is acceptable on the cosmic background
+- [x] 2.4 Desktop and 390 px "after" screenshots show every difference from baseline explained — eef6e95
+- [x] 2.5 A 30+ character password no longer runs under the eye icon — eef6e95
+- [x] 2.6 Tab order is email, password, eye, submit, link, and the eye button shows the focus ring — eef6e95
+- [x] 2.7 Link and muted-text contrast is acceptable on the cosmic background — eef6e95
 
 ### Phase 3: Entry point and error semantics
 
 #### Automated
 
-- [ ] 3.1 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [ ] 3.2 `npm run smoke` passes with the three new auth-page steps
-- [ ] 3.3 `aria-invalid`, `role="alert"` and `autoComplete` are present in the expected auth components
+- [x] 3.1 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 3.2 `npm run smoke` passes with the three new auth-page steps
+- [x] 3.3 `aria-invalid`, `role="alert"` and `autoComplete` are present in the expected auth components
 
 #### Manual
 
-- [ ] 3.4 Signed in, `/auth/signin` and `/auth/signup` redirect to `/dashboard`; `/auth/confirm-email` still renders
-- [ ] 3.5 Sign out and sign in still work and post-login still lands on `/`
-- [ ] 3.6 Empty submit shows field errors with the destructive border and the message is announced
-- [ ] 3.7 Password manager offers autofill on sign-in and a new-password suggestion on sign-up
+- [x] 3.4 Signed in, `/auth/signin` and `/auth/signup` redirect to `/dashboard`; `/auth/confirm-email` still renders
+- [x] 3.5 Sign out and sign in still work and post-login still lands on `/`
+- [x] 3.6 Empty submit shows field errors with the destructive border and the message is announced
+- [x] 3.7 Password manager offers autofill on sign-in and a new-password suggestion on sign-up
 
 ### Phase 4: States and visual gate
 

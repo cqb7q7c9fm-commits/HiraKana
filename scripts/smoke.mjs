@@ -70,6 +70,8 @@ const steps = [
   ["dashboard redirects anonymous user", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
   ["practice redirects anonymous user", () => request("/practice"), { status: 302, location: "/auth/signin" }],
   ["mastery redirects anonymous user", () => request("/mastery"), { status: 302, location: "/auth/signin" }],
+  ["signin page renders for anonymous user", () => request("/auth/signin"), { status: 200 }],
+  ["signup page renders for anonymous user", () => request("/auth/signup"), { status: 200 }],
   [
     "signup creates account",
     () => request("/api/auth/signup", { method: "POST", form: { email: emailA, password } }),
@@ -84,6 +86,11 @@ const steps = [
     "signin accepts correct password",
     () => request("/api/auth/signin", { method: "POST", form: { email: emailA, password } }),
     { status: 302, location: "/" },
+  ],
+  [
+    "signin page redirects signed-in user to dashboard",
+    () => request("/auth/signin"),
+    { status: 302, location: "/dashboard" },
   ],
   ["dashboard renders for signed-in user", () => request("/dashboard"), { status: 200 }],
   ["practice renders for signed-in user", () => request("/practice"), { status: 200 }],

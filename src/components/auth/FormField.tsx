@@ -14,6 +14,7 @@ interface FormFieldProps {
   hint?: ReactNode;
   icon: ReactNode;
   endContent?: ReactNode;
+  autoComplete?: string;
 }
 
 export function FormField({
@@ -28,6 +29,7 @@ export function FormField({
   hint,
   icon,
   endContent,
+  autoComplete,
 }: FormFieldProps) {
   return (
     <div>
@@ -45,13 +47,15 @@ export function FormField({
             onChange(e.target.value);
           }}
           placeholder={placeholder}
+          autoComplete={autoComplete}
           aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
           className="pr-10 pl-10"
         />
         {endContent}
       </div>
       {error ? (
-        <p className="text-destructive mt-1 flex items-center gap-1 text-xs">
+        <p id={`${id}-error`} role="alert" className="text-destructive mt-1 flex items-center gap-1 text-xs">
           <CircleAlert className="size-3" />
           {error}
         </p>
