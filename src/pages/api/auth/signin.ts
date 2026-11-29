@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
-import { authErrorCode, authErrorRedirect, mapSupabaseError, signInSchema } from "@/lib/auth";
+import { authErrorCode, authErrorRedirect, mapSupabaseError, withAuthErrors, signInSchema } from "@/lib/auth";
 import { createClient } from "@/lib/supabase";
 
 export const prerender = false;
 
-export const POST: APIRoute = async (context) => {
+export const POST: APIRoute = withAuthErrors(async (context) => {
   const form = await context.request.formData().catch(() => null);
   if (!form) return authErrorRedirect(context, "/auth/signin", "invalid_input");
 
@@ -23,4 +23,4 @@ export const POST: APIRoute = async (context) => {
   }
 
   return context.redirect("/");
-};
+}, "/auth/signin");

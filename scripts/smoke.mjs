@@ -127,6 +127,21 @@ const steps = [
     { status: 302, location: "/auth/signup?error=passwords_mismatch" },
   ],
   [
+    "signup rejects an over-long email",
+    () =>
+      anon.request("/api/auth/signup", {
+        method: "POST",
+        form: { email: `${"a".repeat(300)}@example.com`, password, confirmPassword: password },
+      }),
+    { status: 302, location: "/auth/signup?error=invalid_email" },
+  ],
+  [
+    "signin rejects a body that is not a form",
+    () => anon.request("/api/auth/signin", { method: "POST", json: {} }),
+    { status: 302, location: "/auth/signin?error=invalid_input" },
+  ],
+  // Needs `enable_confirmations = false` (supabase/config.toml): with confirmations on, Supabase hides duplicates.
+  [
     "signup rejects an already registered email",
     () =>
       anon.request("/api/auth/signup", {

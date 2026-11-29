@@ -4,7 +4,7 @@ import { FormField } from "@/components/auth/FormField";
 import { PasswordToggle } from "@/components/auth/PasswordToggle";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
-import { EMAIL_PATTERN } from "@/lib/auth-constants";
+import { EMAIL_MAX_LENGTH, EMAIL_PATTERN } from "@/lib/auth-constants";
 
 interface Props {
   serverError?: string | null;
@@ -22,7 +22,7 @@ export default function SignInForm({ serverError }: Props) {
     const next: typeof errors = {};
     if (!email.trim()) {
       next.email = "Email is required";
-    } else if (!EMAIL_PATTERN.test(email)) {
+    } else if (email.trim().length > EMAIL_MAX_LENGTH || !EMAIL_PATTERN.test(email.trim())) {
       next.email = "Enter a valid email address";
     }
     if (!password) {

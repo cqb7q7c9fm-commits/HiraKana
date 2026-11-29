@@ -4,7 +4,7 @@ import { FormField } from "@/components/auth/FormField";
 import { PasswordToggle } from "@/components/auth/PasswordToggle";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
-import { EMAIL_PATTERN, MIN_PASSWORD_LENGTH } from "@/lib/auth-constants";
+import { EMAIL_MAX_LENGTH, EMAIL_PATTERN, MIN_PASSWORD_LENGTH, PASSWORD_MAX_BYTES } from "@/lib/auth-constants";
 
 interface Props {
   serverError?: string | null;
@@ -25,7 +25,7 @@ export default function SignUpForm({ serverError }: Props) {
 
     if (!email.trim()) {
       next.email = "Email is required";
-    } else if (!EMAIL_PATTERN.test(email)) {
+    } else if (email.trim().length > EMAIL_MAX_LENGTH || !EMAIL_PATTERN.test(email.trim())) {
       next.email = "Enter a valid email address";
     }
 
@@ -33,6 +33,8 @@ export default function SignUpForm({ serverError }: Props) {
       next.password = "Password is required";
     } else if (password.length < MIN_PASSWORD_LENGTH) {
       next.password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+    } else if (new TextEncoder().encode(password).length > PASSWORD_MAX_BYTES) {
+      next.password = "Password is too long";
     }
 
     if (!confirmPassword) {
@@ -107,7 +109,7 @@ export default function SignUpForm({ serverError }: Props) {
           setPassword(v);
           clearError("password");
         }}
-        placeholder="Min. 6 characters"
+        placeholder={`Min. ${MIN_PASSWORD_LENGTH} characters`}
         autoComplete="new-password"
         error={errors.password}
         hint={passwordHint}
