@@ -1,7 +1,7 @@
 ---
 change_id: auth-api-zod-validation
 title: Zod validation in the auth API routes
-status: implementing
+status: implemented
 created: 2026-11-29
 updated: 2026-11-29
 archived_at: null

@@ -182,6 +182,8 @@ Render fixed copy from the code on the two pages, prove that injected text is no
 
 **Implementation Note**: After this phase, run `/10x-impl-review auth-api-zod-validation`; review findings are fixed or deferred with a reason.
 
+**Commit note**: the phase 3 code (pages, smoke, `CLAUDE.md`) was staged for its own commit but was swept into `0471a58` (`docs(testing-session-result-persistence)…`), committed by a parallel session that ran `git commit` with a shared index. Progress rows for phase 3 therefore carry `0471a58`; `78bec7c` only closes the Progress checkboxes.
+
 ---
 
 ## Testing Strategy
@@ -248,13 +250,13 @@ The `?error=` contract changes from free text to codes. Old bookmarked links wit
 
 #### Automated
 
-- [x] 3.1 The pages only read `?error=` through `authErrorMessage`
-- [x] 3.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [x] 3.3 `npm run smoke` passes with the HTML steps, including the injected-text steps
-- [x] 3.4 `npm run check:ui` passes
+- [x] 3.1 The pages only read `?error=` through `authErrorMessage` — 0471a58
+- [x] 3.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`) — 0471a58
+- [x] 3.3 `npm run smoke` passes with the HTML steps, including the injected-text steps — 0471a58
+- [x] 3.4 `npm run check:ui` passes — 0471a58
 
 #### Manual
 
-- [x] 3.5 Wrong password, existing e-mail and short password show their fixed messages without Supabase text
-- [x] 3.6 `/auth/signin?error=anything-you-like` shows only the generic message
-- [x] 3.7 `CLAUDE.md` names the `?error=<code>` contract
+- [x] 3.5 Wrong password, existing e-mail and short password show their fixed messages without Supabase text — 0471a58
+- [x] 3.6 `/auth/signin?error=anything-you-like` shows only the generic message — 0471a58
+- [x] 3.7 `CLAUDE.md` names the `?error=<code>` contract — 0471a58
