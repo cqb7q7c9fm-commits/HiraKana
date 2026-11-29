@@ -1,10 +1,10 @@
 ---
 change_id: landing-ui-cleanup
 title: Landing UI cleanup
-status: implemented
+status: archived
 created: 2026-11-29
 updated: 2026-11-29
-archived_at: null
+archived_at: 2026-11-29T13:58:00Z
 ---
 
 ## Notes
