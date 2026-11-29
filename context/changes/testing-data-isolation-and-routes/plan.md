@@ -291,26 +291,26 @@ None. No schema or policy changes.
 
 #### Automated
 
-- [x] 1.1 Unit tests pass: `npm test`
-- [x] 1.2 Lint and types pass: `npm run lint` and `npx astro check`
-- [x] 1.3 Existing smoke still passes against a local preview: `npm run smoke`
+- [x] 1.1 Unit tests pass: `npm test` — c93d585
+- [x] 1.2 Lint and types pass: `npm run lint` and `npx astro check` — c93d585
+- [x] 1.3 Existing smoke still passes against a local preview: `npm run smoke` — c93d585
 
 #### Manual
 
-- [x] 1.4 Deliberate break: removing `/hot-5` from `PROTECTED_ROUTES` makes `routes.test.ts` fail; restore it
-- [x] 1.5 Plain-Node import of `src/lib/routes.ts` prints the list
+- [x] 1.4 Deliberate break: removing `/hot-5` from `PROTECTED_ROUTES` makes `routes.test.ts` fail; restore it — c93d585
+- [x] 1.5 Plain-Node import of `src/lib/routes.ts` prints the list — c93d585
 
 ### Phase 2: Route matrix in smoke (#6)
 
 #### Automated
 
-- [ ] 2.1 Smoke passes against a local preview with a local Supabase
-- [ ] 2.2 Lint passes: `npm run lint`
+- [x] 2.1 Smoke passes against a local preview with a local Supabase
+- [x] 2.2 Lint passes: `npm run lint`
 
 #### Manual
 
-- [ ] 2.3 Smoke output lists one anonymous redirect step per protected route and per sub-path, plus `/results/<uuid>`
-- [ ] 2.4 Deliberate break: exact-only match in `isProtectedPath` makes the sub-path steps fail; restore it
+- [x] 2.3 Smoke output lists one anonymous redirect step per protected route and per sub-path, plus `/results/<uuid>`
+- [x] 2.4 Deliberate break: exact-only match in `isProtectedPath` makes the sub-path steps fail; restore it
 
 ### Phase 3: App-level isolation on an open session (#3) and direction-independent stats (FR-013)
 

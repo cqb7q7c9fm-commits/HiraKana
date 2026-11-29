@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "smoke": "node scripts/smoke.mjs",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke.mjs",
     "test": "vitest run",
     "check:session": "node scripts/check-session.mjs",
     "check:ui": "node scripts/check-hardcoded-ui.mjs"
