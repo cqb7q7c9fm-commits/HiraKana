@@ -273,10 +273,10 @@ None (no schema or product code). Existing manual `wrangler deploy` still works 
 
 #### Automated
 
-- [x] 4.1 Prettier passes on changed docs
-- [ ] 4.2 Lint-staged hooks pass on commit
+- [x] 4.1 Prettier passes on changed docs — 15774c1
+- [x] 4.2 Lint-staged hooks pass on commit — 15774c1
 
 #### Manual
 
 - [ ] 4.3 After the next real deploy, `npm run deploy` ends with `smoke:prod` green on production
-- [x] 4.4 README alone explains how to run the post-deploy check
+- [x] 4.4 README alone explains how to run the post-deploy check — 15774c1

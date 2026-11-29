@@ -45,7 +45,7 @@ function signinHint(location) {
     return "SUPABASE_URL / SUPABASE_KEY are missing on the Worker (npx wrangler secret put ...)";
   }
   if (location.includes("error=unknown")) {
-    return "secrets are set but Supabase did not answer as expected: wrong SUPABASE_KEY or Supabase unreachable";
+    return "secrets are set but Supabase did not answer as expected: wrong SUPABASE_KEY (unverified on hosted Supabase) or Supabase unreachable";
   }
   if (location.includes("error=rate_limited")) return "Supabase auth rate limit hit; wait a few minutes and rerun";
   return "";

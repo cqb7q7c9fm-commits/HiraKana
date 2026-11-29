@@ -1,7 +1,7 @@
 ---
 change_id: testing-quality-gates-and-production
 title: Quality gates and production smoke after deploy
-status: implementing
+status: impl_reviewed
 created: 2026-11-29
 updated: 2026-11-29
 archived_at: null

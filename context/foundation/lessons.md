@@ -15,3 +15,10 @@
 - **Problem**: A hung or never-started preview, or a Supabase CLI release that renames `status -o env` keys, fails the job late and with no server log to debug from.
 - **Rule**: Every CI job that starts a background server sets `timeout-minutes`, fails explicitly when the readiness loop never succeeds, keeps the server log and prints it on failure, and pins tool versions it parses output from.
 - **Applies to**: .github/workflows/*.yml jobs that start a server or parse CLI output.
+
+## Failure modes local tooling cannot reproduce are claimed, not proven
+
+- **Context**: scripts/smoke-prod.mjs hint for `?error=unknown` (testing-quality-gates-and-production review F4).
+- **Problem**: Local Supabase does not validate SUPABASE_KEY, so the "wrong key" outcome was proven with an unreachable URL; the hosted behaviour was never observed, yet the hint text names a wrong key.
+- **Rule**: A message or doc that names a cause the local setup cannot reproduce says so ("unverified") until it is observed on the real service, and the first real run records the outcome.
+- **Applies to**: Hints, error mappings and runbooks for production-only failures (hosted Supabase, Cloudflare Workers).

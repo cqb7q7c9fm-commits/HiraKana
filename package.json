@@ -15,6 +15,7 @@
     "test": "vitest run",
     "check:session": "node scripts/check-session.mjs",
     "check:ui": "node scripts/check-hardcoded-ui.mjs",
+    "predeploy": "node --env-file-if-exists=.env -e \"try{new URL(process.env.PROD_URL)}catch{console.error('Set PROD_URL before deploying (the post-deploy check needs it)');process.exit(1)}\"",
     "deploy": "npm run build && wrangler deploy && npm run smoke:prod"
   },
   "dependencies": {

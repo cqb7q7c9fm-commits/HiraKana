@@ -77,15 +77,15 @@ poniżej; orkiestrator aktualizuje go, gdy na dysku pojawiają się artefakty.
 Klasyczna baza testów projektu. Rekomendacje opierają się na lokalnych
 manifestach i konfiguracji oraz na narzędziach dostępnych w bieżącej sesji.
 
-| Layer                    | Tool                                       | Version | Notes                                                                           |
-| ------------------------ | ------------------------------------------ | ------- | ------------------------------------------------------------------------------- |
-| unit + integration       | none yet — see Phase 2                     | —       | Kandydat: Vitest (natywny dla Vite/Astro); decyzja w research etapu 2           |
-| e2e                      | none yet — see Phase 1                     | —       | Kandydat: Playwright przez `/10x-e2e-setup` (build + preview, lokalny Supabase) |
-| smoke (auth flow)        | `scripts/smoke.mjs` (Node, bez zależności) | —       | Istnieje, uruchamiany w CI na production preview z lokalnym Supabase            |
-| reguły sesji (statyczne) | `scripts/check-session.mjs`                | —       | Istnieje, uruchamiany w CI; zakres do ustalenia w research etapu 2              |
-| UI (statyczne)           | `scripts/check-hardcoded-ui.mjs`           | —       | Istnieje; pilnuje tokenów w oczyszczonych widokach (zob. §7)                    |
+| Layer                    | Tool                                       | Version | Notes                                                                              |
+| ------------------------ | ------------------------------------------ | ------- | ---------------------------------------------------------------------------------- |
+| unit + integration       | Vitest (`npm test`)                        | 5.1     | Testy obok logiki: `src/**/*.test.ts`; kroki integracyjne w `scripts/smoke.mjs`    |
+| e2e                      | Playwright (`npx playwright test`)         | 1.65    | `tests/e2e`; konfiguracja w `context/foundation/test-stack.md`, CI w jobie `smoke` |
+| smoke (auth flow)        | `scripts/smoke.mjs` (Node, bez zależności) | —       | Istnieje, uruchamiany w CI na production preview z lokalnym Supabase               |
+| reguły sesji (statyczne) | `scripts/check-session.mjs`                | —       | Istnieje, uruchamiany w CI; zakres do ustalenia w research etapu 2                 |
+| UI (statyczne)           | `scripts/check-hardcoded-ui.mjs`           | —       | Istnieje; pilnuje tokenów w oczyszczonych widokach (zob. §7)                       |
 
-Profil bazy testów: `none` — brak konfiguracji runnera testów i plików testowych aplikacji; istnieją tylko skrypty smoke i statyczne kontrole w `scripts/`.
+Profil bazy testów: Vitest (unit) + Playwright (e2e) od etapów 1–2, oraz skrypty smoke i statyczne kontrole w `scripts/`.
 
 **Stack grounding tools (current session):**
 
@@ -97,8 +97,7 @@ Profil bazy testów: `none` — brak konfiguracji runnera testów i plików test
 ## 5. Quality Gates
 
 Pełny zestaw bramek, które muszą przejść, zanim zmiana trafi na produkcję.
-„Required after §3 Phase N” oznacza, że bramka obowiązuje po wylądowaniu
-tego etapu; wcześniej jest planowana.
+Kolumna „Required?” podaje, gdzie bramka działa w CI.
 
 | Gate                              | Where                                   | Required?                             | Catches                              |
 | --------------------------------- | --------------------------------------- | ------------------------------------- | ------------------------------------ |
