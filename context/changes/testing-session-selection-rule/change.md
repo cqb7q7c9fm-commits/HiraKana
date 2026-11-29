@@ -1,7 +1,7 @@
 ---
 change_id: testing-session-selection-rule
 title: Unit proof of the character selection rule and stat attribution
-status: planned
+status: implementing
 created: 2026-11-29
 updated: 2026-11-29
 archived_at: null

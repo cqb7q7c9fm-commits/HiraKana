@@ -11,6 +11,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "smoke": "node scripts/smoke.mjs",
+    "test": "vitest run",
     "check:session": "node scripts/check-session.mjs",
     "check:ui": "node scripts/check-hardcoded-ui.mjs"
   },
@@ -56,6 +57,7 @@
     "supabase": "^2.122.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.156.0"
   },
   "lint-staged": {

@@ -198,14 +198,14 @@ None. `check:session` stays and runs alongside.
 
 #### Automated
 
-- [ ] 1.1 Vitest installed and `npm test` passes: `npm test`
-- [ ] 1.2 CI workflow runs the unit step: `grep -n "npm test" .github/workflows/ci.yml`
-- [ ] 1.3 Lint and typecheck pass: `npm run lint && npx astro check`
-- [ ] 1.4 Production build still passes: `npm run build`
+- [x] 1.1 Vitest installed and `npm test` passes: `npm test`
+- [x] 1.2 CI workflow runs the unit step: `grep -n "npm test" .github/workflows/ci.yml`
+- [x] 1.3 Lint and typecheck pass: `npm run lint && npx astro check`
+- [x] 1.4 Production build still passes: `npm run build`
 
 #### Manual
 
-- [ ] 1.5 A deliberately failing test makes `npm test` exit non-zero (then removed)
+- [x] 1.5 A deliberately failing test makes `npm test` exit non-zero (then removed)
 
 ### Phase 2: Session rule tests (risk #2)
 
