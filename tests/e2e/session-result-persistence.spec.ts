@@ -4,7 +4,8 @@
 //   1. the score AND the wrongly answered characters are stored (read back on /results/<id> after reload);
 //   2. a failed save is reported, the session stays out of the history, and Retry persists it.
 // Each test finds its own session by the id the app received, so parallel runs on the shared test user don't clash.
-// Cleanup: none possible — sessions are append-only for the user (no delete policy).
+// Cleanup: none. A delete exists (see results-delete-and-note.spec.ts) but these tests deliberately do not use it:
+// every run uses unique sessions.
 import { test, expect } from "@playwright/test";
 import type { Response } from "@playwright/test";
 import { playSession } from "./practice-helpers";

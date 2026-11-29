@@ -129,6 +129,7 @@ let tokenB = "";
 let userIdA = "";
 let userIdB = "";
 let targetSessionId = "";
+let deleteSessionId = "";
 let statsBeforeAttack = "";
 let completedAtBeforeAttack = "";
 const unknownId = "00000000-0000-4000-8000-000000000000";
@@ -750,6 +751,111 @@ const steps = [
   ["user A opens own result detail", () => userA.request(`/results/${sessionId}`), { status: 200 }],
   ["user B cannot open A's result detail", () => userB.request(`/results/${sessionId}`), { status: 404 }],
   ["unknown result id is 404", () => userA.request("/results/not-a-session"), { status: 404 }],
+  // Note and delete: the API and the database must both refuse a foreign owner. B attacks A's completed session.
+  [
+    "[app] user B cannot delete A's session",
+    () => userB.request(`${api}/${sessionId}`, { method: "DELETE" }),
+    { status: 404 },
+  ],
+  [
+    "[app] user B cannot set a note on A's session",
+    () => userB.request(`${api}/${sessionId}`, { method: "PATCH", json: { note: "hijacked" } }),
+    { status: 404 },
+  ],
+  [
+    "[app] A's session and note are unchanged after B's delete and note attempts",
+    () => userA.request(`${api}/${sessionId}`),
+    { status: 200, body: (b) => b?.session?.id === sessionId && b.session.score === 2 && b.session.note === null },
+  ],
+  [
+    "[PostgREST] user B's direct delete of A's session removes nothing",
+    () => rest(tokenB, `/practice_sessions?id=eq.${sessionId}`, { method: "DELETE", prefer: "return=representation" }),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
+  ],
+  [
+    "[PostgREST] A still reads the session after B's direct delete",
+    () => rest(tokenA, `/practice_sessions?id=eq.${sessionId}`),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 1 && b[0].id === sessionId },
+  ],
+  [
+    "[app] user A stores a note",
+    () => userA.request(`${api}/${sessionId}`, { method: "PATCH", json: { note: "  first try  " } }),
+    { status: 200, body: (b) => b?.session?.id === sessionId && b.session.note === "first try" },
+  ],
+  [
+    "[app] GET returns the stored note",
+    () => userA.request(`${api}/${sessionId}`),
+    { status: 200, body: (b) => b?.session?.note === "first try" },
+  ],
+  [
+    "[app] a 101-character note is rejected with 400",
+    () => userA.request(`${api}/${sessionId}`, { method: "PATCH", json: { note: "n".repeat(101) } }),
+    { status: 400, body: (b) => b?.error === "Invalid input" },
+  ],
+  [
+    "[app] the stored note is unchanged after the rejected note",
+    () => userA.request(`${api}/${sessionId}`),
+    { status: 200, body: (b) => b?.session?.note === "first try" },
+  ],
+  // Deletion target: a completed session with two answers for "ro", a character no other session of A uses.
+  [
+    "[app] user A creates a session to delete",
+    async () => {
+      const result = await userA.request(api, {
+        method: "POST",
+        json: { alphabet: "hiragana", direction: "kana-to-romaji", total: 2 },
+      });
+      deleteSessionId = result.body?.id ?? "";
+      return result;
+    },
+    { status: 201, body: (b) => typeof b?.id === "string" && b.id.length > 0 },
+  ],
+  [
+    "[app] user A saves delete-session answer 0",
+    () => userA.request(`${api}/${deleteSessionId}/answers`, { method: "POST", json: answer(0, "ro", true) }),
+    { status: 200 },
+  ],
+  [
+    "[app] user A saves delete-session answer 1",
+    () => userA.request(`${api}/${deleteSessionId}/answers`, { method: "POST", json: answer(1, "ro", false) }),
+    { status: 200 },
+  ],
+  [
+    "[app] user A completes the session to delete",
+    () => userA.request(`${api}/${deleteSessionId}/complete`, { method: "POST" }),
+    { status: 200, body: (b) => b?.session?.score === 1 },
+  ],
+  [
+    "[app] A's stats count the answers of the session to delete",
+    () => userA.request(statsApi),
+    { status: 200, body: (b) => statOf(b, "ro")?.answers === 2 && statOf(b, "ro").errors === 1 },
+  ],
+  [
+    "[PostgREST] A reads two stored answers of the session to delete",
+    () => rest(tokenA, `/session_answers?session_id=eq.${deleteSessionId}`),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 2 },
+  ],
+  [
+    "[app] user A deletes the session",
+    () => userA.request(`${api}/${deleteSessionId}`, { method: "DELETE" }),
+    { status: 204 },
+  ],
+  [
+    "[app] a repeated delete answers 404",
+    () => userA.request(`${api}/${deleteSessionId}`, { method: "DELETE" }),
+    { status: 404 },
+  ],
+  ["[app] GET of the deleted session answers 404", () => userA.request(`${api}/${deleteSessionId}`), { status: 404 }],
+  [
+    "[PostgREST] A's read of the deleted session's answers is empty",
+    () => rest(tokenA, `/session_answers?session_id=eq.${deleteSessionId}`),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
+  ],
+  [
+    "[app] A's stats no longer count the deleted session's answers",
+    () => userA.request(statsApi),
+    { status: 200, body: (b) => Array.isArray(b) && statOf(b, "ro") === undefined && statOf(b, "a")?.answers === 1 },
+  ],
   ["signout clears session", () => request("/api/auth/signout", { method: "POST" }), { status: 302, location: "/" }],
   ["dashboard redirects after signout", () => request("/dashboard"), { status: 302, location: "/auth/signin" }],
 ];

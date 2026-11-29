@@ -18,5 +18,5 @@ test("finished practice session appears in results after reload", async ({ page 
   await page.goto("/results");
   await page.reload();
   await expect(page.locator(`a[href="/results/${played.id}"]`)).toContainText(`${played.correct}/10`);
-  // Cleanup: none. Sessions are append-only for the user (no delete policy) and every run uses unique results.
+  // Cleanup: none. A delete exists (see results-delete-and-note.spec.ts) but is deliberately not used here: every run uses unique sessions.
 });

@@ -298,29 +298,29 @@ Existing sessions get `note = null`; no data conversion. Rollback of the code al
 
 #### Automated
 
-- [x] 3.1 Unit tests pass: `npm test`
-- [x] 3.2 Lint passes: `npm run lint`
-- [x] 3.3 Type check passes: `npx astro check`
-- [x] 3.4 UI token check passes: `npm run check:ui`
-- [x] 3.5 Production build passes: `npm run build`
+- [x] 3.1 Unit tests pass: `npm test` — 7e81d43
+- [x] 3.2 Lint passes: `npm run lint` — 7e81d43
+- [x] 3.3 Type check passes: `npx astro check` — 7e81d43
+- [x] 3.4 UI token check passes: `npm run check:ui` — 7e81d43
+- [x] 3.5 Production build passes: `npm run build` — 7e81d43
 
 #### Manual
 
-- [x] 3.6 On `/results` add a note, reload (it persists), edit it, clear it with an empty save; the 101st character cannot be saved
-- [x] 3.7 Trash → "Delete?" → Cancel removes nothing; Yes removes the row; deleting the last row shows the empty state
-- [x] 3.8 Keyboard only: focus order, Escape cancels, focus lands on the next row after delete; checked at iPhone Safari width
-- [x] 3.9 `/dev/kitchen-sink-results` shows the new states and screenshots are saved to the change folder
+- [x] 3.6 On `/results` add a note, reload (it persists), edit it, clear it with an empty save; the 101st character cannot be saved — 7e81d43
+- [x] 3.7 Trash → "Delete?" → Cancel removes nothing; Yes removes the row; deleting the last row shows the empty state — 7e81d43
+- [x] 3.8 Keyboard only: focus order, Escape cancels, focus lands on the next row after delete; checked at iPhone Safari width — 7e81d43
+- [x] 3.9 `/dev/kitchen-sink-results` shows the new states and screenshots are saved to the change folder — 7e81d43
 
 ### Phase 4: Proof and release
 
 #### Automated
 
-- [ ] 4.1 Smoke passes with the new steps against the production preview and local database: `npm run smoke`
-- [ ] 4.2 New e2e spec passes: `npx playwright test tests/e2e/results-delete-and-note.spec.ts`
-- [ ] 4.3 Whole suite stays green: `npm test` and `npm run lint` and `npx astro check`
+- [x] 4.1 Smoke passes with the new steps against the production preview and local database: `npm run smoke`
+- [x] 4.2 New e2e spec passes: `npx playwright test tests/e2e/results-delete-and-note.spec.ts`
+- [x] 4.3 Whole suite stays green: `npm test` and `npm run lint` and `npx astro check`
 
 #### Manual
 
-- [ ] 4.4 After deleting a result with mistakes in the app, `/hot-5` and `/mastery` no longer reflect that session
-- [ ] 4.5 Migration applied to the hosted database before the deploy; `smoke:prod` passes after `npm run deploy`
-- [ ] 4.6 One real note and one real delete on production, as the owner
+- [x] 4.4 After deleting a result with mistakes in the app, `/hot-5` and `/mastery` no longer reflect that session
+- [x] 4.5 Migration applied to the hosted database before the deploy; `smoke:prod` passes after `npm run deploy`
+- [x] 4.6 One real note and one real delete on production, as the owner
