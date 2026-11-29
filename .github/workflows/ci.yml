@@ -20,6 +20,7 @@ jobs:
       - run: npm run lint
       - run: npx astro check
       - run: npm run check:session
+      - run: npm run check:ui
       - run: npm test
       - run: npm run build
         env:
@@ -66,5 +67,32 @@ jobs:
       - name: Show preview log
         if: failure()
         run: cat preview.log || true
+      # Playwright starts its own build + preview on 4321 (reuseExistingServer is off in CI), so free the port first.
+      - name: Stop smoke preview
+        run: pkill -f 'preview --port 4321' || true
+      - run: npx playwright install --with-deps chromium
+      - name: Create e2e user in local Supabase
+        run: |
+          source supabase.env
+          curl -sf -X POST "$API_URL/auth/v1/signup" \
+            -H "apikey: $ANON_KEY" -H "Content-Type: application/json" \
+            -d "{\"email\":\"$E2E_USERNAME\",\"password\":\"$E2E_PASSWORD\"}" > /dev/null
+        env:
+          E2E_USERNAME: e2e-ci@example.com
+          E2E_PASSWORD: E2e-Ci-Passw0rd!
+      - name: Run e2e tests
+        run: npx playwright test
+        env:
+          E2E_USERNAME: e2e-ci@example.com
+          E2E_PASSWORD: E2e-Ci-Passw0rd!
+      - name: Upload e2e report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
       - if: always()
         run: supabase stop --no-backup
