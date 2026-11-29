@@ -262,22 +262,22 @@ Presentation only; no data or API change. Rollback is reverting the views, the u
 
 #### Automated
 
-- [x] 1.1 Hard-coded scan on button.tsx returns 0 lines
-- [x] 1.2 LibBadge has no importer and the file is gone
-- [x] 1.3 Linting, types and build pass
+- [x] 1.1 Hard-coded scan on button.tsx returns 0 lines — 4cc8629
+- [x] 1.2 LibBadge has no importer and the file is gone — 4cc8629
+- [x] 1.3 Linting, types and build pass — 4cc8629
 
 #### Manual
 
-- [x] 1.4 Dashboard, practice and results kitchen sinks look unchanged, focus ring intact
+- [x] 1.4 Dashboard, practice and results kitchen sinks look unchanged, focus ring intact — 4cc8629
 
 ### Phase 2: Views from tokens and components
 
 #### Automated
 
-- [ ] 2.1 Hard-coded scan on Welcome, Topbar and Banner returns 0 lines
-- [ ] 2.2 Welcome imports Card and buttonVariants, Banner has no style block
-- [ ] 2.3 src/lib is untouched
-- [ ] 2.4 Linting, types and build pass
+- [x] 2.1 Hard-coded scan on Welcome, Topbar and Banner returns 0 lines
+- [x] 2.2 Welcome imports Card and buttonVariants, Banner has no style block
+- [x] 2.3 src/lib is untouched
+- [x] 2.4 Linting, types and build pass
 
 #### Manual
 

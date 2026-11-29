@@ -111,6 +111,21 @@
   background-image: linear-gradient(to bottom, var(--background), var(--popover), var(--background));
 }
 
+@utility bg-stars {
+  background-image:
+    radial-gradient(circle, color-mix(in oklch, var(--foreground) 15%, transparent) 1px, transparent 1px),
+    radial-gradient(circle, color-mix(in oklch, var(--foreground) 10%, transparent) 1px, transparent 1px),
+    radial-gradient(circle, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  background-size:
+    200px 200px,
+    150px 150px,
+    100px 100px;
+  background-position:
+    0 0,
+    40px 60px,
+    80px 30px;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
