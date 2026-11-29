@@ -328,11 +328,11 @@ None. No schema or policy changes.
 
 #### Automated
 
-- [x] 4.1 Smoke passes with `.env` from local Supabase: `npm run smoke` against a local preview
-- [x] 4.2 Unit tests and lint pass: `npm test` and `npm run lint`
+- [x] 4.1 Smoke passes with `.env` from local Supabase: `npm run smoke` against a local preview — 1f7367a
+- [x] 4.2 Unit tests and lint pass: `npm test` and `npm run lint` — 1f7367a
 
 #### Manual
 
-- [x] 4.3 Deliberate break: opened select policy with app filter intact makes only the direct select step fail; restore with `npx supabase db reset`
-- [x] 4.4 Deliberate break: a wrong `SUPABASE_KEY` makes the positive-control step fail
-- [x] 4.5 Test-plan §6.2 and §6.4 read correctly and match the implemented steps
+- [x] 4.3 Deliberate break: opened select policy with app filter intact makes only the direct select step fail; restore with `npx supabase db reset` — 1f7367a
+- [x] 4.4 Deliberate break: a wrong `SUPABASE_KEY` makes the positive-control step fail — 1f7367a
+- [x] 4.5 Test-plan §6.2 and §6.4 read correctly and match the implemented steps — 1f7367a
