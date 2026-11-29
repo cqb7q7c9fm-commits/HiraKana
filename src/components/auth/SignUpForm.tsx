@@ -4,8 +4,7 @@ import { FormField } from "@/components/auth/FormField";
 import { PasswordToggle } from "@/components/auth/PasswordToggle";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { ServerError } from "@/components/auth/ServerError";
-
-const MIN_PASSWORD_LENGTH = 6;
+import { EMAIL_PATTERN, MIN_PASSWORD_LENGTH } from "@/lib/auth-constants";
 
 interface Props {
   serverError?: string | null;
@@ -26,7 +25,7 @@ export default function SignUpForm({ serverError }: Props) {
 
     if (!email.trim()) {
       next.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    } else if (!EMAIL_PATTERN.test(email)) {
       next.email = "Enter a valid email address";
     }
 
