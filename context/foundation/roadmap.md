@@ -3,7 +3,7 @@ project: HiraKana
 version: 1
 status: draft
 created: 2026-11-07
-updated: 2026-11-14
+updated: 2026-11-29
 prd_version: 1
 main_goal: low-complexity
 top_blocker: time
@@ -235,3 +235,4 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **S-06: user can zobaczyć 5 znaków, w których myli się najczęściej.** — Archived 2026-11-14 → `context/archive/2026-11-14-hot-five-difficult-chars/`. Lesson: —.
 - **S-04: user can ćwiczyć znaki w grupach (np. grupa K: ka, ki, ku, ke, ko); powtórki liczą się i do znaku, i do grupy.** — Archived 2026-11-14 → `context/archive/2026-11-14-group-practice/`. Lesson: —.
 - **S-05: user can zobaczyć, które grupy ma opanowane, oraz siłę znajomości grupy i znaku w 3-stopniowej skali kolorów.** — Archived 2026-11-14 → `context/archive/2026-11-14-group-mastery-view/`. Lesson: —.
+- **(hardening, poza kamieniem milowym) auth-api-zod-validation: user can wysłać formularz logowania lub rejestracji i dostać stały komunikat błędu; serwer waliduje dane zod, a `?error=` niesie tylko kod błędu zamiast dowolnego tekstu.** — Archived 2026-11-29 → `context/archive/2026-11-29-auth-api-zod-validation/`. Lesson: —.
