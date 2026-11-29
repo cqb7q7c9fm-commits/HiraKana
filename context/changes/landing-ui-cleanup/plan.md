@@ -281,7 +281,7 @@ Presentation only; no data or API change. Rollback is reverting the views, the u
 
 #### Manual
 
-- [ ] 2.5 Before/after screenshots at 1280 px and 390 px with differences explained
+- [x] 2.5 Before/after screenshots at 1280 px and 390 px with differences explained
 - [x] 2.6 Keyboard focus ring on Topbar links, sign-out, Sign In and Sign Up — 0356d5b
 - [x] 2.7 Contrast of muted and foreground text on card and cosmic backgrounds is readable — 0356d5b
 
@@ -296,7 +296,7 @@ Presentation only; no data or API change. Rollback is reverting the views, the u
 
 #### Manual
 
-- [ ] 3.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved and listed in change.md
+- [x] 3.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved and listed in change.md
 - [x] 3.6 Focus ring visible on Topbar links, sign-out, Sign In and Sign Up — 0ae5383
 - [x] 3.7 Banner variants readable, error text carries the meaning without colour — 0ae5383
 

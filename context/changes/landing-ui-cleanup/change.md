@@ -16,7 +16,8 @@ Candidate charges: Welcome (20 scan hits, gradient heading :22, arbitrary px siz
 
 - Phase 2 note: the code of phase 2 (global.css `bg-stars`, Welcome, Topbar, Banner) was committed inside `88cc120 chore: set up Playwright E2E` — another session committed while these files were staged. `0356d5b` carries only the Progress ticks. Screenshots for 2.5 (`screens/`) were not saved; 2.5 stays open.
 - Phase 4 note: the guard files of phase 4 (`check-hardcoded-ui.mjs`, `package.json` lint-staged, `CLAUDE.md`) were committed inside `8a0817c docs(test-plan): add e2e cookbook pattern (6.3)` — another session committed while they were staged. History was not rewritten.
-- Screenshots: `screens/` was not created; 2.5 (before/after of `/`) and 3.5 (7-state matrix) stay open until they are captured from `/` and `/dev/kitchen-sink-landing` (the "before" from commit 4cc8629).
+- Screenshots (captured 2026-11-29, `screens/`): `landing-before-signedout-{desktop,mobile}.png` (from 4cc8629, before the views), `landing-after-signedout-{desktop,mobile}.png`, `kitchen-sink-landing-{default-desktop,default-mobile,hover-desktop,focus-desktop,focus-mobile,error-desktop}.png`. Not captured: signed-in `/` and the real banner with `SUPABASE_URL` unset (both are shown by the kitchen sink instead).
+- Differences before/after on `/`: heading is plain `text-foreground` (no blue-purple gradient); Topbar links are muted grey instead of purple; Sign In/Sign Up use the shared button (h-10, 93px wide) instead of the hand-built 50px-high buttons, so the hero is 10px shorter and the feature cards sit 10px higher; feature cards are brighter (`--card` 10% white vs 5%); orbs are tighter (blur-3xl instead of 100-140px) but the same colours. No other layout shift.
 
 ### Deferred (impl-review 2026-11-29)
 
