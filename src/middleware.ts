@@ -1,11 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 import { createClient } from "@/lib/supabase";
-
-// /api/practice is intentionally not listed: its handlers answer 401 JSON (not a redirect), which the client relies on.
-const PROTECTED_ROUTES = ["/dashboard", "/practice", "/results", "/hot-5", "/mastery"];
-
-// Signed-in users have no business on these pages; /auth/confirm-email stays reachable and /api/auth/* is not listed.
-const AUTH_ROUTES = ["/auth/signin", "/auth/signup"];
+import { isAuthOnlyPath, isProtectedPath } from "@/lib/routes";
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const supabase = createClient(context.request.headers, context.cookies);
@@ -21,13 +16,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   const { pathname } = context.url;
-  if (PROTECTED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
+  if (isProtectedPath(pathname)) {
     if (!context.locals.user) {
       return context.redirect("/auth/signin");
     }
   }
 
-  if (AUTH_ROUTES.includes(pathname.replace(/\/+$/, "")) && context.locals.user) {
+  if (isAuthOnlyPath(pathname) && context.locals.user) {
     return context.redirect("/dashboard");
   }
 

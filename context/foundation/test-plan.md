@@ -67,7 +67,7 @@ poniżej; orkiestrator aktualizuje go, gdy na dysku pojawiają się artefakty.
 |---|---|---|---|---|---|---|
 | 1 | Zapis wyniku z perspektywy użytkownika | Udowodnić, że ukończona sesja jest trwale widoczna na koncie użytkownika | #1 | e2e (Playwright) | complete | `context/archive/2026-11-29-testing-session-result-persistence/` |
 | 2 | Reguła doboru znaków | Udowodnić regułę 10–15 pozycji, maks. 3 powtórzenia, błędne częściej niż opanowane, oraz poprawne przypisanie statystyk | #2, #5 | unit (Vitest) | complete | `context/archive/2026-11-29-testing-session-selection-rule/` |
-| 3 | Izolacja danych i ochrona tras | Udowodnić, że nikt nie widzi ani nie zmienia cudzych danych, a trasy chronione są zamknięte | #3, #6 | integracja HTTP, rozszerzenie smoke | researched | `context/changes/testing-data-isolation-and-routes/` |
+| 3 | Izolacja danych i ochrona tras | Udowodnić, że nikt nie widzi ani nie zmienia cudzych danych, a trasy chronione są zamknięte | #3, #6 | integracja HTTP, rozszerzenie smoke | planned | `context/changes/testing-data-isolation-and-routes/` |
 | 4 | Bramki jakości i produkcja | Uruchamiać testy z etapów 1–3 w CI i sprawdzać produkcję po deployu | #4 | bramka CI, smoke po deployu | not started | — |
 
 **Status vocabulary** (fixed — parser literals): `not started` → `change opened` → `researched` → `planned` → `implementing` → `complete`.
