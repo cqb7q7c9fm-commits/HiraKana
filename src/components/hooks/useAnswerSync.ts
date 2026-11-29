@@ -162,7 +162,7 @@ export function useAnswerSync() {
     if (gen !== generation.current || !drained) return null;
     const id = sessionId.current;
     if (!id) return null;
-    const closed = await withRetries(() => call<SessionResult>(`/api/practice/sessions/${id}/complete`));
+    const closed = await withRetries(() => call<SessionResult>(`/api/practice/sessions/${id}/completed`));
     if (gen !== generation.current) return null;
     if (closed.kind !== "ok") {
       fail(gen, closed);
