@@ -37,6 +37,7 @@ const perfect = session ? (session.score ?? 0) === session.total : false;
         {session.score ?? 0}/{session.total}
       </p>
       <p class="text-muted-foreground mt-2 text-sm">{formatSessionDate(session.completedAt ?? session.createdAt)}</p>
+      {session.note && <p class="text-foreground mt-2 break-words">{session.note}</p>}
       <p class="text-muted-foreground text-sm">
         {ALPHABET_LABELS[session.alphabet]} · {DIRECTION_LABELS[session.direction]}
       </p>

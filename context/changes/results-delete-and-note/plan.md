@@ -285,31 +285,31 @@ Existing sessions get `note = null`; no data conversion. Rollback of the code al
 
 #### Automated
 
-- [x] 2.1 Unit tests pass: `npm test`
-- [x] 2.2 Lint passes: `npm run lint`
-- [x] 2.3 Type check passes: `npx astro check`
-- [x] 2.4 Production build passes: `npm run build`
+- [x] 2.1 Unit tests pass: `npm test` — fd8ac0f
+- [x] 2.2 Lint passes: `npm run lint` — fd8ac0f
+- [x] 2.3 Type check passes: `npx astro check` — fd8ac0f
+- [x] 2.4 Production build passes: `npm run build` — fd8ac0f
 
 #### Manual
 
-- [x] 2.5 With `npm run dev` signed in, `fetch` in the browser console: `PATCH` on an own session returns 200 with the note; `DELETE` returns 204 and `/results/<id>` then shows "Result not found"
+- [x] 2.5 With `npm run dev` signed in, `fetch` in the browser console: `PATCH` on an own session returns 200 with the note; `DELETE` returns 204 and `/results/<id>` then shows "Result not found" — fd8ac0f
 
 ### Phase 3: Results UI
 
 #### Automated
 
-- [ ] 3.1 Unit tests pass: `npm test`
-- [ ] 3.2 Lint passes: `npm run lint`
-- [ ] 3.3 Type check passes: `npx astro check`
-- [ ] 3.4 UI token check passes: `npm run check:ui`
-- [ ] 3.5 Production build passes: `npm run build`
+- [x] 3.1 Unit tests pass: `npm test`
+- [x] 3.2 Lint passes: `npm run lint`
+- [x] 3.3 Type check passes: `npx astro check`
+- [x] 3.4 UI token check passes: `npm run check:ui`
+- [x] 3.5 Production build passes: `npm run build`
 
 #### Manual
 
-- [ ] 3.6 On `/results` add a note, reload (it persists), edit it, clear it with an empty save; the 101st character cannot be saved
-- [ ] 3.7 Trash → "Delete?" → Cancel removes nothing; Yes removes the row; deleting the last row shows the empty state
-- [ ] 3.8 Keyboard only: focus order, Escape cancels, focus lands on the next row after delete; checked at iPhone Safari width
-- [ ] 3.9 `/dev/kitchen-sink-results` shows the new states and screenshots are saved to the change folder
+- [x] 3.6 On `/results` add a note, reload (it persists), edit it, clear it with an empty save; the 101st character cannot be saved
+- [x] 3.7 Trash → "Delete?" → Cancel removes nothing; Yes removes the row; deleting the last row shows the empty state
+- [x] 3.8 Keyboard only: focus order, Escape cancels, focus lands on the next row after delete; checked at iPhone Safari width
+- [x] 3.9 `/dev/kitchen-sink-results` shows the new states and screenshots are saved to the change folder
 
 ### Phase 4: Proof and release
 

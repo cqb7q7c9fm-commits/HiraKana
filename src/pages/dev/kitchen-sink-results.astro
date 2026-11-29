@@ -18,22 +18,46 @@ function session(
   score: number | null,
   total: number,
   completedAt: string,
+  note: string | null = null,
 ): SessionRecord {
-  return { id, alphabet, direction, score, total, createdAt: completedAt, completedAt, note: null };
+  return { id, alphabet, direction, score, total, createdAt: completedAt, completedAt, note };
 }
 
 const mixed = [
-  session("fx-1", "hiragana", "kana-to-romaji", 10, 10, "2026-11-15T11:50:00Z"),
-  session("fx-2", "katakana", "romaji-to-kana", 7, 10, "2026-11-14T18:20:00Z"),
+  session("fx-1", "hiragana", "kana-to-romaji", 10, 10, "2026-11-15T11:50:00Z", "Morning warm-up"),
+  session(
+    "fx-2",
+    "katakana",
+    "romaji-to-kana",
+    7,
+    10,
+    "2026-11-14T18:20:00Z",
+    "Mixed up shi and tsu again, a very long note to check that it wraps",
+  ),
   session("fx-3", "hiragana", "romaji-to-kana", 0, 5, "2026-11-13T09:05:00Z"),
   session("fx-4", "katakana", "kana-to-romaji", null, 10, "2026-11-12T21:45:00Z"),
 ];
+// Interactive states are forced on fixture rows with the dev-only `initialStates` prop (no request is made until
+// a control is used). The "error" card is real: its Yes button calls the API, which fails for a fixture id.
+const interactiveStates = {
+  "fx-1": { mode: "editing", draft: "Morning warm-up" },
+  "fx-2": { mode: "confirming" },
+  "fx-3": { mode: "editing", draft: "Saving this note", busy: true },
+  "fx-4": { mode: "confirming", busy: true },
+} as const;
+const errorStates = {
+  "fx-1": { mode: "editing", draft: "Morning warm-up", error: "Couldn't save the note. Try again." },
+  "fx-2": { mode: "confirming", error: "Couldn't delete the result. Try again." },
+} as const;
+const overLimitStates = {
+  "fx-5": { mode: "editing", draft: "x".repeat(101) },
+} as const;
 const perfectOnly = [session("fx-5", "hiragana", "romaji-to-kana", 5, 5, "2026-11-15T08:00:00Z")];
 
 const states = [
   {
     state: "default",
-    how: "Shown: the mixed list (perfect, partial, zero and null score) and the single-row list, built only from tokens and ui/ components.",
+    how: "Shown: the mixed list (perfect, partial, zero and null score; rows with a note and without) and the single-row list, built only from tokens and ui/ components.",
     status: "shown",
   },
   {
@@ -43,17 +67,22 @@ const states = [
   },
   {
     state: "focus-visible",
-    how: "Tab through the links below. Evidence: screens/kitchen-sink-results-focus-desktop.png (3px --ring at 50% on back link, rows and buttons).",
+    how: "Tab through the links, pencil and trash buttons below. Evidence: screens/kitchen-sink-results-focus-desktop.png (3px --ring at 50% on back link, rows, icon buttons and buttons).",
     status: "interaction",
   },
   {
     state: "disabled",
-    how: "No control on this page can be disabled: rows and buttons are links.",
-    status: "N/A",
+    how: "Shown: busy rows (editing with Save waiting, confirming with Yes waiting): controls disabled, ui/spinner in the waiting button; Save is also disabled over 100 characters (counter in text-destructive).",
+    status: "shown",
   },
   {
     state: "error",
-    how: "Shown: the failed card (text-destructive, role=alert, Try again). The real page answers HTTP 500.",
+    how: "Shown: the failed card (text-destructive, role=alert, Try again; the real page answers HTTP 500) and in-row errors (role=alert, text-destructive) for a failed save and a failed delete.",
+    status: "shown",
+  },
+  {
+    state: "editing / confirming",
+    how: 'Shown: a row editing its note (field, counter n/100, Save/Cancel) and a row confirming a delete ("Delete? Yes / Cancel"), forced with the dev-only initialStates prop. In the list above the controls are live: a fixture id has no session, so Yes / Save answer 404 and show the in-row error.',
     status: "shown",
   },
   { state: "empty", how: 'Shown: "No completed sessions yet." with the Start practice CTA.', status: "shown" },
@@ -108,6 +137,18 @@ const backLink =
         <h2 class="text-foreground mb-6 text-3xl font-bold">Results</h2>
         <p class="text-muted-foreground mb-4 text-xs">List · mixed (perfect, partial, zero, null score)</p>
         <ResultsList sessions={mixed} />
+      </Card>
+      <Card className={shell}>
+        <p class="text-muted-foreground mb-4 text-xs">List · editing, confirming, busy (forced states)</p>
+        <ResultsList sessions={mixed} initialStates={interactiveStates} />
+      </Card>
+      <Card className={shell}>
+        <p class="text-muted-foreground mb-4 text-xs">List · in-row errors (save, delete)</p>
+        <ResultsList sessions={mixed.slice(0, 2)} initialStates={errorStates} />
+      </Card>
+      <Card className={shell}>
+        <p class="text-muted-foreground mb-4 text-xs">List · note over 100 characters (Save disabled)</p>
+        <ResultsList sessions={perfectOnly} initialStates={overLimitStates} />
       </Card>
       <Card className={shell}>
         <p class="text-muted-foreground mb-4 text-xs">List · one perfect session</p>

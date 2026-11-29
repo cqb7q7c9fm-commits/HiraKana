@@ -85,6 +85,9 @@
     "src/{pages/results/index,pages/dev/kitchen-sink-results,components/results/ResultsList}.astro": [
       "node scripts/check-hardcoded-ui.mjs"
     ],
+    "src/components/results/{ResultsListItems,ResultRow}.tsx": [
+      "node scripts/check-hardcoded-ui.mjs"
+    ],
     "src/{pages/results/\\[id\\],pages/dev/kitchen-sink-results-detail,components/results/ResultDetail}.astro": [
       "node scripts/check-hardcoded-ui.mjs"
     ],

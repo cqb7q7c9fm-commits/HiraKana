@@ -17,22 +17,31 @@ function result(
   score: number | null,
   total: number,
   mistakes: string[],
+  note: string | null = null,
 ): SessionResult {
   const at = "2026-11-15T11:50:00Z";
   return {
-    session: { id: "fx", alphabet, direction, score, total, createdAt: at, completedAt: at, note: null },
+    session: { id: "fx", alphabet, direction, score, total, createdAt: at, completedAt: at, note },
     mistakes,
   };
 }
 
-const imperfect = result("hiragana", "kana-to-romaji", 7, 10, ["shi", "tsu", "shi", "fu"]);
+const imperfect = result(
+  "hiragana",
+  "kana-to-romaji",
+  7,
+  10,
+  ["shi", "tsu", "shi", "fu"],
+  "Review the shi / tsu pairs",
+);
 const perfect = result("katakana", "romaji-to-kana", 10, 10, []);
+const noNote = result("hiragana", "kana-to-romaji", 8, 10, ["ka", "sa"]);
 const nullScore = result("hiragana", "romaji-to-kana", null, 10, ["ka"]);
 
 const states = [
   {
     state: "default",
-    how: "Shown: imperfect session (mistakes, a repeated romaji shown once), perfect session and null score, built only from tokens and ui/ components.",
+    how: "Shown: imperfect session with a note (mistakes, a repeated romaji shown once), the same without a note, perfect session and null score, built only from tokens and ui/ components.",
     status: "shown",
   },
   {
@@ -72,6 +81,7 @@ const backLink =
   "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 mb-4 inline-block self-start rounded-sm py-2 text-sm outline-none hover:underline focus-visible:ring-3";
 const cases = [
   { label: "Imperfect · repeated romaji shown once", props: { result: imperfect } },
+  { label: "Imperfect · no note (nothing shown under the date)", props: { result: noNote } },
   { label: "Perfect", props: { result: perfect } },
   { label: "Null score (shows 0/N)", props: { result: nullScore } },
   { label: "Not found (404)", props: { result: null } },
