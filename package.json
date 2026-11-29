@@ -11,9 +11,11 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "smoke": "node --env-file-if-exists=.env scripts/smoke.mjs",
+    "smoke:prod": "node --env-file-if-exists=.env scripts/smoke-prod.mjs",
     "test": "vitest run",
     "check:session": "node scripts/check-session.mjs",
-    "check:ui": "node scripts/check-hardcoded-ui.mjs"
+    "check:ui": "node scripts/check-hardcoded-ui.mjs",
+    "deploy": "npm run build && wrangler deploy && npm run smoke:prod"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
