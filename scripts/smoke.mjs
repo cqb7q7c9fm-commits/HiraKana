@@ -107,6 +107,8 @@ let dakutenSessionId = "";
 const windowAnswers = [false, false, true, true, true, true, true];
 let sessionId = "";
 let bSessionId = "";
+let isolationSessionId = "";
+let reverseSessionId = "";
 let tokenA = "";
 let tokenB = "";
 let userIdA = "";
@@ -465,6 +467,66 @@ const steps = [
         statOf(b, "ki").errors === 1,
     },
   ],
+  // Separate 2-answer session: B attacks it while OPEN with an in-range free position, then A re-reads it.
+  [
+    "[app] user A creates an isolation session",
+    async () => {
+      const result = await userA.request(api, {
+        method: "POST",
+        json: { alphabet: "hiragana", direction: "kana-to-romaji", total: 2 },
+      });
+      isolationSessionId = result.body?.id ?? "";
+      return result;
+    },
+    { status: 201, body: (b) => typeof b?.id === "string" && b.id.length > 0 },
+  ],
+  [
+    "[app] user A saves isolation answer 0",
+    () => userA.request(`${api}/${isolationSessionId}/answers`, { method: "POST", json: answer(0, "ne", true) }),
+    { status: 200 },
+  ],
+  [
+    "[app] user B cannot read A's open isolation session",
+    () => userB.request(`${api}/${isolationSessionId}`),
+    { status: 404 },
+  ],
+  [
+    "[app] user B cannot write position 1 of A's open isolation session",
+    () => userB.request(`${api}/${isolationSessionId}/answers`, { method: "POST", json: answer(1, "ta", true) }),
+    { status: 404 },
+  ],
+  [
+    "[app] user B cannot complete A's open isolation session",
+    () => userB.request(`${api}/${isolationSessionId}/complete`, { method: "POST" }),
+    { status: 404 },
+  ],
+  [
+    "[app] A's isolation session is still open after B's attempts",
+    () => userA.request(`${api}/${isolationSessionId}`),
+    { status: 200, body: (b) => b?.session?.id === isolationSessionId && b.session.completedAt === null },
+  ],
+  [
+    "[app] A cannot complete the isolation session: B's answer was not stored",
+    () => userA.request(`${api}/${isolationSessionId}/complete`, { method: "POST" }),
+    { status: 409, body: (b) => b?.missing === 1 },
+  ],
+  [
+    "[app] user A saves isolation answer 1 (wrong)",
+    () => userA.request(`${api}/${isolationSessionId}/answers`, { method: "POST", json: answer(1, "ta", false) }),
+    { status: 200 },
+  ],
+  [
+    "[app] A completes the isolation session with the score of A's own answers",
+    () => userA.request(`${api}/${isolationSessionId}/complete`, { method: "POST" }),
+    {
+      status: 200,
+      body: (b) =>
+        b?.session?.score === 1 &&
+        b.session.total === 2 &&
+        b.session.completedAt !== null &&
+        JSON.stringify(b.mistakes) === JSON.stringify(["ta"]),
+    },
+  ],
   [
     "complete before all answers is 409 with one missing",
     () => userA.request(`${api}/${sessionId}/complete`, { method: "POST" }),
@@ -551,6 +613,29 @@ const steps = [
     "user A stats window covers only the 5 most recent answers",
     () => userA.request(statsApi),
     { status: 200, body: (b) => statOf(b, "ha")?.answers === 5 && statOf(b, "ha").errors === 0 },
+  ],
+  // FR-013: the window is per character, whatever the direction of the answer.
+  [
+    "user A creates a romaji-to-kana session",
+    async () => {
+      const result = await userA.request(api, {
+        method: "POST",
+        json: { alphabet: "hiragana", direction: "romaji-to-kana", total: 1 },
+      });
+      reverseSessionId = result.body?.id ?? "";
+      return result;
+    },
+    { status: 201 },
+  ],
+  [
+    'user A saves a wrong romaji-to-kana answer for "ha"',
+    () => userA.request(`${api}/${reverseSessionId}/answers`, { method: "POST", json: answer(0, "ha", false) }),
+    { status: 200 },
+  ],
+  [
+    "user A stats count the romaji-to-kana answer in the same window",
+    () => userA.request(statsApi),
+    { status: 200, body: (b) => statOf(b, "ha")?.answers === 5 && statOf(b, "ha").errors === 1 },
   ],
   [
     "user A creates a session for a dakuten character",

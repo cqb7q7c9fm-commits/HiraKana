@@ -304,25 +304,25 @@ None. No schema or policy changes.
 
 #### Automated
 
-- [x] 2.1 Smoke passes against a local preview with a local Supabase
-- [x] 2.2 Lint passes: `npm run lint`
+- [x] 2.1 Smoke passes against a local preview with a local Supabase — d87a5d2
+- [x] 2.2 Lint passes: `npm run lint` — d87a5d2
 
 #### Manual
 
-- [x] 2.3 Smoke output lists one anonymous redirect step per protected route and per sub-path, plus `/results/<uuid>`
-- [x] 2.4 Deliberate break: exact-only match in `isProtectedPath` makes the sub-path steps fail; restore it
+- [x] 2.3 Smoke output lists one anonymous redirect step per protected route and per sub-path, plus `/results/<uuid>` — d87a5d2
+- [x] 2.4 Deliberate break: exact-only match in `isProtectedPath` makes the sub-path steps fail; restore it — d87a5d2
 
 ### Phase 3: App-level isolation on an open session (#3) and direction-independent stats (FR-013)
 
 #### Automated
 
-- [ ] 3.1 Smoke passes: `npm run smoke` against a local preview
-- [ ] 3.2 Lint passes: `npm run lint`
+- [x] 3.1 Smoke passes: `npm run smoke` against a local preview
+- [x] 3.2 Lint passes: `npm run lint`
 
 #### Manual
 
-- [ ] 3.3 Deliberate break: direction filter in `recent_char_stats` makes the FR-013 step fail; restore with `npx supabase db reset`
-- [ ] 3.4 Deliberate break: app filter removed and select policy opened makes the open-session attack steps fail; restore both
+- [x] 3.3 Deliberate break: direction filter in `recent_char_stats` makes the FR-013 step fail; restore with `npx supabase db reset`
+- [x] 3.4 Deliberate break: app filter removed and select policy opened makes the open-session attack steps fail; restore both
 
 ### Phase 4: RLS directly through PostgREST (#3) and cookbook
 
