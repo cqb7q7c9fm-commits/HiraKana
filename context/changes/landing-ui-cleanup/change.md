@@ -1,7 +1,7 @@
 ---
 change_id: landing-ui-cleanup
 title: Landing UI cleanup
-status: impl_reviewed
+status: implemented
 created: 2026-11-29
 updated: 2026-11-29
 archived_at: null
