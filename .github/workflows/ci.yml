@@ -55,7 +55,7 @@ jobs:
           npm run preview -- --port 4321 > preview.log 2>&1 &
           ready=0
           for i in $(seq 1 60); do
-            if curl -sf -o /dev/null http://localhost:4321/; then ready=1; break; fi
+            if curl -sf -o /dev/null http://localhost:4399/; then ready=1; break; fi
             sleep 1
           done
           if [ "$ready" != 1 ]; then
