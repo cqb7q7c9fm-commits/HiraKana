@@ -159,17 +159,23 @@ This project deploys to [Cloudflare Workers](https://workers.cloudflare.com/).
 npm run build
 ```
 
-2. Deploy with Wrangler:
+2. Set `SUPABASE_URL` and `SUPABASE_KEY` as secrets on the Worker, in your Cloudflare dashboard or via `npx wrangler secret put`. The GitHub repository secrets only feed the CI build; they do not reach the deployed Worker.
+
+3. Deploy and check production in one step:
 
 ```bash
-npx wrangler deploy
+PROD_URL=https://<your-worker-url> npm run deploy
 ```
 
-Set `SUPABASE_URL` and `SUPABASE_KEY` as secrets in your Cloudflare dashboard or via `npx wrangler secret put`.
+`npm run deploy` runs the build, `wrangler deploy` and then `npm run smoke:prod`. A bare `npx wrangler deploy` works but skips the check.
+
+### Post-deploy check
+
+`npm run smoke:prod` (also `PROD_URL=<url> npm run smoke:prod` on its own) checks a deployed Worker without writing any data: the home page renders without the "Supabase nie jest skonfigurowany" banner, the sign-in page renders, protected pages redirect an anonymous user, `/dev/*` returns 404, and one failed sign-in with a non-existent account must return `?error=invalid_credentials`. A Worker deployed without secrets still answers 200 and 302 on the first checks, so the banner and the sign-in probe are what catch it: `not_configured` means the secrets are missing, `unknown` means a wrong key or an unreachable Supabase. Each run sends one failed sign-in to your Supabase project (it may show in the auth audit log and counts toward auth rate limits).
 
 ## Smoke test
 
-`scripts/smoke.mjs` is a dependency-free Node script that walks the whole auth flow (sign-up, sign-in, protected page, sign-out) over HTTP. Run it against the dev server or the production preview after dependency upgrades:
+`scripts/smoke.mjs` is a dependency-free Node script that walks the whole auth flow (sign-up, sign-in, protected page, sign-out) over HTTP. Run it against the dev server or the local production preview after dependency upgrades (it creates accounts and data, so it refuses a non-local `SUPABASE_URL` and must not be pointed at production; use `npm run smoke:prod` there):
 
 ```bash
 npm run dev            # or: npm run build && npm run preview
@@ -182,10 +188,12 @@ It needs a reachable Supabase instance (local or cloud) with email confirmation 
 
 ## CI
 
-GitHub Actions runs two jobs on every push and PR to `master`:
+GitHub Actions runs two jobs on every push and PR to `main`:
 
-- **ci** — lint, `astro check` and build. Configure `SUPABASE_URL` and `SUPABASE_KEY` as repository secrets for the build step.
-- **smoke** — starts a local Supabase via the Supabase CLI, builds, serves the production preview on the Cloudflare runtime and runs `npm run smoke` against it. No secrets required.
+- **ci** — lint, `astro check`, `check:session`, `check:ui`, Vitest and build. Configure `SUPABASE_URL` and `SUPABASE_KEY` as repository secrets for the build step.
+- **smoke** — starts a local Supabase via the Supabase CLI, builds, serves the production preview on the Cloudflare runtime, runs `npm run smoke` against it and then the Playwright e2e suite. No secrets required.
+
+Deployment is not part of CI (see Deployment above).
 
 ## License
 

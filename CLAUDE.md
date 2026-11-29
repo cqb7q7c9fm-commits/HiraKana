@@ -10,7 +10,9 @@ This file provides guidance to AI Agent when working with code in this repositor
 - `npm run lint` — ESLint with type-checked rules
 - `npm run lint:fix` — auto-fix lint issues
 - `npm run format` — Prettier (includes prettier-plugin-astro + prettier-plugin-tailwindcss)
-- `npm run smoke` — dependency-free auth-flow smoke test (`scripts/smoke.mjs`) against a running server, `BASE_URL` env (default `http://localhost:4321`). It reads `SUPABASE_URL` / `SUPABASE_KEY` from `.env` for its direct-database steps. Run after dependency upgrades; CI runs it against the production preview with a local Supabase.
+- `npm run smoke` — dependency-free auth-flow smoke test (`scripts/smoke.mjs`) against a running server, `BASE_URL` env (default `http://localhost:4321`). It reads `SUPABASE_URL` / `SUPABASE_KEY` from `.env` for its direct-database steps. Run after dependency upgrades; CI runs it against the production preview with a local Supabase. It creates accounts and data, so never point it at production.
+- `npm run smoke:prod` — post-deploy check of a deployed Worker (`scripts/smoke-prod.mjs`), `PROD_URL` env or first argument (no default). Writes no data: home without the missing-config banner, sign-in page, anonymous redirects, `/dev/*` 404, and one failed sign-in that must return `?error=invalid_credentials` (`not_configured` = secrets missing on the Worker, `unknown` = wrong key or Supabase unreachable). Status codes alone pass on a Worker deployed without secrets, so the banner and the sign-in probe are the real checks.
+- `npm run deploy` — `npm run build && wrangler deploy && npm run smoke:prod`. Use it instead of a bare `wrangler deploy`; set `PROD_URL` first.
 
 Pre-commit hooks: husky + lint-staged runs `eslint --fix` on `*.{ts,tsx,astro}` and `prettier --write` on `*.{json,css,md}`.
 
@@ -57,13 +59,13 @@ Full server-side rendering (`output: "server"` in astro.config.mjs). All pages a
 - Env vars: `SUPABASE_URL`, `SUPABASE_KEY` (copy `.env.example` to `.env` for Node, or `.dev.vars` for Cloudflare local dev)
 - Local Supabase: `npx supabase start` (requires Docker)
 - Cloudflare local dev: secrets go in `.dev.vars` (gitignored)
-- Deploy: `npx wrangler deploy` (requires Cloudflare account + `wrangler` auth)
+- Deploy: `PROD_URL=<worker url> npm run deploy` (requires Cloudflare account + `wrangler` auth; secrets live in the Worker via `npx wrangler secret put`, CI's GitHub secrets only feed the build). A bare `npx wrangler deploy` skips the post-deploy check.
 
 ## CI
 
 GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and PR to `main`, with Node taken from `.nvmrc`. Two jobs run in parallel:
 
-- `ci` — `astro sync`, `npm run lint`, `astro check`, `npm run build`. Requires `SUPABASE_URL` and `SUPABASE_KEY` repository secrets for the build step.
-- `smoke` — starts local Supabase, builds, serves the production preview and runs `npm run smoke`. Generates its own Supabase values, so it needs no repository secrets.
+- `ci` — `astro sync`, `npm run lint`, `astro check`, `npm run check:session`, `npm run check:ui`, `npm test` (Vitest), `npm run build`. Requires `SUPABASE_URL` and `SUPABASE_KEY` repository secrets for the build step.
+- `smoke` — starts local Supabase (CLI pinned, job timeout 15 min), builds, serves the production preview and runs `npm run smoke`, then stops that preview and runs the Playwright e2e suite on the same local Supabase (the e2e user is created through GoTrue; a failed run uploads the `playwright-report` artifact). Generates its own Supabase values, so it needs no repository secrets. It fails explicitly, and prints the preview log, when the preview never answers.
 
-Deployment is not part of CI.
+Deployment is not part of CI: it is a manual `npm run deploy`, and a green CI proves nothing about the Worker's own secrets. The post-deploy check (`smoke:prod`) is therefore advisory; it only runs when you use `npm run deploy` or call it yourself.

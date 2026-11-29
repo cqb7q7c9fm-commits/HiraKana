@@ -63,12 +63,12 @@ Każdy wiersz to osobny etap wdrożenia, który otwiera własny folder zmiany
 przez `/10x-new`. Status przechodzi od lewej do prawej przez wartości
 poniżej; orkiestrator aktualizuje go, gdy na dysku pojawiają się artefakty.
 
-| #   | Phase name                             | Goal (one line)                                                                                                         | Risks covered | Test types                          | Status      | Change folder                                                    |
-| --- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------- | ----------------------------------- | ----------- | ---------------------------------------------------------------- |
-| 1   | Zapis wyniku z perspektywy użytkownika | Udowodnić, że ukończona sesja jest trwale widoczna na koncie użytkownika                                                | #1            | e2e (Playwright)                    | complete    | `context/archive/2026-11-29-testing-session-result-persistence/` |
-| 2   | Reguła doboru znaków                   | Udowodnić regułę 10–15 pozycji, maks. 3 powtórzenia, błędne częściej niż opanowane, oraz poprawne przypisanie statystyk | #2, #5        | unit (Vitest)                       | complete    | `context/archive/2026-11-29-testing-session-selection-rule/`     |
-| 3   | Izolacja danych i ochrona tras         | Udowodnić, że nikt nie widzi ani nie zmienia cudzych danych, a trasy chronione są zamknięte                             | #3, #6        | integracja HTTP, rozszerzenie smoke | complete    | `context/changes/testing-data-isolation-and-routes/`             |
-| 4   | Bramki jakości i produkcja             | Uruchamiać testy z etapów 1–3 w CI i sprawdzać produkcję po deployu                                                     | #4            | bramka CI, smoke po deployu         | planned        | `context/changes/testing-quality-gates-and-production/`          |
+| #   | Phase name                             | Goal (one line)                                                                                                         | Risks covered | Test types                          | Status       | Change folder                                                    |
+| --- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------- | ----------------------------------- | ------------ | ---------------------------------------------------------------- |
+| 1   | Zapis wyniku z perspektywy użytkownika | Udowodnić, że ukończona sesja jest trwale widoczna na koncie użytkownika                                                | #1            | e2e (Playwright)                    | complete     | `context/archive/2026-11-29-testing-session-result-persistence/` |
+| 2   | Reguła doboru znaków                   | Udowodnić regułę 10–15 pozycji, maks. 3 powtórzenia, błędne częściej niż opanowane, oraz poprawne przypisanie statystyk | #2, #5        | unit (Vitest)                       | complete     | `context/archive/2026-11-29-testing-session-selection-rule/`     |
+| 3   | Izolacja danych i ochrona tras         | Udowodnić, że nikt nie widzi ani nie zmienia cudzych danych, a trasy chronione są zamknięte                             | #3, #6        | integracja HTTP, rozszerzenie smoke | complete     | `context/changes/testing-data-isolation-and-routes/`             |
+| 4   | Bramki jakości i produkcja             | Uruchamiać testy z etapów 1–3 w CI i sprawdzać produkcję po deployu                                                     | #4            | bramka CI, smoke po deployu         | implementing | `context/changes/testing-quality-gates-and-production/`          |
 
 **Status vocabulary** (fixed — parser literals): `not started` → `change opened` → `researched` → `planned` → `implementing` → `complete`.
 
@@ -100,15 +100,15 @@ Pełny zestaw bramek, które muszą przejść, zanim zmiana trafi na produkcję.
 „Required after §3 Phase N” oznacza, że bramka obowiązuje po wylądowaniu
 tego etapu; wcześniej jest planowana.
 
-| Gate                              | Where                    | Required?                                       | Catches                              |
-| --------------------------------- | ------------------------ | ----------------------------------------------- | ------------------------------------ |
-| lint + typecheck (`astro check`)  | local + CI               | required                                        | dryf składni i typów                 |
-| `check:session`, `check:ui`       | local (lint-staged) + CI | required                                        | naruszenia reguł sesji i tokenów UI  |
-| smoke auth flow                   | CI (production preview)  | required                                        | zepsuty build, adapter lub flow auth |
-| e2e on critical flows             | local, CI on PR          | required after §3 Phase 4 (lokalnie po Phase 1) | utrata wyniku sesji                  |
-| unit                              | local + CI               | required after §3 Phase 4 (lokalnie po Phase 2) | regresje reguły doboru i statystyk   |
-| integracja HTTP (izolacja danych) | local + CI               | required after §3 Phase 4 (lokalnie po Phase 3) | IDOR, regresje ochrony tras          |
-| post-deploy smoke                 | po `wrangler deploy`     | required after §3 Phase 4                       | różnice środowiska produkcyjnego     |
+| Gate                              | Where                                   | Required?                             | Catches                              |
+| --------------------------------- | --------------------------------------- | ------------------------------------- | ------------------------------------ |
+| lint + typecheck (`astro check`)  | local + CI                              | required                              | dryf składni i typów                 |
+| `check:session`, `check:ui`       | local (lint-staged) + CI                | required (oba w jobie `ci`)           | naruszenia reguł sesji i tokenów UI  |
+| smoke auth flow                   | CI (production preview)                 | required                              | zepsuty build, adapter lub flow auth |
+| e2e on critical flows             | local, CI on PR                         | required (CI: job `smoke`, push i PR) | utrata wyniku sesji                  |
+| unit                              | local + CI                              | required (CI: job `ci`)               | regresje reguły doboru i statystyk   |
+| integracja HTTP (izolacja danych) | local + CI                              | required (CI: job `smoke`)            | IDOR, regresje ochrony tras          |
+| post-deploy smoke                 | `npm run deploy` / `npm run smoke:prod` | required, doradcza (deploy poza CI)   | różnice środowiska produkcyjnego     |
 
 ## 6. Cookbook Patterns
 
@@ -146,6 +146,9 @@ Phase N”.
 - Phase 3: wyzwalacz `enforce_session_answer_rules` działa z RLS wywołującego, więc bezpośredni insert do cudzej sesji kończy się 409 `session not found` (23503) przed polityką insert (403 `42501`); asercje przyjmują oba kody i sprawdzają brak wiersza odczytem właściciela.
 - Phase 3: RLS na update i delete filtruje wiersze (200 `[]`), a nie zwraca błędu, więc dowodem jest ponowny odczyt przez właściciela, nie status odpowiedzi.
 - Phase 3: przed asercją pustej tablicy potrzebna jest kontrola dodatnia (własny wiersz czytany tym samym tokenem), inaczej zły token przechodzi jako „brak danych".
+- Phase 4: zielony build w CI nic nie mówi o sekretach Workera (CI podaje je tylko do builda), a aplikacja bez nich nie zwraca 500 — strona główna, logowanie i przekierowania odpowiadają 200/302. Zdrowie produkcji potwierdzają baner „nie jest skonfigurowany” i kod `?error=` z jednego nieudanego logowania (`invalid_credentials` = ok, `not_configured` = brak sekretów, `unknown` = zły klucz lub Supabase niedostępny), nie statusy HTTP.
+- Phase 4: `smoke:prod` nic nie zapisuje; pełnego `smoke.mjs` (rejestracja kont) nie wolno kierować na produkcję. Dowód „czerwony” robi się lokalnie na preview, ale `astro preview` czyta `dist/server/.dev.vars` (kopia z buildu), więc sekrety podmienia się tam, nie w `.env`. Lokalny Supabase nie waliduje `SUPABASE_KEY`, więc zły klucz symuluje niedostępny `SUPABASE_URL` (`unknown`).
+- Phase 4: `ci.yml` uruchamia się tylko na push do `main` i PR do `main`; zmianę workflow sprawdza się tymczasowym draft PR, a dowód awarii e2e wymaga złamania warstwy, której nie łapie wcześniejszy krok smoke (klient, nie endpoint). Bramka po deployu jest doradcza: kto woła `wrangler deploy` wprost, omija ją; egzekwowanie wymagałoby joba deployu w CI (poza zakresem).
 
 ## 7. What We Deliberately Don't Test
 
