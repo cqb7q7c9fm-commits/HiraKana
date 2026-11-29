@@ -259,15 +259,15 @@ None (no schema or product code). Existing manual `wrangler deploy` still works 
 
 #### Automated
 
-- [ ] 3.1 `npm run check:ui` passes locally and in CI
-- [ ] 3.2 Full CI run on a PR is green, including e2e
-- [ ] 3.3 Local `npx playwright test` passes
-- [ ] 3.4 Break proof: a temporary save-breaking change fails the CI e2e step, then is reverted
+- [x] 3.1 `npm run check:ui` passes locally and in CI — 82e6f6a
+- [x] 3.2 Full CI run on a PR is green, including e2e — 82e6f6a
+- [x] 3.3 Local `npx playwright test` passes — 82e6f6a
+- [x] 3.4 Break proof: a temporary save-breaking change fails the CI e2e step, then is reverted — 82e6f6a
 
 #### Manual
 
-- [ ] 3.5 Total `smoke` job time is acceptable and recorded
-- [ ] 3.6 Failure artifacts are downloadable from a deliberately failing run
+- [x] 3.5 Total `smoke` job time is acceptable and recorded — 82e6f6a
+- [x] 3.6 Failure artifacts are downloadable from a deliberately failing run — 82e6f6a
 
 ### Phase 4: Docs and test plan
 
