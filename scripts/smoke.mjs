@@ -797,6 +797,26 @@ const steps = [
     () => userA.request(`${api}/${sessionId}`),
     { status: 200, body: (b) => b?.session?.note === "first try" },
   ],
+  [
+    "[app] a whitespace-only note clears the stored note",
+    () => userA.request(`${api}/${sessionId}`, { method: "PATCH", json: { note: "   " } }),
+    { status: 200, body: (b) => b?.session?.id === sessionId && b.session.note === null },
+  ],
+  [
+    "[app] GET returns no note after it was cleared",
+    () => userA.request(`${api}/${sessionId}`),
+    { status: 200, body: (b) => b?.session?.id === sessionId && b.session.note === null },
+  ],
+  [
+    "[app] a body that is not JSON is rejected with 400",
+    () => userA.request(`${api}/${sessionId}`, { method: "PATCH", form: { note: "form body" } }),
+    { status: 400, body: (b) => b?.error === "Invalid input" },
+  ],
+  [
+    "[app] a note on a malformed session id answers 404",
+    () => userA.request(`${api}/not-a-uuid`, { method: "PATCH", json: { note: "x" } }),
+    { status: 404 },
+  ],
   // Deletion target: a completed session with two answers for "ro", a character no other session of A uses.
   [
     "[app] user A creates a session to delete",

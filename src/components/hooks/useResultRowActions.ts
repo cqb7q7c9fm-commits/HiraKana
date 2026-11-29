@@ -29,6 +29,16 @@ function failureMessage(status: number | null, action: "save" | "delete"): strin
   return action === "save" ? "Couldn't save the note. Try again." : "Couldn't delete the result. Try again.";
 }
 
+/** The stored note from a successful PATCH; falls back to what was sent when the body cannot be read. */
+async function savedNote(response: Response, sent: string): Promise<string | null> {
+  try {
+    const data = (await response.json()) as { session: SessionRecord };
+    return data.session.note;
+  } catch {
+    return sent === "" ? null : sent;
+  }
+}
+
 /** State machine of one results row: idle, editing the note, confirming a delete, with busy and error flags. */
 export function useResultRowActions({ session, onDeleted, onNoteSaved, initialState }: Options) {
   const [mode, setMode] = useState<RowMode>(initialState?.mode ?? "idle");
@@ -73,8 +83,7 @@ export function useResultRowActions({ session, onDeleted, onNoteSaved, initialSt
         setBusy(false);
         return;
       }
-      const data = (await response.json()) as { session: SessionRecord };
-      onNoteSaved(session.id, data.session.note);
+      onNoteSaved(session.id, await savedNote(response, draft.trim()));
       setBusy(false);
       setMode("idle");
     } catch {
@@ -89,7 +98,8 @@ export function useResultRowActions({ session, onDeleted, onNoteSaved, initialSt
     setError(null);
     try {
       const response = await fetch(`${ENDPOINT}/${session.id}`, { method: "DELETE" });
-      if (!response.ok) {
+      // 404: already gone (another tab, repeated click). The wanted end state is reached, so drop the row.
+      if (!response.ok && response.status !== 404) {
         setError(failureMessage(response.status, "delete"));
         setBusy(false);
         return;

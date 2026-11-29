@@ -13,6 +13,12 @@ interface Props {
 
 export function ResultsListItems({ sessions: initialSessions, initialStates }: Props) {
   const [sessions, setSessions] = useState(initialSessions);
+  // Latest list, so a delete or note update that finishes late never works from a stale render's copy.
+  const sessionsRef = useRef(initialSessions);
+  function updateSessions(next: SessionRecord[]) {
+    sessionsRef.current = next;
+    setSessions(next);
+  }
   const links = useRef(new Map<string, HTMLAnchorElement>());
   const startLink = useRef<HTMLAnchorElement>(null);
   /** Session id whose link gets focus after a delete; "start" means the Start practice link. */
@@ -26,15 +32,15 @@ export function ResultsListItems({ sessions: initialSessions, initialStates }: P
   }, [sessions]);
 
   function handleDeleted(id: string) {
-    const index = sessions.findIndex((session) => session.id === id);
-    const remaining = sessions.filter((session) => session.id !== id);
+    const index = sessionsRef.current.findIndex((session) => session.id === id);
+    const remaining = sessionsRef.current.filter((session) => session.id !== id);
     // The next row takes the deleted row's place; when the last row was deleted, the previous one gets focus.
     focusTarget.current = remaining.length === 0 ? "start" : remaining[Math.min(index, remaining.length - 1)].id;
-    setSessions(remaining);
+    updateSessions(remaining);
   }
 
   function handleNoteSaved(id: string, note: string | null) {
-    setSessions((current) => current.map((session) => (session.id === id ? { ...session, note } : session)));
+    updateSessions(sessionsRef.current.map((session) => (session.id === id ? { ...session, note } : session)));
   }
 
   if (sessions.length === 0) {

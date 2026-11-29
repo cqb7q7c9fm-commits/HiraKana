@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { noteSchema } from "./session-store";
+import { NOTE_LIMIT } from "../../components/hooks/useResultRowActions";
+import { NOTE_MAX_LENGTH, noteSchema } from "./session-store";
 
 describe("noteSchema", () => {
   it("accepts exactly 100 characters", () => {
@@ -26,5 +27,12 @@ describe("noteSchema", () => {
     expect(noteSchema.safeParse(42).success).toBe(false);
     expect(noteSchema.safeParse(null).success).toBe(false);
     expect(noteSchema.safeParse(undefined).success).toBe(false);
+  });
+});
+
+describe("note limit", () => {
+  it("is the same in the client and the server (the database check says 100 too)", () => {
+    expect(NOTE_LIMIT).toBe(NOTE_MAX_LENGTH);
+    expect(NOTE_MAX_LENGTH).toBe(100);
   });
 });

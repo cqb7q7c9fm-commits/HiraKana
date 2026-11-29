@@ -161,7 +161,7 @@ Make the list interactive (note edit, delete with confirmation) and show the not
 
 **Intent**: Cover the new states in the dev gate and keep the token check on the new files.
 
-**Contract**: fixtures gain `note` values (with and without); the gate shows rows with a note, without, and the new interactive states (editing, confirming, busy, error) in addition to the existing ones. The two new `.tsx` files are added to `CLEANED_VIEWS` and to `lint-staged`. Screenshots go to `context/changes/results-delete-and-note/screens/`.
+**Contract**: fixtures gain `note` values (with and without); the gate shows rows with a note, without, and the new interactive states (editing, confirming, busy, error) in addition to the existing ones. The two new `.tsx` files are added to `CLEANED_VIEWS` and to `lint-staged`. Screenshots go to `context/changes/results-delete-and-note/screens/`. _Note (impl review F2): no images were saved; the gate page was checked visually. The Progress row keeps its original title._
 
 ### Success Criteria:
 

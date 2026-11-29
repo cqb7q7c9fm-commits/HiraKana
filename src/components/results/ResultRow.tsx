@@ -53,6 +53,8 @@ export function ResultRow({ session, onDeleted, onNoteSaved, linkRef, initialSta
   });
 
   const perfect = session.score === session.total;
+  // Identifies the result in the icon buttons' names; every row would otherwise read the same to a screen reader.
+  const rowLabel = `${formatSessionDate(session.completedAt ?? session.createdAt)}, ${session.score ?? 0}/${session.total}`;
 
   return (
     <li className="space-y-2">
@@ -83,7 +85,7 @@ export function ResultRow({ session, onDeleted, onNoteSaved, linkRef, initialSta
           type="button"
           variant="ghost"
           size="icon"
-          aria-label="Edit note"
+          aria-label={`Edit note for ${rowLabel}`}
           disabled={row.busy}
           onClick={row.startEdit}
         >
@@ -94,7 +96,7 @@ export function ResultRow({ session, onDeleted, onNoteSaved, linkRef, initialSta
           type="button"
           variant="ghost"
           size="icon"
-          aria-label="Delete result"
+          aria-label={`Delete result for ${rowLabel}`}
           disabled={row.busy}
           onClick={row.startConfirm}
         >
