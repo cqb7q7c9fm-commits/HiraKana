@@ -28,15 +28,17 @@ jobs:
 
   smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      # Pinned to the CLI version in package-lock.json: the next step parses `supabase status -o env` keys.
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.122.0
       - run: npm ci
       - name: Start local Supabase
         run: |
@@ -50,8 +52,19 @@ jobs:
       - run: npm run build
       - name: Run smoke test against production preview
         run: |
-          npm run preview -- --port 4321 &
-          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4321/ && break; sleep 1; done
+          npm run preview -- --port 4321 > preview.log 2>&1 &
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:4321/; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then
+            echo "Preview did not answer on :4321 within 60s" >&2
+            exit 1
+          fi
           BASE_URL=http://localhost:4321 npm run smoke
+      - name: Show preview log
+        if: failure()
+        run: cat preview.log || true
       - if: always()
         run: supabase stop --no-backup

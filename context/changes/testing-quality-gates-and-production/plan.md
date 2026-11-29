@@ -232,15 +232,15 @@ None (no schema or product code). Existing manual `wrangler deploy` still works 
 
 #### Automated
 
-- [x] 1.1 Script rejects a missing `PROD_URL`
-- [x] 1.2 Green against a local preview built with secrets
-- [x] 1.3 Lint passes
-- [x] 1.4 Type check passes
+- [x] 1.1 Script rejects a missing `PROD_URL` — c6aecce
+- [x] 1.2 Green against a local preview built with secrets — c6aecce
+- [x] 1.3 Lint passes — c6aecce
+- [x] 1.4 Type check passes — c6aecce
 
 #### Manual
 
-- [x] 1.5 Red proof: preview without secrets fails with a named missing-secrets cause
-- [x] 1.6 Red proof: preview with an invalid `SUPABASE_KEY` fails the sign-in step
+- [x] 1.5 Red proof: preview without secrets fails with a named missing-secrets cause — c6aecce
+- [x] 1.6 Red proof: preview with an invalid `SUPABASE_KEY` fails the sign-in step — c6aecce
 - [ ] 1.7 First real run against production exits 0 with at most one failed-login audit entry per run
 
 ### Phase 2: Repair the `smoke` job
