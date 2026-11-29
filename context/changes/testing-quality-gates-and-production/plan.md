@@ -247,13 +247,13 @@ None (no schema or product code). Existing manual `wrangler deploy` still works 
 
 #### Automated
 
-- [ ] 2.1 Workflow file parses
-- [ ] 2.2 CI run on a branch or PR is green
-- [ ] 2.3 Readiness failure is explicit and shows the preview log
+- [x] 2.1 Workflow file parses — b19960b
+- [x] 2.2 CI run on a branch or PR is green — b19960b
+- [x] 2.3 Readiness failure is explicit and shows the preview log — b19960b
 
 #### Manual
 
-- [ ] 2.4 Reviewed the diff: no unrelated workflow changes
+- [x] 2.4 Reviewed the diff: no unrelated workflow changes — b19960b
 
 ### Phase 3: Missing CI gates (`check:ui`, e2e)
 
