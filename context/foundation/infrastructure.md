@@ -66,7 +66,7 @@ MVP działało lokalnie i na preview. Po wdrożeniu część zapytań przekracza
 - Adapter 14 + Astro 7: `astro dev` i `astro preview` już działają na workerd, więc osobny `wrangler dev` jest zbędny. Env czyta się przez `cloudflare:workers` lub `astro:env`; `Astro.locals.runtime` usunięto.
 - Domyślny binding KV `SESSION` jest potrzebny sesjom Astro; bez niego (lub bez `session: false`) deploy może się nie powieść.
 - Środowisko wybiera się w czasie builda (`CLOUDFLARE_ENV=… astro build && wrangler deploy`), nie przy deployu.
-- Nazwa Workera w `wrangler.jsonc` to nadal `10x-astro-starter`; od niej zależy URL `*.workers.dev`.
+- Nazwa Workera w `wrangler.jsonc` to `hirakana` (zmieniona z `10x-astro-starter`); od niej zależy URL `*.workers.dev`. Produkcja: https://hirakana.yaris1981.workers.dev (wdrożone 2026-11-29, `smoke:prod` zielony).
 - Retencja logów Workers to ok. 3 dni (darmowy plan); zakres oficjalnego MCP Cloudflare (głównie odczyt) jest niepotwierdzony.
 - Limity i ceny pochodzą z blogów trzecich; zweryfikuj w oficjalnej dokumentacji.
 

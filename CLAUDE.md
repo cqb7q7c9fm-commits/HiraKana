@@ -59,7 +59,7 @@ Full server-side rendering (`output: "server"` in astro.config.mjs). All pages a
 - Env vars: `SUPABASE_URL`, `SUPABASE_KEY` (copy `.env.example` to `.env` for Node, or `.dev.vars` for Cloudflare local dev)
 - Local Supabase: `npx supabase start` (requires Docker)
 - Cloudflare local dev: secrets go in `.dev.vars` (gitignored)
-- Deploy: `PROD_URL=<worker url> npm run deploy` (requires Cloudflare account + `wrangler` auth; secrets live in the Worker via `npx wrangler secret put`, CI's GitHub secrets only feed the build). A bare `npx wrangler deploy` skips the post-deploy check.
+- Deploy: `PROD_URL=https://hirakana.yaris1981.workers.dev npm run deploy` (production Worker `hirakana`; the URL is also in `.env.example`) (requires Cloudflare account + `wrangler` auth; secrets live in the Worker via `npx wrangler secret put`, CI's GitHub secrets only feed the build). A bare `npx wrangler deploy` skips the post-deploy check.
 
 ## CI
 

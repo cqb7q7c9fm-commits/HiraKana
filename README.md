@@ -164,8 +164,10 @@ npm run build
 3. Deploy and check production in one step:
 
 ```bash
-PROD_URL=https://<your-worker-url> npm run deploy
+PROD_URL=https://hirakana.yaris1981.workers.dev npm run deploy
 ```
+
+The production Worker is `hirakana` (name in `wrangler.jsonc`), served at <https://hirakana.yaris1981.workers.dev>. For your own fork or account, use the URL `wrangler deploy` prints.
 
 `npm run deploy` runs the build, `wrangler deploy` and then `npm run smoke:prod`. A bare `npx wrangler deploy` works but skips the check.
 
