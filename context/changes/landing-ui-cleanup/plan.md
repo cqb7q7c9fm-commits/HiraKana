@@ -282,8 +282,8 @@ Presentation only; no data or API change. Rollback is reverting the views, the u
 #### Manual
 
 - [ ] 2.5 Before/after screenshots at 1280 px and 390 px with differences explained
-- [ ] 2.6 Keyboard focus ring on Topbar links, sign-out, Sign In and Sign Up
-- [ ] 2.7 Contrast of muted and foreground text on card and cosmic backgrounds is readable
+- [x] 2.6 Keyboard focus ring on Topbar links, sign-out, Sign In and Sign Up
+- [x] 2.7 Contrast of muted and foreground text on card and cosmic backgrounds is readable
 
 ### Phase 3: States and visual gate
 
