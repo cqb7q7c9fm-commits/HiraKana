@@ -224,11 +224,11 @@ None. `check:session` stays and runs alongside.
 
 #### Automated
 
-- [x] 3.1 Stats tests pass: `npm test -- hot-five mastery`
-- [x] 3.2 Reversing Hot 5 sort order makes them fail, then is restored
-- [x] 3.3 Changing a strength threshold by one percentage point makes them fail, then is restored
-- [x] 3.4 Full suite, lint and typecheck pass: `npm test && npm run lint && npx astro check`
+- [x] 3.1 Stats tests pass: `npm test -- hot-five mastery` — 7fa578b
+- [x] 3.2 Reversing Hot 5 sort order makes them fail, then is restored — 7fa578b
+- [x] 3.3 Changing a strength threshold by one percentage point makes them fail, then is restored — 7fa578b
+- [x] 3.4 Full suite, lint and typecheck pass: `npm test && npm run lint && npx astro check` — 7fa578b
 
 #### Manual
 
-- [x] 3.5 Review that no test copies a formula or fixture from the implementation
+- [x] 3.5 Review that no test copies a formula or fixture from the implementation — 7fa578b
