@@ -304,12 +304,12 @@ Presentation only; no data or API change. Rollback is reverting the views, the u
 
 #### Automated
 
-- [x] 4.1 npm run check:ui passes and includes the five files
-- [x] 4.2 A deliberate literal makes the check exit non-zero
-- [x] 4.3 Linting, types and build pass
+- [x] 4.1 npm run check:ui passes and includes the five files — 8a0817c
+- [x] 4.2 A deliberate literal makes the check exit non-zero — 8a0817c
+- [x] 4.3 Linting, types and build pass — 8a0817c
 
 #### Manual
 
-- [ ] 4.4 Staged literal triggers the lint-staged check on commit
-- [ ] 4.5 CLAUDE.md mentions the landing gate and the token-based Banner
-- [ ] 4.6 Review findings fixed or deferred with reasons in change.md
+- [x] 4.4 Staged literal triggers the lint-staged check on commit — 8a0817c
+- [x] 4.5 CLAUDE.md mentions the landing gate and the token-based Banner — 8a0817c
+- [x] 4.6 Review findings fixed or deferred with reasons in change.md
