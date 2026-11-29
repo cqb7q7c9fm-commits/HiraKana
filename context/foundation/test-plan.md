@@ -125,7 +125,10 @@ Phase N”.
 
 ### 6.3 Adding an e2e test
 
-- TBD — see §3 Phase 1 (wzorzec: ukończona sesja widoczna w historii wyników po przeładowaniu).
+- Wzorzec: `tests/e2e/seed.spec.ts` i `tests/e2e/session-result-persistence.spec.ts` (pomocnik `tests/e2e/practice-helpers.ts`). Uruchomienie: `npx playwright test` (build + preview na `E2E_PORT`, konfiguracja w `context/foundation/test-stack.md`).
+- Dowód zapisu to odpowiedź serwera (`/complete`) i odczyt po przeładowaniu `/results`, nie ekran podsumowania ani baner „Saved” (pokazuje się przed zamknięciem sesji).
+- Własny wiersz znajdź po id sesji z odpowiedzi aplikacji, nie jako „najnowszy” — testy współdzielą jedno konto.
+- Każdą asercję sprawdź celowym uszkodzeniem kodu produkcyjnego, potem je cofnij.
 
 ### 6.4 Adding a test for a new API endpoint
 

@@ -89,6 +89,9 @@
     "src/components/{auth/*,ui/input}.tsx": [
       "node scripts/check-hardcoded-ui.mjs"
     ],
+    "src/{components/{Welcome,Topbar,Banner}.astro,components/ui/button.tsx,pages/dev/kitchen-sink-landing.astro}": [
+      "node scripts/check-hardcoded-ui.mjs"
+    ],
     "*.{json,css,md}": [
       "prettier --write"
     ]

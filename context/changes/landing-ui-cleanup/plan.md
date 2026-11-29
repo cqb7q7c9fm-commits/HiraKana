@@ -289,24 +289,24 @@ Presentation only; no data or API change. Rollback is reverting the views, the u
 
 #### Automated
 
-- [x] 3.1 Hard-coded scan on the views and kitchen sink returns 0 lines
-- [x] 3.2 Kitchen sink returns 200 in dev and 404 in production build
-- [x] 3.3 Linting, types and build pass
-- [x] 3.4 npm run smoke passes
+- [x] 3.1 Hard-coded scan on the views and kitchen sink returns 0 lines — 0ae5383
+- [x] 3.2 Kitchen sink returns 200 in dev and 404 in production build — 0ae5383
+- [x] 3.3 Linting, types and build pass — 0ae5383
+- [x] 3.4 npm run smoke passes — 0ae5383
 
 #### Manual
 
 - [ ] 3.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved and listed in change.md
-- [x] 3.6 Focus ring visible on Topbar links, sign-out, Sign In and Sign Up
-- [x] 3.7 Banner variants readable, error text carries the meaning without colour
+- [x] 3.6 Focus ring visible on Topbar links, sign-out, Sign In and Sign Up — 0ae5383
+- [x] 3.7 Banner variants readable, error text carries the meaning without colour — 0ae5383
 
 ### Phase 4: Guard and rule
 
 #### Automated
 
-- [ ] 4.1 npm run check:ui passes and includes the five files
-- [ ] 4.2 A deliberate literal makes the check exit non-zero
-- [ ] 4.3 Linting, types and build pass
+- [x] 4.1 npm run check:ui passes and includes the five files
+- [x] 4.2 A deliberate literal makes the check exit non-zero
+- [x] 4.3 Linting, types and build pass
 
 #### Manual
 

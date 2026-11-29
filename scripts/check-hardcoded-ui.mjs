@@ -42,6 +42,11 @@ const CLEANED_VIEWS = [
   "src/components/auth/AuthStatesFixture.tsx",
   "src/components/ui/input.tsx",
   "src/pages/dev/kitchen-sink-auth.astro",
+  "src/components/Welcome.astro",
+  "src/components/Topbar.astro",
+  "src/components/Banner.astro",
+  "src/components/ui/button.tsx",
+  "src/pages/dev/kitchen-sink-landing.astro",
 ];
 
 const PALETTE =
