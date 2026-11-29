@@ -1,10 +1,10 @@
 ---
 change_id: testing-session-result-persistence
 title: E2E proof that a finished session result is saved and visible
-status: planned
+status: archived
 created: 2026-11-29
 updated: 2026-11-29
-archived_at: null
+archived_at: 2026-11-29T10:46:13Z
 ---
 
 ## Notes
