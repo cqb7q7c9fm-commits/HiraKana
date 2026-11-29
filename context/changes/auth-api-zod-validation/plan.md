@@ -235,14 +235,14 @@ The `?error=` contract changes from free text to codes. Old bookmarked links wit
 
 #### Automated
 
-- [x] 2.1 No `as string` casts left and `prerender = false` present in all three auth routes
-- [x] 2.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [x] 2.3 `npm run smoke` passes with the new redirect steps and updated sign-up posts
+- [x] 2.1 No `as string` casts left and `prerender = false` present in all three auth routes — c8b81ce
+- [x] 2.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`) — c8b81ce
+- [x] 2.3 `npm run smoke` passes with the new redirect steps and updated sign-up posts — c8b81ce
 
 #### Manual
 
-- [x] 2.4 With JavaScript disabled, an empty sign-in submit lands on `/auth/signin?error=invalid_email`
-- [x] 2.5 A real sign-up reaches `/auth/confirm-email` and signing in still reaches `/`
+- [x] 2.4 With JavaScript disabled, an empty sign-in submit lands on `/auth/signin?error=invalid_email` — c8b81ce
+- [x] 2.5 A real sign-up reaches `/auth/confirm-email` and signing in still reaches `/` — c8b81ce
 
 ### Phase 3: Pages and rule
 

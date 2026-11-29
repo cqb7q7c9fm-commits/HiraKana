@@ -26,7 +26,7 @@ Full server-side rendering (`output: "server"` in astro.config.mjs). All pages a
 
 - `src/lib/supabase.ts` — creates a Supabase SSR client using `@supabase/ssr` with cookie-based sessions. Uses `astro:env/server` for `SUPABASE_URL` and `SUPABASE_KEY` (server-only secrets declared in astro.config.mjs `env.schema`).
 - `src/middleware.ts` — runs on every request, resolves the current user, attaches to `context.locals.user`. Redirects unauthenticated users away from routes listed in `PROTECTED_ROUTES`. Redirects signed-in users away from `/auth/signin` and `/auth/signup` (`AUTH_ROUTES`); add any new auth-only page there (`/auth/confirm-email` and `/api/auth/*` stay reachable).
-- API endpoints: `src/pages/api/auth/{signin,signup,signout}.ts`
+- API endpoints: `src/pages/api/auth/{signin,signup,signout}.ts`. Sign-in/sign-up validate the form with the zod schemas in `src/lib/auth.ts` and redirect back with `?error=<code>` (codes and fixed copy live in the same file); the pages render only `authErrorMessage(code)`. Never put `error.message` or user input in the URL or the alert.
 - Auth pages: `src/pages/auth/{signin,signup,confirm-email}.astro`
 - Protected page example: `src/pages/dashboard.astro`
 

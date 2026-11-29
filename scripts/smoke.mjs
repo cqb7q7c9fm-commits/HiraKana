@@ -44,7 +44,7 @@ function createClient() {
     } catch {
       body = undefined;
     }
-    return { status: response.status, location: response.headers.get("location") ?? "", body };
+    return { status: response.status, location: response.headers.get("location") ?? "", body, text };
   }
 
   return { request };
@@ -63,6 +63,7 @@ let dakutenSessionId = "";
 // 7 answers for "ha": the 2 oldest wrong, the 5 newest correct -> the window must cover only the 5 newest.
 const windowAnswers = [false, false, true, true, true, true, true];
 let sessionId = "";
+const injected = "<script>alert(1)</script>Call 555-0100";
 const answer = (position, romaji, isCorrect) => ({ position, romaji, isCorrect });
 
 const steps = [
@@ -76,6 +77,26 @@ const steps = [
     "signup creates account",
     () => request("/api/auth/signup", { method: "POST", form: { email: emailA, password, confirmPassword: password } }),
     { status: 302, location: "/auth/confirm-email" },
+  ],
+  [
+    "signin page renders the fixed copy for an error code",
+    () => anon.request("/auth/signin?error=invalid_credentials"),
+    { status: 200, text: (html) => html.includes("Invalid email or password.") },
+  ],
+  [
+    "signin page does not reflect arbitrary error text",
+    () => anon.request(`/auth/signin?error=${encodeURIComponent(injected)}`),
+    { status: 200, text: (html) => !html.includes("555-0100") && html.includes("Something went wrong. Try again.") },
+  ],
+  [
+    "signup page renders the fixed copy for an error code",
+    () => anon.request("/auth/signup?error=passwords_mismatch"),
+    { status: 200, text: (html) => html.includes("Passwords do not match.") },
+  ],
+  [
+    "signup page does not reflect arbitrary error text",
+    () => anon.request(`/auth/signup?error=${encodeURIComponent(injected)}`),
+    { status: 200, text: (html) => !html.includes("555-0100") && html.includes("Something went wrong. Try again.") },
   ],
   [
     "signin rejects an empty email",
@@ -336,11 +357,14 @@ for (const [name, run, expected] of steps) {
   const ok =
     actual.status === expected.status &&
     (expected.location === undefined || actual.location.startsWith(expected.location)) &&
-    (expected.body === undefined || expected.body(actual.body));
+    (expected.body === undefined || expected.body(actual.body)) &&
+    (expected.text === undefined || expected.text(actual.text));
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}  -> ${actual.status} ${actual.location}`);
   if (!ok) {
     failed++;
-    console.log(`      expected ${expected.status} ${expected.location ?? ""}${expected.body ? " (body check)" : ""}`);
+    console.log(
+      `      expected ${expected.status} ${expected.location ?? ""}${expected.body ? " (body check)" : ""}${expected.text ? " (text check)" : ""}`,
+    );
     if (actual.body !== undefined) console.log(`      body ${JSON.stringify(actual.body)}`);
   }
 }
