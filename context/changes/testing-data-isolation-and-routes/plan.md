@@ -215,6 +215,7 @@ With B's own access token, try to read, insert, update and delete A's data at th
 **Intent**: Prove the RLS layer on its own, with no app filter in the way.
 
 **Contract**: A creates an open target session (`total: 2`, no answers) through the app. Then, with B's token:
+
 - positive control: B creates a session through the app, and a direct select of `practice_sessions?id=eq.<B's id>` returns 1 row
 - select `practice_sessions?id=eq.<A's completed id>` and `session_answers?session_id=eq.<A's completed id>` → 200 `[]`
 - insert `practice_sessions` with `user_id = A` → 4xx with code `42501`
@@ -244,6 +245,7 @@ Then A, through the app: the completed session reads with its original score and
 
 - Deliberate break: setting `practice_sessions_select_own` locally to `using (true)` (app filter intact) leaves the app-level steps green and makes the direct select step fail; restore with `npx supabase db reset`
 - Deliberate break: a wrong `SUPABASE_KEY` makes the positive-control step fail (not a silent pass of the empty-array steps)
+  - Addendum (impl review F5): local Supabase does not validate `apikey` when Authorization carries a valid user token, so a wrong `SUPABASE_KEY` stays green. The break that was run uses an invalid bearer token instead, which fails the positive control and the empty-array steps.
 - Test-plan §6.2 and §6.4 read correctly and match the implemented steps
 
 **Implementation Note**: Pause for manual confirmation; then the test-plan Phase 3 status can move to `complete` via the orchestrator.

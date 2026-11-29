@@ -15,7 +15,9 @@ function urlOf(file: string): string {
 }
 
 const urls = pageFiles.map(urlOf);
-const appPages = urls.filter((url) => url !== "/" && !/^\/(api|auth|dev)(\/|$)/.test(url));
+// Pages that are public by design. Anything else under src/pages must be protected; add a page here only on purpose.
+const isPublicByDesign = (url: string) => url === "/" || /^\/(api|auth|dev)(\/|$)/.test(url);
+const appPages = urls.filter((url) => !isPublicByDesign(url));
 
 describe("protected routes", () => {
   it("finds the known app pages, so an empty glob cannot pass", () => {
@@ -23,6 +25,7 @@ describe("protected routes", () => {
       expect.arrayContaining(["/dashboard", "/practice", "/mastery", "/hot-5", "/results", "/results/sample"]),
     );
     expect(urls).toContain("/");
+    expect(appPages.length).toBeGreaterThanOrEqual(6);
   });
 
   it("protects every app page on disk", () => {

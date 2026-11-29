@@ -1,6 +1,8 @@
 // Smoke test: proves the built app, the Cloudflare adapter and the Supabase auth flow still work together.
-// Zero dependencies on purpose. Run against a live server: BASE_URL=http://localhost:4321 node scripts/smoke.mjs
+// Zero dependencies on purpose. Run against a live server with a local Supabase: BASE_URL=http://localhost:4321 npm run smoke
+// (`npm run smoke` loads SUPABASE_URL / SUPABASE_KEY from .env; the script refuses a non-local Supabase unless SMOKE_ALLOW_REMOTE=1).
 
+// Plain Node imports the TypeScript route list directly (type stripping, Node 22.18+; .nvmrc pins 26).
 import { PROTECTED_ROUTES } from "../src/lib/routes.ts";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
@@ -9,6 +11,20 @@ const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_KEY;
 const hasDbEnv = Boolean(SUPABASE_URL && SUPABASE_KEY);
+// Smoke creates accounts and data, so it only talks to a local Supabase unless explicitly told otherwise.
+const isLocalSupabase = (() => {
+  try {
+    return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(SUPABASE_URL ?? "").hostname);
+  } catch {
+    return false;
+  }
+})();
+if (hasDbEnv && !isLocalSupabase && process.env.SMOKE_ALLOW_REMOTE !== "1") {
+  console.error(
+    "SUPABASE_URL does not point to localhost; refusing to create smoke data. Set SMOKE_ALLOW_REMOTE=1 to override.",
+  );
+  process.exit(1);
+}
 const password = "Smoke-Test-Passw0rd!";
 const emailA = `smoke-a-${Date.now()}@example.com`;
 const emailB = `smoke-b-${Date.now()}@example.com`;
@@ -329,19 +345,6 @@ const steps = [
     },
     { status: 200, body: (b) => b.ok },
   ],
-  // User B attacks A's session while it is still OPEN (answers 0 and 1 saved, position 2 free), so a refusal cannot
-  // be mistaken for the "completed session is a no-op" path.
-  ["[app] user B cannot read A's open session", () => userB.request(`${api}/${sessionId}`), { status: 404 }],
-  [
-    "[app] user B cannot write the free answer slot of A's open session",
-    () => userB.request(`${api}/${sessionId}/answers`, { method: "POST", json: answer(2, "su", true) }),
-    { status: 404 },
-  ],
-  [
-    "[app] user B cannot complete A's open session",
-    () => userB.request(`${api}/${sessionId}/complete`, { method: "POST" }),
-    { status: 404 },
-  ],
   // Positive control: B's own row, created through the app, must be readable with B's token. Without it a bad token
   // or apikey would pass every "empty array" step below.
   [
@@ -370,102 +373,7 @@ const steps = [
     },
   ],
   [
-    "[PostgREST] user B cannot select A's session",
-    () => rest(tokenB, `/practice_sessions?id=eq.${sessionId}`),
-    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
-  ],
-  [
-    "[PostgREST] user B cannot select A's answers",
-    () => rest(tokenB, `/session_answers?session_id=eq.${sessionId}`),
-    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
-  ],
-  [
-    "[PostgREST] user B cannot update A's session",
-    () =>
-      rest(tokenB, `/practice_sessions?id=eq.${sessionId}`, {
-        method: "PATCH",
-        json: { score: 3, completed_at: new Date().toISOString() },
-      }),
-    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
-  ],
-  // The refusal is 409 (the guard trigger cannot see A's session through RLS) or 403 (the insert policy), so either layer counts;
-  // the follow-up reads prove no row was created.
-  [
-    "[PostgREST] user B cannot insert an answer into A's session as B",
-    () =>
-      rest(tokenB, "/session_answers", {
-        method: "POST",
-        json: {
-          session_id: sessionId,
-          position: 2,
-          user_id: userIdB,
-          romaji: "su",
-          direction: "kana-to-romaji",
-          is_correct: true,
-        },
-      }),
-    { status: [403, 409] },
-  ],
-  [
-    "[PostgREST] user B cannot insert an answer into A's session as A",
-    () =>
-      rest(tokenB, "/session_answers", {
-        method: "POST",
-        json: {
-          session_id: sessionId,
-          position: 2,
-          user_id: userIdA,
-          romaji: "su",
-          direction: "kana-to-romaji",
-          is_correct: true,
-        },
-      }),
-    { status: [403, 409] },
-  ],
-  [
-    "[PostgREST] user B cannot delete A's session",
-    () => rest(tokenB, `/practice_sessions?id=eq.${sessionId}`, { method: "DELETE" }),
-    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
-  ],
-  [
-    "[PostgREST] user B cannot delete A's answers",
-    () => rest(tokenB, `/session_answers?session_id=eq.${sessionId}`, { method: "DELETE" }),
-    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
-  ],
-  // Nothing of A changed: read it back through both layers.
-  [
-    "[app] A's session is still open and unscored after B's attempts",
-    () => userA.request(`${api}/${sessionId}`),
-    {
-      status: 200,
-      body: (b) => b?.session?.id === sessionId && b.session.score === null && b.session.completedAt === null,
-    },
-  ],
-  [
-    "[PostgREST] A's session row is unchanged after B's attempts",
-    () => rest(tokenA, `/practice_sessions?id=eq.${sessionId}`),
-    {
-      status: 200,
-      body: (b) => b?.length === 1 && b[0].score === null && b[0].completed_at === null && b[0].total === 3,
-    },
-  ],
-  [
-    "[PostgREST] A's answers are exactly the two saved before B's attempts",
-    () => rest(tokenA, `/session_answers?session_id=eq.${sessionId}&order=position`),
-    {
-      status: 200,
-      body: (b) =>
-        b?.length === 2 &&
-        b[0].position === 0 &&
-        b[0].romaji === "a" &&
-        b[0].is_correct === true &&
-        b[1].position === 1 &&
-        b[1].romaji === "ki" &&
-        b[1].is_correct === false,
-    },
-  ],
-  [
-    "[app] A's stats are unchanged after B's attempts",
+    "[app] A's stats are still only A's own two answers",
     () => userA.request(statsApi),
     {
       status: 200,
@@ -715,7 +623,7 @@ const steps = [
         method: "POST",
         json: { user_id: userIdA, alphabet: "hiragana", direction: "kana-to-romaji", total: 1 },
       }),
-    { status: [401, 403], body: (b) => b?.code === "42501" },
+    { status: 403, body: (b) => b?.code === "42501" },
   ],
   // The guard trigger runs under B's RLS and cannot see A's session: 409 `session not found` (23503) comes before the
   // insert policy (403). Either refusal counts; the re-read below proves no row exists.
@@ -733,7 +641,7 @@ const steps = [
           is_correct: true,
         },
       }),
-    { status: [403, 409], body: (b) => !Array.isArray(b) },
+    { status: [403, 409], body: (b) => ["23503", "42501"].includes(b?.code) },
   ],
   [
     "[PostgREST] user B cannot insert an answer into A's open target session as A",
@@ -749,7 +657,7 @@ const steps = [
           is_correct: true,
         },
       }),
-    { status: [403, 409], body: (b) => !Array.isArray(b) },
+    { status: [403, 409], body: (b) => ["23503", "42501"].includes(b?.code) },
   ],
   // RLS filters rows on update and delete instead of failing, so the proof is the owner's re-read further down.
   [
@@ -769,7 +677,7 @@ const steps = [
   [
     "[PostgREST] user B's recent_char_stats returns only B's characters",
     () => rest(tokenB, "/rpc/recent_char_stats", { method: "POST", json: {} }),
-    { status: 200, body: (b) => Array.isArray(b) && b.every((row) => row.romaji === "ma") },
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 1 && b[0].romaji === "ma" },
   ],
   [
     "[app] A's completed session keeps its score and completedAt after the direct attack",
@@ -848,7 +756,13 @@ const steps = [
 
 let failed = 0;
 for (const [name, run, expected] of steps) {
-  const actual = await run();
+  let actual;
+  try {
+    actual = await run();
+  } catch (error) {
+    // Name the step instead of dying with a bare stack trace; only the message is kept, never headers or bodies.
+    actual = { status: 0, location: "", body: { error: error instanceof Error ? error.message : String(error) } };
+  }
   const ok =
     [expected.status].flat().includes(actual.status) &&
     (expected.location === undefined || actual.location.startsWith(expected.location)) &&
@@ -860,7 +774,11 @@ for (const [name, run, expected] of steps) {
     console.log(
       `      expected ${[expected.status].flat().join("|")} ${expected.location ?? ""}${expected.body ? " (body check)" : ""}${expected.text ? " (text check)" : ""}`,
     );
-    if (actual.body !== undefined) console.log(`      body ${JSON.stringify(actual.body)}`);
+    if (actual.body !== undefined) {
+      // Never print tokens, even from a failing step.
+      const printable = JSON.stringify(actual.body).replace(/("(?:access|refresh)_token":")[^"]*/g, "$1[redacted]");
+      console.log(`      body ${printable}`);
+    }
   }
 }
 
