@@ -1,179 +1,154 @@
 ---
 project: "HiraKana"
-context_type: greenfield
-created: 2026-11-07
-product_type: web-app
-target_scale:
-  users: small
+context_type: brownfield
+created: 2026-11-29
+updated: 2026-11-29
 timeline_budget:
-  mvp_weeks: 3
-  hard_deadline: 2026-12-05
+  delivery_weeks: 3
+  hard_deadline: 2027-01-10
   after_hours_only: true
-updated: 2026-11-07
 checkpoint:
   current_phase: 8
   phases_completed: [1, 2, 3, 4, 5, 6, 7]
   gray_areas_resolved:
-    - topic: "kategoria problemu"
-      decision: "nie tylko pisanie — nauka zapamiętania par znak <-> dwuliterowy zapis; dwie ścieżki: (1) rozpoznawanie, (2) pisanie; v1 skupia się na ścieżce 1"
-    - topic: "wgląd"
-      decision: "powtórki skupione na błędach"
-    - topic: "persona"
-      decision: "dorosły samouk, początkujący w japońskim"
-    - topic: "dostęp"
-      decision: "logowanie przez OAuth (Apple/Google); płaski model użytkowników, bez ról"
-  frs_drafted: 14
+    - topic: "change category"
+      decision: "significant feature in the results module"
+    - topic: "pain"
+      decision: "tidy history + accidental/failed session + privacy/control over own data"
+    - topic: "must preserve"
+      decision: "statistics, mastery and Hot-5 stay consistent; data isolation between users"
+    - topic: "edit scope"
+      decision: "user can add a note to a session"
+  frs_drafted: 6
   quality_check_status: accepted
 ---
 
-# Shape notes
+# Shape notes (brownfield change: CRUD for practice results)
 
-## Seed idea (verbatim)
+Previous session (initial product shaping) archived at `context/foundation/archive/shape-notes-2026-11-29-2051.md`.
 
-Aplikacja webowa w Safari (iPhone i iPad, Apple Pencil) do nauki hiragany i katakany przez rysowanie znaków. Początkowo pokazuje linie pomocnicze, po 3 powtórkach znaku znikają. Po napisaniu znaku pokazuje wzorzec (opcjonalnie animację kolejności kresek). Błędny znak wraca częściej. Logowanie i zapis wyników. Nierozstrzygnięte: sposób oceniania kresek, źródło danych wzorcowych, podpowiedź po 2 błędach (opcjonalnie, po pierwszym kamieniu milowym), zakres na drugi termin.
+## Seed idea (verbatim, scoped to this change)
 
-## Open Questions (from seed)
+> **CRUD**: API ma tylko POST i GET, jedno UPDATE (zakończenie sesji). Dodać **usuwanie** wyniku (`DELETE /api/practice/sessions/[id]` + przycisk w historii) oraz realną **edycję** (np. nazwa lub notatka sesji), z testem i sprawdzeniem RLS/IDOR.
 
-- Sposób oceniania kresek — nierozstrzygnięte.
-- Źródło danych wzorcowych — nierozstrzygnięte.
-- Podpowiedź po 2 błędach — opcjonalna, po pierwszym kamieniu milowym.
-- Zakres na drugi termin — nierozstrzygnięte.
+Out of scope for this shaping session (not product changes, tracked separately): a code-review job in CI, architecture documentation artifacts, confirming the production URL.
+
+## Current System
+
+- **System:** HiraKana — web app for learning hiragana/katakana by recognition (character <-> Latin transcription). Practice sessions with stored results, results history (`/results`, `/results/[id]`), Hot-5, mastery view, error-weighted repetition.
+- **Tech stack (as it exists):** Astro SSR with React islands, Tailwind, Supabase (auth, Postgres with row-level security), deployed to Cloudflare Workers.
+- **Users today:** adult self-learner, beginner in Japanese, signed in via OAuth; flat user model, each user sees only their own results.
+- **Session API today:** create session, record answers, complete session (the only update), read one result, list results. No delete and no edit of a stored result; the database has no delete policy on sessions (delete is denied).
 
 ## Vision & Problem Statement
 
-Użytkownikowi trudno zapamiętać znaki hiragany i katakany, a brak ich znajomości mocno utrudnia naukę języka, co prowadzi do zniechęcenia. Dziś korzysta z Duolingo, ale chce „lekkiej” wersji tylko do ćwiczenia alfabetów; istniejące aplikacje do alfabetów są płatne i nie podobają się graficznie.
+Delta: a stored practice result can only be created and read; once saved it cannot be removed or annotated.
 
-Wgląd (wg użytkownika): powtórki skupione na błędach — aplikacja sama wraca do znaków, które sprawiają trudność.
+Moments of pain named by the user (multiple): keeping the history tidy, getting rid of an accidental or failed session, and having control over one's own data (privacy).
 
-Aplikacja uczy przede wszystkim **zapamiętania par: znak japoński <-> jego dwuliterowy zapis (transkrypcja łacińska, np. か → „ka”; potwierdzone)**. Dwie ścieżki nauki:
-1. **Rozpoznawanie (v1 — pierwszy fokus):** widzę znak japoński i z listy np. 4 dwuliterowych zapisów wybieram właściwy; oraz odwrotnie: widzę dwuliterowy zapis i z listy 4 znaków wybieram właściwy.
-2. **Pisanie (druga ścieżka, później):** rysowanie znaku (Safari, iPhone/iPad, Apple Pencil lub palec — "bo to akurat mam na stanie"), linie pomocnicze znikające po 3 powtórkach, wzorzec po napisaniu, błędny znak wraca częściej.
-
-> Uwaga: pierwotny opis zalążkowy był skoncentrowany na rysowaniu; użytkownik doprecyzował, że rysowanie jest drugą ścieżką, a MVP skupia się na ścieżce rozpoznawania.
+Change category: significant feature (new capability inside the existing results module).
 
 ## User & Persona
 
-Główna persona: dorosły samouk, początkujący w japońskim (użytkownik i osoby w jego sytuacji), na etapie nauki hiragany i katakany; korzysta lub korzystał z Duolingo i chce lekkiego narzędzia tylko do alfabetów. Moment: ćwiczenie zapamiętywania znaków.
+Primary: the existing user — adult self-learner, beginner in Japanese, who reviews their own results history.
 
 ## Access Control
 
-Logowanie przez OAuth (Apple/Google). Płaski model użytkowników — wszyscy równi, każdy widzi tylko swoje wyniki. Wyniki zapisywane na koncie.
+Current model: OAuth sign-in; flat user model, no roles; each user sees only their own results.
+
+Change: no new roles and no change to who is a user. The owner of a session gains the ability to delete it and to add a note to it; nobody can delete or edit another user's session. No other changes planned — current model preserved.
 
 ## Success Criteria
 
-### Primary
-Działający przepływ MVP (ścieżka rozpoznawania; hiragana i katakana od razu; oba kierunki):
-1. Użytkownik otwiera aplikację i loguje się przez Apple/Google.
-2. Wybiera alfabet (hiragana lub katakana) oraz kierunek nauki: znak japoński → zapis łaciński albo zapis łaciński → znak japoński.
-3. Widzi pytanie i wybiera właściwą odpowiedź spośród 4.
-4. Dostaje informację, czy odpowiedź jest dobra.
-5. Błędnie rozpoznane znaki wracają częściej.
-6. Wynik sesji jest zapisany na koncie.
+Delta flow (as described by the user):
+1. User opens Results.
+2. Next to each entry there is a pencil icon: the user types a short note (max 100 characters) and saves it.
+3. Next to each entry there is a trash icon: after clicking, the user is asked whether they are sure; on confirmation the entry is removed.
 
-Zakres MVP: tylko ścieżka rozpoznawania; pisanie (rysowanie) poza MVP. Estymacja użytkownika: 3 tygodnie po godzinach — mieści się w budżecie, bez potrzeby potwierdzenia kosztu.
+### Primary
+- A signed-in user can add a note (max 100 characters) to one of their own results from the Results list and the note is saved.
+- A signed-in user can delete one of their own results after confirming; the deleted result's answers also disappear from statistics, mastery and Hot-5, which then reflect only the remaining sessions.
 
 ### Secondary
-- Tryb ćwiczenia błędnych znaków (osobna sesja złożona ze znaków, w których użytkownik się mylił).
+- A user can delete several results at once.
+- A user can edit the note from the result detail view, not only from the list.
 
 ### Guardrails
-- Aplikacja jest czytelna i wygodna na iPhonie i iPadzie w Safari.
-- Wyniki użytkownika nie giną.
+- A user can never delete or edit another user's result, even when they know its identifier.
+- Existing results and their display keep working unchanged (preserved behavior; no data migration of existing sessions).
+
+## Timeline
+
+Delivery estimate: 3 weeks or less of after-hours work; no longer-timeline acknowledgment needed.
 
 ## Functional Requirements
 
-### Authentication
-- FR-001: Użytkownik can zalogować się przez Apple/Google. Priority: must-have
-  > Socrates: Brak kontrargumentu; stoi tak, jak napisano.
+### Notes on results
+- FR-001: Signed-in user can add a note (max 100 characters) to one of their own results and save it. Priority: must-have. Change: new
+  > Socrates: No counter-argument; it stands as written.
 
-### Learning session
-- FR-002: Użytkownik can wybrać alfabet (hiragana lub katakana). Priority: must-have
-  > Socrates: Brak kontrargumentu; stoi tak, jak napisano.
-- FR-003: Użytkownik can wybrać kierunek nauki (znak japoński → zapis łaciński albo zapis łaciński → znak japoński). Priority: must-have
-  > Socrates: Kontrargument: "jeden kierunek wystarczy, by udowodnić pomysł." Resolution: zostają oba kierunki w MVP.
-- FR-004: Użytkownik can odpowiedzieć na pytanie, wybierając jedną z 4 opcji, i od razu zobaczyć, czy odpowiedź jest dobra. Priority: must-have
-  > Socrates: Kontrargument: "dobrane złe opcje decydują o trudności." Resolution: otwarte — zasady doboru błędnych opcji w Open Questions.
-- FR-005: Użytkownik can przejść sesję złożoną z 10–15 znaków, w której jeden znak powtarza się maksymalnie 3 razy. Priority: must-have
-  > Socrates: Brak kontrargumentu; stoi tak, jak napisano.
-- FR-006: Aplikacja can częściej powtarzać znaki, w których użytkownik się mylił — błędny znak pojawia się w sesji więcej razy niż znak opanowany. Priority: must-have
-  > Socrates: Kontrargument: "nie wiadomo, co znaczy 'częściej'." Resolution: doprecyzowane mierzalnie (więcej razy niż znak opanowany); dokładna reguła do planowania.
-- FR-008: Użytkownik can ćwiczyć tylko znaki, w których się mylił. Priority: nice-to-have
-  > Socrates: Kontrargument: "pokrywa się z FR-006 i hot-5 (FR-012)." Resolution: otwarte — zostaje jako nice-to-have; do oceny po MVP.
-- FR-009: Użytkownik can ćwiczyć znaki w grupach (np. grupa K: ka, ki, ku, ke, ko). Priority: must-have
-  > Socrates: Brak kontrargumentu; stoi tak, jak napisano.
+### Deleting results
+- FR-002: Signed-in user can delete one of their own results after confirming a "are you sure?" prompt. Priority: must-have. Change: new
+  > Socrates: Counter-argument considered: "deleting weak sessions deprives error-focused repetition of data." Resolution: kept; it is the user's choice (control over own data outweighs completeness of repetition data).
+- FR-003: Signed-in user sees statistics, mastery and Hot-5 recalculated without the answers of a deleted result. Priority: must-have. Change: modified
+  > Socrates: Counter-argument considered: "recalculation may change a character's mastery position after one deletion." Resolution: kept; consistency matters more than statistics based on deleted data.
 
-### Progress & statistics
-- FR-007: Użytkownik can zobaczyć zapisany wynik sesji. Priority: must-have
-  > Socrates: Kontrargument: "niedoprecyzowane, co oznacza 'wynik'." Resolution: otwarte — definicja wyniku w Open Questions.
-- FR-010: Użytkownik can zobaczyć, które grupy ma opanowane. Priority: must-have
-  > Socrates: Kontrargument: "najcięższy ekran MVP." Resolution: uproszczone — grupy w MVP; rozwijanie do znaków wydzielone do FR-014 (nice-to-have).
-- FR-014: Użytkownik can rozwinąć grupę i zobaczyć osobne statystyki (postęp) dla poszczególnych znaków. Priority: nice-to-have
-  > Socrates: Wydzielone z FR-010 po rundzie wyzwań (uproszczenie zakresu).
-- FR-011: Użytkownik can zobaczyć siłę znajomości grupy i znaku w 3-stopniowej skali kolorów. Priority: must-have
-  > Socrates: Kontrargument: "sam kolor jest niedostępny dla osób z zaburzeniami widzenia barw." Resolution: otwarte — skala ma mieć sygnał inny niż sam kolor (do planowania; Open Questions).
-- FR-012: Użytkownik can zobaczyć „hot-5” — 5 najtrudniejszych znaków, w których najczęściej się myli. Priority: must-have
-  > Socrates: Brak kontrargumentu; stoi tak, jak napisano. (Uwaga: zależy od zbierania statystyk per znak, także gdy FR-014 jest po MVP.)
-- FR-013: Aplikacja can zaliczać każde powtórzenie znaku zarówno do statystyk znaku, jak i jego grupy, także gdy znak pojawia się podczas ćwiczenia całego alfabetu (nie tylko w trybie grupowym). Priority: must-have
-  > Socrates: Brak kontrargumentu; stoi tak, jak napisano.
+### Preserved behavior
+- FR-004: Signed-in user can view the results list and a single result's details as today. Priority: must-have. Change: preserved
+  > Socrates: No counter-argument; it stands as written.
+- FR-005: Signed-in user can complete a practice session as today. Priority: must-have. Change: preserved
+  > Socrates: Counter-argument considered: "deletion changes session state; the FR does not say what happens to an unfinished session." Resolution: kept; open question recorded (see Open Questions).
+- FR-006: Signed-in user can have each answer recorded during a session as today. Priority: must-have. Change: preserved
+  > Socrates: Counter-argument considered: "deleting a session deletes its answers, so 'as today' is incomplete for the answers' lifecycle." Resolution: kept; recording stays as today, and removal of answers on deletion is covered by FR-003.
 
 ## User Stories
 
-### US-01: Błędna odpowiedź jest oznaczona i zapisana w statystykach
+### US-01: User deletes one of their results
 
-- **Given** znak hiragany z czterema widocznymi opcjami odpowiedzi
-- **When** użytkownik wybierze odpowiedź błędnie
-- **Then** widzi oznaczenie „błędnie” i błędny znak zostaje przypisany w statystykach
+- **Given** a signed-in user with at least one stored result
+- **When** they click the trash icon next to an entry in Results and confirm
+- **Then** the entry disappears from the history, and its answers no longer appear in statistics, mastery and Hot-5
+
+#### Acceptance Criteria
+- Before anything is removed, the user is asked whether they are sure.
+- Cancelling the prompt removes nothing.
+- Before this change a stored result could not be deleted at all.
 
 ## Business Logic
 
-Aplikacja dobiera znaki do sesji tak, że znaki, w których użytkownik się myli, wracają częściej, a siła znajomości znaku i grupy wynika z historii jego odpowiedzi.
+Currently the system builds statistics, mastery and Hot-5 from all stored answers; after this change it no longer includes the answers of deleted sessions.
 
-(Reguła potwierdzona przez użytkownika. Wejścia widoczne dla użytkownika: odpowiedzi w sesjach, wybrany alfabet, kierunek i grupa. Wynik: skład sesji (10–15 znaków, znak maks. 3 razy) oraz siła znajomości znaku i grupy w 3-stopniowej skali. Szczegóły reguły wag i progów: Open Questions.)
+## Constraints & Preserved Behavior
+
+- No data migration: existing results are untouched.
+- No additional backward-compatibility guarantees were requested.
+- Preserved: results list and result details, session completion, recording of each answer (FR-004..FR-006).
+- Never: one user deleting or editing another user's result (see Guardrails).
+- Existing-system constraints: the existing CI (lint, tests, build, smoke, e2e) must stay green; the change ships through the current manual deploy process.
 
 ## Non-Functional Requirements
 
-- Aplikacja jest czytelna i wygodna w użyciu na iPhonie i iPadzie w Safari.
-- Wyniki użytkownika nie giną.
-- Aplikacja działa offline: użytkownik może ćwiczyć bez połączenia z internetem. # TODO: zakres offline (czy logowanie i synchronizacja wyników wymagają sieci) — see Open Questions
-- Aplikacja reaguje płynnie na akcje użytkownika. # TODO: mierzalny cel czasu reakcji — see Open Questions
+- A deleted session and its answers do not reappear in any view (history, statistics, mastery, Hot-5).
+- The content of a note is visible only to the user who owns the result.
+- Response time of the results list and of the statistics views is not noticeably worse than before this change.
 
-## Zasady sesji nauki (zgłoszone w Fazie 3, do ujęcia w FR / Business Logic)
+## Product framing
 
-- Nauka nie trwa w nieskończoność: jedna sesja to 10–15 znaków.
-- Jeden znak może się powtórzyć w jednej sesji maksymalnie 3 razy.
-- Tryb nauki w grupach, np. ka, ko, ku, ki, ke — status (MVP czy później) do ustalenia w Fazie 4.
+- Product type: No change — existing web app.
+- User base / scale: No change — small.
+- Timeline: hard deadline 2027-01-10; after-hours work only.
 
 ## Non-Goals
 
-- Ścieżka pisania (rysowanie znaków, linie pomocnicze, ocena kresek, wzorzec/animacja kolejności kresek) — poza MVP; wchodzi w drugim terminie.
-- Role, udostępnianie, rankingi, funkcje społecznościowe — wyniki są prywatne, płaski model użytkowników.
-- Płatności i subskrypcje — aplikacja ma być lekka, w odróżnieniu od istniejących płatnych aplikacji.
+- No editing of any field of a result other than the note: the answers, score and time of a session stay immutable.
+- No trash / restore of deleted sessions: deletion is permanent, with no undo and no grace period.
+- No admin and no deleting of other users' results: no new roles; only the owner manages their own results.
+- No change to the authorization model or sign-in: OAuth and the flat user model stay as they are.
 
-(Podpowiedź po 2 błędach nie została wykluczona; pozostaje opcjonalna, po pierwszym kamieniu milowym.)
+## Open Questions
 
-## Framing notes
-
-- Skala: tylko użytkownik lub garstka osób; przy 100x skali reguła domenowa się nie zmienia (wg użytkownika).
-- Termin: 2026-12-05, praca po godzinach; MVP 3 tygodnie.
-
-## Open Questions (running)
-
-- Zakres działania offline: co działa bez sieci (sesje, zapis wyników), a co wymaga sieci (logowanie przez Apple/Google, synchronizacja między iPhonem i iPadem) — nierozstrzygnięte; wynika z napięcia między NFR offline a logowaniem OAuth.
-- Mierzalny cel „płynnej reakcji” (np. czas odpowiedzi po wyborze opcji) — nierozstrzygnięte.
-- Zasady doboru 3 błędnych opcji w pytaniu (losowe czy podobne znaki) — nierozstrzygnięte (FR-004).
-- Definicja „wyniku sesji” widocznego dla użytkownika (FR-007) — nierozstrzygnięte.
-- Kolor jako jedyny sygnał siły znajomości (dostępność) — potrzebny drugi sygnał (FR-011).
-- Czy statystyka znaku liczy oba kierunki nauki razem, czy osobno — nierozstrzygnięte.
-- Co przy grupach mniejszych niż 10 znaków względem sesji 10–15 znaków (FR-005, FR-009) — nierozstrzygnięte.
-- Definicja „siły znajomości” i progów 3-stopniowej skali kolorów oraz kryterium „grupa opanowana” — nierozstrzygnięte (do PRD / planowania).
-- Definicja grup znaków (czy tylko wg spółgłoski: K, S, T…, a jak z samogłoskami, „n”, dakuten, kombinacje) — nierozstrzygnięte.
-
-- Sposób oceniania kresek (ścieżka pisania) — nierozstrzygnięte.
-- Źródło danych wzorcowych — nierozstrzygnięte.
-- Podpowiedź po 2 błędach — opcjonalna, po pierwszym kamieniu milowym.
-- Zakres na drugi termin — nierozstrzygnięte.
-- Tryb nauki w grupach (ka, ko, ku, ki, ke): czy w MVP, czy po MVP — do ustalenia w Fazie 4.
-- Zakres MVP: docelowo rozpoznawanie + pisanie; MVP prawdopodobnie tylko rozpoznawanie — do ostatecznego zablokowania w Fazie 3.
+1. **Can an unfinished (not completed) session be deleted or annotated, or only completed results?** — Owner: user. Raised by the challenge to FR-005.
 
 ## Quality cross-check
 
-Status: accepted — wszystkie 6 pozycji obecnych (Access Control, Business Logic, Project artifacts, Timeline-cost ack, Non-Goals; Preserved behavior n/a dla greenfield). Brak braków do odzwierciedlenia, poza otwartymi pytaniami wymienionymi wyżej; nazwa projektu nadal nieustalona (project: null).
+All items present (Access Control, Business Logic, Timeline-cost, Non-Goals, Preserved behavior). Status: accepted. One open question carried forward (unfinished sessions).
