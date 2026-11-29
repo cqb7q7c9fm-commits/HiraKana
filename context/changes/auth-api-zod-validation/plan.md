@@ -248,13 +248,13 @@ The `?error=` contract changes from free text to codes. Old bookmarked links wit
 
 #### Automated
 
-- [ ] 3.1 The pages only read `?error=` through `authErrorMessage`
-- [ ] 3.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [ ] 3.3 `npm run smoke` passes with the HTML steps, including the injected-text steps
-- [ ] 3.4 `npm run check:ui` passes
+- [x] 3.1 The pages only read `?error=` through `authErrorMessage`
+- [x] 3.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 3.3 `npm run smoke` passes with the HTML steps, including the injected-text steps
+- [x] 3.4 `npm run check:ui` passes
 
 #### Manual
 
-- [ ] 3.5 Wrong password, existing e-mail and short password show their fixed messages without Supabase text
-- [ ] 3.6 `/auth/signin?error=anything-you-like` shows only the generic message
-- [ ] 3.7 `CLAUDE.md` names the `?error=<code>` contract
+- [x] 3.5 Wrong password, existing e-mail and short password show their fixed messages without Supabase text
+- [x] 3.6 `/auth/signin?error=anything-you-like` shows only the generic message
+- [x] 3.7 `CLAUDE.md` names the `?error=<code>` contract
