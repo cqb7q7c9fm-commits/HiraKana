@@ -1,10 +1,10 @@
 ---
 change_id: results-delete-and-note
 title: Delete a result and add a note to it
-status: impl_reviewed
+status: archived
 created: 2026-11-29
 updated: 2026-11-29
-archived_at: null
+archived_at: 2026-11-29T21:01:00Z
 ---
 
 ## Notes
