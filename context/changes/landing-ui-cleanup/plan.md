@@ -274,31 +274,31 @@ Presentation only; no data or API change. Rollback is reverting the views, the u
 
 #### Automated
 
-- [x] 2.1 Hard-coded scan on Welcome, Topbar and Banner returns 0 lines
-- [x] 2.2 Welcome imports Card and buttonVariants, Banner has no style block
-- [x] 2.3 src/lib is untouched
-- [x] 2.4 Linting, types and build pass
+- [x] 2.1 Hard-coded scan on Welcome, Topbar and Banner returns 0 lines — 88cc120
+- [x] 2.2 Welcome imports Card and buttonVariants, Banner has no style block — 88cc120
+- [x] 2.3 src/lib is untouched — 88cc120
+- [x] 2.4 Linting, types and build pass — 88cc120
 
 #### Manual
 
 - [ ] 2.5 Before/after screenshots at 1280 px and 390 px with differences explained
-- [x] 2.6 Keyboard focus ring on Topbar links, sign-out, Sign In and Sign Up
-- [x] 2.7 Contrast of muted and foreground text on card and cosmic backgrounds is readable
+- [x] 2.6 Keyboard focus ring on Topbar links, sign-out, Sign In and Sign Up — 0356d5b
+- [x] 2.7 Contrast of muted and foreground text on card and cosmic backgrounds is readable — 0356d5b
 
 ### Phase 3: States and visual gate
 
 #### Automated
 
-- [ ] 3.1 Hard-coded scan on the views and kitchen sink returns 0 lines
-- [ ] 3.2 Kitchen sink returns 200 in dev and 404 in production build
-- [ ] 3.3 Linting, types and build pass
-- [ ] 3.4 npm run smoke passes
+- [x] 3.1 Hard-coded scan on the views and kitchen sink returns 0 lines
+- [x] 3.2 Kitchen sink returns 200 in dev and 404 in production build
+- [x] 3.3 Linting, types and build pass
+- [x] 3.4 npm run smoke passes
 
 #### Manual
 
 - [ ] 3.5 Every cell of the 7-state matrix shown or N/A with reason, screenshots saved and listed in change.md
-- [ ] 3.6 Focus ring visible on Topbar links, sign-out, Sign In and Sign Up
-- [ ] 3.7 Banner variants readable, error text carries the meaning without colour
+- [x] 3.6 Focus ring visible on Topbar links, sign-out, Sign In and Sign Up
+- [x] 3.7 Banner variants readable, error text carries the meaning without colour
 
 ### Phase 4: Guard and rule
 

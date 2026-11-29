@@ -1,0 +1,131 @@
+---
+// Dev-only visual gate for the landing, Topbar and Banner (10x-ui, change landing-ui-cleanup). Never served in production builds.
+import Layout from "@/layouts/Layout.astro";
+import Topbar from "@/components/Topbar.astro";
+import Banner from "@/components/Banner.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+export const prerender = false;
+
+if (import.meta.env.PROD) {
+  return new Response(null, { status: 404 });
+}
+
+const states = [
+  {
+    state: "default",
+    how: "Shown: Topbar signed out and signed in, the three Banner variants, the landing CTAs and a feature card, built only from tokens and ui/ components.",
+    status: "shown",
+  },
+  {
+    state: "hover",
+    how: "Hover the Topbar links, the Banner link and the CTAs. Evidence: screens/kitchen-sink-landing-hover-desktop.png.",
+    status: "interaction",
+  },
+  {
+    state: "focus-visible",
+    how: "Tab through the links and buttons below. Evidence: screens/kitchen-sink-landing-focus-desktop.png and screens/kitchen-sink-landing-focus-mobile.png (3px --ring at 50%).",
+    status: "interaction",
+  },
+  {
+    state: "disabled",
+    how: "No control on the landing can be disabled: the controls are links and one sign-out form button.",
+    status: "N/A",
+  },
+  {
+    state: "error",
+    how: "Shown: the Banner error variant (role=alert, text-foreground on bg-destructive/20). The landing itself has no error state. Evidence: screens/kitchen-sink-landing-error-desktop.png.",
+    status: "shown",
+  },
+  {
+    state: "empty",
+    how: "The landing is static content with no data, so there is nothing that can be empty.",
+    status: "N/A",
+  },
+  {
+    state: "loading",
+    how: "The page is server-rendered and nothing is awaited, so there is no skeleton and no layout shift.",
+    status: "N/A",
+  },
+];
+---
+
+<Layout title="Kitchen sink: landing">
+  <div class="bg-cosmic flex min-h-screen flex-col items-center gap-6 p-4">
+    <Card className="w-full max-w-5xl">
+      <CardHeader>
+        <CardTitle>
+          <h1 class="text-foreground text-2xl font-bold">Kitchen sink: landing</h1>
+        </CardTitle>
+        <CardDescription>Seven-state matrix on fixtures. Dev only; returns 404 in production builds.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-muted-foreground border-b">
+              <th class="py-2 pr-4 font-medium">State</th>
+              <th class="py-2 pr-4 font-medium">Status</th>
+              <th class="py-2 font-medium">Where / why</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map((row) => (
+              <tr class="border-b align-top">
+                <td class="text-foreground py-2 pr-4 font-medium">{row.state}</td>
+                <td class="py-2 pr-4">{row.status}</td>
+                <td class="text-muted-foreground py-2">{row.how}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </CardContent>
+    </Card>
+
+    <div class="grid w-full max-w-5xl gap-6 md:grid-cols-2">
+      <Card className="gap-0 p-6 backdrop-blur-xl">
+        <p class="text-muted-foreground mb-4 text-xs">Topbar signed out</p>
+        <Topbar user={null} />
+        <p class="text-muted-foreground mb-4 text-xs">Topbar signed in</p>
+        <Topbar user={{ email: "demo@example.com" }} />
+      </Card>
+
+      <Card className="gap-0 p-6 backdrop-blur-xl">
+        <p class="text-muted-foreground mb-4 text-xs">Banner info, warning, error</p>
+        <div class="flex flex-col gap-3">
+          <Banner variant="info">
+            Info banner with a <a href="/">link</a>.
+          </Banner>
+          <Banner variant="warning">
+            Warning banner with a <a href="/">link</a>.
+          </Banner>
+          <Banner variant="error">
+            Error banner with a <a href="/">link</a>.
+          </Banner>
+        </div>
+      </Card>
+
+      <Card className="gap-0 p-6 backdrop-blur-xl">
+        <p class="text-muted-foreground mb-4 text-xs">Landing CTAs</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/auth/signin" class:list={buttonVariants({ size: "lg" })}>
+            Sign in
+          </a>
+          <a href="/auth/signup" class:list={buttonVariants({ variant: "outline", size: "lg" })}>
+            Sign up
+          </a>
+        </div>
+      </Card>
+
+      <Card className="gap-0 p-6 backdrop-blur-xl">
+        <p class="text-muted-foreground mb-4 text-xs">Feature card as used in Welcome</p>
+        <h3 class="text-foreground mb-2 text-lg font-semibold">Feature title</h3>
+        <p class="text-muted-foreground mt-2 text-sm">Short feature description on the card surface.</p>
+      </Card>
+    </div>
+
+    <a href="/" class:list={buttonVariants({ variant: "outline" })}>
+      Open the full landing
+    </a>
+  </div>
+</Layout>
