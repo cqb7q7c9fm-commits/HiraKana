@@ -316,23 +316,23 @@ None. No schema or policy changes.
 
 #### Automated
 
-- [x] 3.1 Smoke passes: `npm run smoke` against a local preview
-- [x] 3.2 Lint passes: `npm run lint`
+- [x] 3.1 Smoke passes: `npm run smoke` against a local preview — 760806e
+- [x] 3.2 Lint passes: `npm run lint` — 760806e
 
 #### Manual
 
-- [x] 3.3 Deliberate break: direction filter in `recent_char_stats` makes the FR-013 step fail; restore with `npx supabase db reset`
-- [x] 3.4 Deliberate break: app filter removed and select policy opened makes the open-session attack steps fail; restore both
+- [x] 3.3 Deliberate break: direction filter in `recent_char_stats` makes the FR-013 step fail; restore with `npx supabase db reset` — 760806e
+- [x] 3.4 Deliberate break: app filter removed and select policy opened makes the open-session attack steps fail; restore both — 760806e
 
 ### Phase 4: RLS directly through PostgREST (#3) and cookbook
 
 #### Automated
 
-- [ ] 4.1 Smoke passes with `.env` from local Supabase: `npm run smoke` against a local preview
-- [ ] 4.2 Unit tests and lint pass: `npm test` and `npm run lint`
+- [x] 4.1 Smoke passes with `.env` from local Supabase: `npm run smoke` against a local preview
+- [x] 4.2 Unit tests and lint pass: `npm test` and `npm run lint`
 
 #### Manual
 
-- [ ] 4.3 Deliberate break: opened select policy with app filter intact makes only the direct select step fail; restore with `npx supabase db reset`
-- [ ] 4.4 Deliberate break: a wrong `SUPABASE_KEY` makes the positive-control step fail
-- [ ] 4.5 Test-plan §6.2 and §6.4 read correctly and match the implemented steps
+- [x] 4.3 Deliberate break: opened select policy with app filter intact makes only the direct select step fail; restore with `npx supabase db reset`
+- [x] 4.4 Deliberate break: a wrong `SUPABASE_KEY` makes the positive-control step fail
+- [x] 4.5 Test-plan §6.2 and §6.4 read correctly and match the implemented steps

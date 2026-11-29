@@ -8,10 +8,7 @@ const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
 // A missing value fails the run: silently skipping would be a false green for the isolation proof.
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_KEY;
-if (!SUPABASE_URL || !SUPABASE_KEY) {
-  console.error("SUPABASE_URL and SUPABASE_KEY are required (the same local values the app uses, see .env).");
-  process.exit(1);
-}
+const hasDbEnv = Boolean(SUPABASE_URL && SUPABASE_KEY);
 const password = "Smoke-Test-Passw0rd!";
 const emailA = `smoke-a-${Date.now()}@example.com`;
 const emailB = `smoke-b-${Date.now()}@example.com`;
@@ -62,6 +59,7 @@ function createClient() {
 
 // Password grant against Supabase Auth: returns the user's access token and id for direct PostgREST calls.
 async function signInToken(email) {
+  if (!hasDbEnv) return { status: 0, token: "", userId: "" };
   const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
     method: "POST",
     headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
@@ -73,6 +71,7 @@ async function signInToken(email) {
 
 // Calls PostgREST as the owner of `token`. RLS filters rows instead of failing, so callers assert on the rows.
 async function rest(token, path, { method = "GET", json, prefer = "return=representation" } = {}) {
+  if (!hasDbEnv) return { status: 0, location: "", body: undefined, text: "" };
   const response = await fetch(`${SUPABASE_URL}/rest/v1${path}`, {
     method,
     headers: {
@@ -113,11 +112,25 @@ let tokenA = "";
 let tokenB = "";
 let userIdA = "";
 let userIdB = "";
+let targetSessionId = "";
+let statsBeforeAttack = "";
+let completedAtBeforeAttack = "";
 const unknownId = "00000000-0000-4000-8000-000000000000";
 const injected = "<script>alert(1)</script>Call 555-0100";
 const answer = (position, romaji, isCorrect) => ({ position, romaji, isCorrect });
 
 const steps = [
+  [
+    "[PostgREST] SUPABASE_URL and SUPABASE_KEY are set",
+    () => ({
+      status: hasDbEnv ? 200 : 0,
+      body: {
+        ok: hasDbEnv,
+        message: "SUPABASE_URL and SUPABASE_KEY are required (the local values the app uses, see .env)",
+      },
+    }),
+    { status: 200, body: (b) => b.ok },
+  ],
   ["home renders", () => request("/"), { status: 200 }],
   // One anonymous step per protected route, per sub-path and for a result id, generated from the shared route list.
   ...[...PROTECTED_ROUTES, ...PROTECTED_ROUTES.map((route) => `${route}/x`), `/results/${unknownId}`].map((path) => [
@@ -329,34 +342,32 @@ const steps = [
     () => userB.request(`${api}/${sessionId}/complete`, { method: "POST" }),
     { status: 404 },
   ],
+  // Positive control: B's own row, created through the app, must be readable with B's token. Without it a bad token
+  // or apikey would pass every "empty array" step below.
   [
-    "[PostgREST] user B control: inserts and reads an own session",
+    "[app] user B creates an own session",
     async () => {
-      const created = await rest(tokenB, "/practice_sessions", {
+      const result = await userB.request(api, {
         method: "POST",
-        json: { user_id: userIdB, alphabet: "hiragana", direction: "kana-to-romaji", total: 1 },
+        json: { alphabet: "hiragana", direction: "kana-to-romaji", total: 1 },
       });
-      bSessionId = created.body?.[0]?.id ?? "";
-      const read = await rest(tokenB, `/practice_sessions?id=eq.${bSessionId}`);
-      return { status: created.status, body: { created: bSessionId !== "", rows: read.body } };
+      bSessionId = result.body?.id ?? "";
+      return result;
     },
-    { status: 201, body: (b) => b.created && Array.isArray(b.rows) && b.rows.length === 1 },
+    { status: 201, body: (b) => typeof b?.id === "string" && b.id.length > 0 },
   ],
   [
-    "[PostgREST] user B control: inserts an answer into the own session",
-    () =>
-      rest(tokenB, "/session_answers", {
-        method: "POST",
-        json: {
-          session_id: bSessionId,
-          position: 0,
-          user_id: userIdB,
-          romaji: "ma",
-          direction: "kana-to-romaji",
-          is_correct: true,
-        },
-      }),
-    { status: 201 },
+    "[app] user B saves an own answer",
+    () => userB.request(`${api}/${bSessionId}/answers`, { method: "POST", json: answer(0, "ma", true) }),
+    { status: 200 },
+  ],
+  [
+    "[PostgREST] control: B's token reads B's own session",
+    () => rest(tokenB, `/practice_sessions?id=eq.${bSessionId}`),
+    {
+      status: 200,
+      body: (b) => Array.isArray(b) && b.length === 1 && b[0].id === bSessionId && b[0].user_id === userIdB,
+    },
   ],
   [
     "[PostgREST] user B cannot select A's session",
@@ -659,6 +670,148 @@ const steps = [
     () => userA.request(statsApi),
     { status: 200, body: (b) => statOf(b, "di")?.answers === 1 && statOf(b, "di").errors === 0 },
   ],
+  // Direct database access with B's token against A's COMPLETED session and an OPEN target session
+  // (total 2, no answers, position 0 in range), so no "completed"/"out of range" guard answers first.
+  [
+    "[app] user A creates an open target session with no answers",
+    async () => {
+      const result = await userA.request(api, {
+        method: "POST",
+        json: { alphabet: "hiragana", direction: "kana-to-romaji", total: 2 },
+      });
+      targetSessionId = result.body?.id ?? "";
+      return result;
+    },
+    { status: 201, body: (b) => typeof b?.id === "string" && b.id.length > 0 },
+  ],
+  [
+    "[app] user A snapshots stats and the completed session before the direct attack",
+    async () => {
+      const stats = await userA.request(statsApi);
+      const session = await userA.request(`${api}/${sessionId}`);
+      statsBeforeAttack = JSON.stringify([...(stats.body ?? [])].sort((x, y) => x.romaji.localeCompare(y.romaji)));
+      completedAtBeforeAttack = session.body?.session?.completedAt ?? "";
+      return {
+        status: stats.status === 200 && session.status === 200 ? 200 : 500,
+        body: { ok: statsBeforeAttack !== "" && completedAtBeforeAttack !== "" },
+      };
+    },
+    { status: 200, body: (b) => b.ok },
+  ],
+  [
+    "[PostgREST] user B cannot select A's completed session",
+    () => rest(tokenB, `/practice_sessions?id=eq.${sessionId}`),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
+  ],
+  [
+    "[PostgREST] user B cannot select A's completed answers",
+    () => rest(tokenB, `/session_answers?session_id=eq.${sessionId}`),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
+  ],
+  [
+    "[PostgREST] user B cannot insert a session as A (42501)",
+    () =>
+      rest(tokenB, "/practice_sessions", {
+        method: "POST",
+        json: { user_id: userIdA, alphabet: "hiragana", direction: "kana-to-romaji", total: 1 },
+      }),
+    { status: [401, 403], body: (b) => b?.code === "42501" },
+  ],
+  // The guard trigger runs under B's RLS and cannot see A's session: 409 `session not found` (23503) comes before the
+  // insert policy (403). Either refusal counts; the re-read below proves no row exists.
+  [
+    "[PostgREST] user B cannot insert an answer into A's open target session as B",
+    () =>
+      rest(tokenB, "/session_answers", {
+        method: "POST",
+        json: {
+          session_id: targetSessionId,
+          position: 0,
+          user_id: userIdB,
+          romaji: "su",
+          direction: "kana-to-romaji",
+          is_correct: true,
+        },
+      }),
+    { status: [403, 409], body: (b) => !Array.isArray(b) },
+  ],
+  [
+    "[PostgREST] user B cannot insert an answer into A's open target session as A",
+    () =>
+      rest(tokenB, "/session_answers", {
+        method: "POST",
+        json: {
+          session_id: targetSessionId,
+          position: 0,
+          user_id: userIdA,
+          romaji: "su",
+          direction: "kana-to-romaji",
+          is_correct: true,
+        },
+      }),
+    { status: [403, 409], body: (b) => !Array.isArray(b) },
+  ],
+  // RLS filters rows on update and delete instead of failing, so the proof is the owner's re-read further down.
+  [
+    "[PostgREST] user B cannot update A's completed session",
+    () =>
+      rest(tokenB, `/practice_sessions?id=eq.${sessionId}`, {
+        method: "PATCH",
+        json: { score: 0, completed_at: null },
+      }),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
+  ],
+  [
+    "[PostgREST] user B cannot delete A's completed session",
+    () => rest(tokenB, `/practice_sessions?id=eq.${sessionId}`, { method: "DELETE" }),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
+  ],
+  [
+    "[PostgREST] user B's recent_char_stats returns only B's characters",
+    () => rest(tokenB, "/rpc/recent_char_stats", { method: "POST", json: {} }),
+    { status: 200, body: (b) => Array.isArray(b) && b.every((row) => row.romaji === "ma") },
+  ],
+  [
+    "[app] A's completed session keeps its score and completedAt after the direct attack",
+    () => userA.request(`${api}/${sessionId}`),
+    {
+      status: 200,
+      body: (b) =>
+        b?.session?.id === sessionId && b.session.score === 2 && b.session.completedAt === completedAtBeforeAttack,
+    },
+  ],
+  [
+    "[PostgREST] A still sees the completed session row and its three answers",
+    async () => {
+      const row = await rest(tokenA, `/practice_sessions?id=eq.${sessionId}`);
+      const answers = await rest(tokenA, `/session_answers?session_id=eq.${sessionId}`);
+      return { status: row.status, body: { row: row.body, answers: answers.body } };
+    },
+    {
+      status: 200,
+      body: (b) =>
+        b.row?.length === 1 && b.row[0].score === 2 && b.row[0].completed_at !== null && b.answers?.length === 3,
+    },
+  ],
+  [
+    "[PostgREST] A's open target session has no answers",
+    () => rest(tokenA, `/session_answers?session_id=eq.${targetSessionId}`),
+    { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
+  ],
+  [
+    "[app] A cannot complete the target session: no answer was stored by B's direct inserts",
+    () => userA.request(`${api}/${targetSessionId}/complete`, { method: "POST" }),
+    { status: 409, body: (b) => b?.missing === 2 },
+  ],
+  [
+    "[app] A's stats are unchanged after the direct attack",
+    async () => {
+      const stats = await userA.request(statsApi);
+      const now = JSON.stringify([...(stats.body ?? [])].sort((x, y) => x.romaji.localeCompare(y.romaji)));
+      return { status: stats.status, body: { same: now === statsBeforeAttack } };
+    },
+    { status: 200, body: (b) => b.same },
+  ],
   ["user B cannot read A's session (RLS)", () => userB.request(`${api}/${sessionId}`), { status: 404 }],
   [
     "user B cannot write answers to A's session (RLS)",
@@ -676,7 +829,7 @@ const steps = [
     () => userB.request(api),
     { status: 200, body: (b) => Array.isArray(b) && b.length === 0 },
   ],
-  // B owns one "ma" answer (control, created through PostgREST above); nothing of A may show up.
+  // B owns one "ma" answer (control, created through the app above); nothing of A may show up.
   [
     "user B sees only the own stats",
     () => userB.request(statsApi),
