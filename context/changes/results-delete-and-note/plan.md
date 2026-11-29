@@ -274,25 +274,25 @@ Existing sessions get `note = null`; no data conversion. Rollback of the code al
 
 #### Automated
 
-- [x] 1.1 Migration applies on a clean local database: `npx supabase db reset`
-- [x] 1.2 The check rejects a 101-character note and an empty string and accepts 100 characters and null (one-off `psql` statements against the local database)
+- [x] 1.1 Migration applies on a clean local database: `npx supabase db reset` — 76014cd
+- [x] 1.2 The check rejects a 101-character note and an empty string and accepts 100 characters and null (one-off `psql` statements against the local database) — 76014cd
 
 #### Manual
 
-- [x] 1.3 The policy list for `practice_sessions` shows select, insert, update and delete (all owner-only) and `session_answers` is unchanged
+- [x] 1.3 The policy list for `practice_sessions` shows select, insert, update and delete (all owner-only) and `session_answers` is unchanged — 76014cd
 
 ### Phase 2: Service and API
 
 #### Automated
 
-- [ ] 2.1 Unit tests pass: `npm test`
-- [ ] 2.2 Lint passes: `npm run lint`
-- [ ] 2.3 Type check passes: `npx astro check`
-- [ ] 2.4 Production build passes: `npm run build`
+- [x] 2.1 Unit tests pass: `npm test`
+- [x] 2.2 Lint passes: `npm run lint`
+- [x] 2.3 Type check passes: `npx astro check`
+- [x] 2.4 Production build passes: `npm run build`
 
 #### Manual
 
-- [ ] 2.5 With `npm run dev` signed in, `fetch` in the browser console: `PATCH` on an own session returns 200 with the note; `DELETE` returns 204 and `/results/<id>` then shows "Result not found"
+- [x] 2.5 With `npm run dev` signed in, `fetch` in the browser console: `PATCH` on an own session returns 200 with the note; `DELETE` returns 204 and `/results/<id>` then shows "Result not found"
 
 ### Phase 3: Results UI
 

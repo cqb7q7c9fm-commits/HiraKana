@@ -19,7 +19,10 @@ function result(
   mistakes: string[],
 ): SessionResult {
   const at = "2026-11-15T11:50:00Z";
-  return { session: { id: "fx", alphabet, direction, score, total, createdAt: at, completedAt: at }, mistakes };
+  return {
+    session: { id: "fx", alphabet, direction, score, total, createdAt: at, completedAt: at, note: null },
+    mistakes,
+  };
 }
 
 const imperfect = result("hiragana", "kana-to-romaji", 7, 10, ["shi", "tsu", "shi", "fu"]);

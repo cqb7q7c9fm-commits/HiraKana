@@ -52,6 +52,7 @@ export interface SessionRecord {
   score: number | null;
   createdAt: string;
   completedAt: string | null;
+  note: string | null;
 }
 
 /** A session with the romaji of wrongly answered characters, in question order. */

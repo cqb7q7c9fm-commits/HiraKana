@@ -19,6 +19,11 @@ export const saveAnswerSchema = z.object({
 
 export const sessionIdSchema = z.uuid();
 
+export const NOTE_MAX_LENGTH = 100;
+
+/** Trimmed note of at most 100 characters; an empty note is allowed and clears the stored one. */
+export const noteSchema = z.string().trim().max(NOTE_MAX_LENGTH);
+
 export type SaveAnswerInput = z.infer<typeof saveAnswerSchema>;
 
 interface SessionRow {
@@ -29,9 +34,10 @@ interface SessionRow {
   score: number | null;
   created_at: string;
   completed_at: string | null;
+  note: string | null;
 }
 
-const SESSION_COLUMNS = "id, alphabet, direction, total, score, created_at, completed_at";
+const SESSION_COLUMNS = "id, alphabet, direction, total, score, created_at, completed_at, note";
 
 interface AnswerRow {
   position: number;
@@ -48,6 +54,7 @@ function toSessionRecord(row: SessionRow): SessionRecord {
     score: row.score,
     createdAt: row.created_at,
     completedAt: row.completed_at,
+    note: row.note,
   };
 }
 
@@ -203,6 +210,39 @@ export async function listResults(supabase: SupabaseClient, userId: string, limi
     .limit(limit);
   if (error) throw new Error(`Failed to list sessions: ${error.message}`);
   return (data as SessionRow[]).map(toSessionRecord);
+}
+
+/** Deletes an owned session (its answers go with it by cascade); returns whether a row was deleted. */
+export async function deleteSession(supabase: SupabaseClient, userId: string, sessionId: string): Promise<boolean> {
+  if (!sessionIdSchema.safeParse(sessionId).success) return false;
+  const { data, error } = await supabase
+    .from("practice_sessions")
+    .delete()
+    .eq("id", sessionId)
+    .eq("user_id", userId)
+    .select("id");
+  if (error) throw new Error(`Failed to delete session: ${error.message}`);
+  return data.length > 0;
+}
+
+/** Stores the note (null when empty after trimming); returns the updated record, or null when no owned session matched. */
+export async function setNote(
+  supabase: SupabaseClient,
+  userId: string,
+  sessionId: string,
+  note: string,
+): Promise<SessionRecord | null> {
+  if (!sessionIdSchema.safeParse(sessionId).success) return null;
+  const trimmed = note.trim();
+  const { data, error } = await supabase
+    .from("practice_sessions")
+    .update({ note: trimmed === "" ? null : trimmed })
+    .eq("id", sessionId)
+    .eq("user_id", userId)
+    .select(SESSION_COLUMNS)
+    .maybeSingle();
+  if (error) throw new Error(`Failed to save note: ${error.message}`);
+  return data ? toSessionRecord(data) : null;
 }
 
 interface CharStatRow {
