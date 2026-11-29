@@ -1,7 +1,7 @@
 ---
 change_id: results-delete-and-note
 title: Delete a result and add a note to it
-status: implementing
+status: implemented
 created: 2026-11-29
 updated: 2026-11-29
 archived_at: null

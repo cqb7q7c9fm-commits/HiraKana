@@ -315,12 +315,12 @@ Existing sessions get `note = null`; no data conversion. Rollback of the code al
 
 #### Automated
 
-- [x] 4.1 Smoke passes with the new steps against the production preview and local database: `npm run smoke`
-- [x] 4.2 New e2e spec passes: `npx playwright test tests/e2e/results-delete-and-note.spec.ts`
-- [x] 4.3 Whole suite stays green: `npm test` and `npm run lint` and `npx astro check`
+- [x] 4.1 Smoke passes with the new steps against the production preview and local database: `npm run smoke` — a4de3ce
+- [x] 4.2 New e2e spec passes: `npx playwright test tests/e2e/results-delete-and-note.spec.ts` — a4de3ce
+- [x] 4.3 Whole suite stays green: `npm test` and `npm run lint` and `npx astro check` — a4de3ce
 
 #### Manual
 
-- [x] 4.4 After deleting a result with mistakes in the app, `/hot-5` and `/mastery` no longer reflect that session
-- [x] 4.5 Migration applied to the hosted database before the deploy; `smoke:prod` passes after `npm run deploy`
-- [x] 4.6 One real note and one real delete on production, as the owner
+- [x] 4.4 After deleting a result with mistakes in the app, `/hot-5` and `/mastery` no longer reflect that session — a4de3ce
+- [x] 4.5 Migration applied to the hosted database before the deploy; `smoke:prod` passes after `npm run deploy` — a4de3ce
+- [x] 4.6 One real note and one real delete on production, as the owner — a4de3ce
