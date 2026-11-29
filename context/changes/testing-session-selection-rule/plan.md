@@ -211,24 +211,24 @@ None. `check:session` stays and runs alongside.
 
 #### Automated
 
-- [x] 2.1 Session tests pass: `npm test -- session`
-- [x] 2.2 Breaking the repeat cap (for example raising `MAX_REPEATS` to 4) makes them fail, then is restored
-- [x] 2.3 Disabling the error weighting (for example `weightOf` returning 1) makes them fail, then is restored
-- [x] 2.4 Lint passes: `npm run lint`
+- [x] 2.1 Session tests pass: `npm test -- session` — 7c3f31f
+- [x] 2.2 Breaking the repeat cap (for example raising `MAX_REPEATS` to 4) makes them fail, then is restored — 7c3f31f
+- [x] 2.3 Disabling the error weighting (for example `weightOf` returning 1) makes them fail, then is restored — 7c3f31f
+- [x] 2.4 Lint passes: `npm run lint` — 7c3f31f
 
 #### Manual
 
-- [x] 2.5 Review the generated histories and margins for realism
+- [x] 2.5 Review the generated histories and margins for realism — 7c3f31f
 
 ### Phase 3: Stats attribution and Hot 5 tests (risk #5)
 
 #### Automated
 
-- [ ] 3.1 Stats tests pass: `npm test -- hot-five mastery`
-- [ ] 3.2 Reversing Hot 5 sort order makes them fail, then is restored
-- [ ] 3.3 Changing a strength threshold by one percentage point makes them fail, then is restored
-- [ ] 3.4 Full suite, lint and typecheck pass: `npm test && npm run lint && npx astro check`
+- [x] 3.1 Stats tests pass: `npm test -- hot-five mastery`
+- [x] 3.2 Reversing Hot 5 sort order makes them fail, then is restored
+- [x] 3.3 Changing a strength threshold by one percentage point makes them fail, then is restored
+- [x] 3.4 Full suite, lint and typecheck pass: `npm test && npm run lint && npx astro check`
 
 #### Manual
 
-- [ ] 3.5 Review that no test copies a formula or fixture from the implementation
+- [x] 3.5 Review that no test copies a formula or fixture from the implementation
