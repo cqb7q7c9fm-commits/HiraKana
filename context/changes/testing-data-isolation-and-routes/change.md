@@ -1,7 +1,7 @@
 ---
 change_id: testing-data-isolation-and-routes
 title: HTTP integration proof of data isolation, route protection and stat aggregation
-status: new
+status: preparing
 created: 2026-11-29
 updated: 2026-11-29
 archived_at: null
