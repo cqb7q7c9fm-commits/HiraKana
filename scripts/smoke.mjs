@@ -74,13 +74,50 @@ const steps = [
   ["signup page renders for anonymous user", () => request("/auth/signup"), { status: 200 }],
   [
     "signup creates account",
-    () => request("/api/auth/signup", { method: "POST", form: { email: emailA, password } }),
+    () => request("/api/auth/signup", { method: "POST", form: { email: emailA, password, confirmPassword: password } }),
     { status: 302, location: "/auth/confirm-email" },
+  ],
+  [
+    "signin rejects an empty email",
+    () => anon.request("/api/auth/signin", { method: "POST", form: { email: "", password: "x" } }),
+    { status: 302, location: "/auth/signin?error=invalid_email" },
+  ],
+  [
+    "signin rejects an empty password",
+    () => anon.request("/api/auth/signin", { method: "POST", form: { email: emailA, password: "" } }),
+    { status: 302, location: "/auth/signin?error=password_required" },
+  ],
+  [
+    "signup rejects a short password",
+    () =>
+      anon.request("/api/auth/signup", {
+        method: "POST",
+        form: { email: emailA, password: "abc", confirmPassword: "abc" },
+      }),
+    { status: 302, location: "/auth/signup?error=password_too_short" },
+  ],
+  [
+    "signup rejects mismatching passwords",
+    () =>
+      anon.request("/api/auth/signup", {
+        method: "POST",
+        form: { email: emailA, password, confirmPassword: `${password}x` },
+      }),
+    { status: 302, location: "/auth/signup?error=passwords_mismatch" },
+  ],
+  [
+    "signup rejects an already registered email",
+    () =>
+      anon.request("/api/auth/signup", {
+        method: "POST",
+        form: { email: emailA, password, confirmPassword: password },
+      }),
+    { status: 302, location: "/auth/signup?error=user_already_exists" },
   ],
   [
     "signin rejects wrong password",
     () => request("/api/auth/signin", { method: "POST", form: { email: emailA, password: "wrong" } }),
-    { status: 302, location: "/auth/signin?error=" },
+    { status: 302, location: "/auth/signin?error=invalid_credentials" },
   ],
   [
     "signin accepts correct password",
@@ -251,7 +288,11 @@ const steps = [
   ],
   [
     "user B signup creates account",
-    () => userB.request("/api/auth/signup", { method: "POST", form: { email: emailB, password } }),
+    () =>
+      userB.request("/api/auth/signup", {
+        method: "POST",
+        form: { email: emailB, password, confirmPassword: password },
+      }),
     { status: 302, location: "/auth/confirm-email" },
   ],
   [

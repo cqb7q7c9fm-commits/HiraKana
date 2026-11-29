@@ -222,27 +222,27 @@ The `?error=` contract changes from free text to codes. Old bookmarked links wit
 
 #### Automated
 
-- [x] 1.1 `src/lib/auth.ts` exports the schemas, error codes, `mapSupabaseError` and `authErrorMessage`
-- [x] 1.2 The forms import the shared constants and no longer define them
-- [x] 1.3 No zod in the client chunks of the auth forms
-- [x] 1.4 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 1.1 `src/lib/auth.ts` exports the schemas, error codes, `mapSupabaseError` and `authErrorMessage` — f01d215
+- [x] 1.2 The forms import the shared constants and no longer define them — f01d215
+- [x] 1.3 No zod in the client chunks of the auth forms — f01d215
+- [x] 1.4 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`) — f01d215
 
 #### Manual
 
-- [x] 1.5 Sign-up hint and field errors, and sign-in field errors, behave as before
+- [x] 1.5 Sign-up hint and field errors, and sign-in field errors, behave as before — f01d215
 
 ### Phase 2: API routes
 
 #### Automated
 
-- [ ] 2.1 No `as string` casts left and `prerender = false` present in all three auth routes
-- [ ] 2.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
-- [ ] 2.3 `npm run smoke` passes with the new redirect steps and updated sign-up posts
+- [x] 2.1 No `as string` casts left and `prerender = false` present in all three auth routes
+- [x] 2.2 Linting, types and build pass (`npm run lint`, `npx astro check`, `npm run build`)
+- [x] 2.3 `npm run smoke` passes with the new redirect steps and updated sign-up posts
 
 #### Manual
 
-- [ ] 2.4 With JavaScript disabled, an empty sign-in submit lands on `/auth/signin?error=invalid_email`
-- [ ] 2.5 A real sign-up reaches `/auth/confirm-email` and signing in still reaches `/`
+- [x] 2.4 With JavaScript disabled, an empty sign-in submit lands on `/auth/signin?error=invalid_email`
+- [x] 2.5 A real sign-up reaches `/auth/confirm-email` and signing in still reaches `/`
 
 ### Phase 3: Pages and rule
 
