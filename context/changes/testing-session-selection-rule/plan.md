@@ -198,27 +198,27 @@ None. `check:session` stays and runs alongside.
 
 #### Automated
 
-- [x] 1.1 Vitest installed and `npm test` passes: `npm test`
-- [x] 1.2 CI workflow runs the unit step: `grep -n "npm test" .github/workflows/ci.yml`
-- [x] 1.3 Lint and typecheck pass: `npm run lint && npx astro check`
-- [x] 1.4 Production build still passes: `npm run build`
+- [x] 1.1 Vitest installed and `npm test` passes: `npm test` — 209d505
+- [x] 1.2 CI workflow runs the unit step: `grep -n "npm test" .github/workflows/ci.yml` — 209d505
+- [x] 1.3 Lint and typecheck pass: `npm run lint && npx astro check` — 209d505
+- [x] 1.4 Production build still passes: `npm run build` — 209d505
 
 #### Manual
 
-- [x] 1.5 A deliberately failing test makes `npm test` exit non-zero (then removed)
+- [x] 1.5 A deliberately failing test makes `npm test` exit non-zero (then removed) — 209d505
 
 ### Phase 2: Session rule tests (risk #2)
 
 #### Automated
 
-- [ ] 2.1 Session tests pass: `npm test -- session`
-- [ ] 2.2 Breaking the repeat cap (for example raising `MAX_REPEATS` to 4) makes them fail, then is restored
-- [ ] 2.3 Disabling the error weighting (for example `weightOf` returning 1) makes them fail, then is restored
-- [ ] 2.4 Lint passes: `npm run lint`
+- [x] 2.1 Session tests pass: `npm test -- session`
+- [x] 2.2 Breaking the repeat cap (for example raising `MAX_REPEATS` to 4) makes them fail, then is restored
+- [x] 2.3 Disabling the error weighting (for example `weightOf` returning 1) makes them fail, then is restored
+- [x] 2.4 Lint passes: `npm run lint`
 
 #### Manual
 
-- [ ] 2.5 Review the generated histories and margins for realism
+- [x] 2.5 Review the generated histories and margins for realism
 
 ### Phase 3: Stats attribution and Hot 5 tests (risk #5)
 
