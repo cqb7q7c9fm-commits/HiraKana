@@ -194,6 +194,13 @@ Deleting `template.png` removes 1,27 MB from the repo checkout and the Worker's 
 - Topbar consumers: `src/components/Welcome.astro:23`, `src/pages/dev/kitchen-sink-landing.astro:89-91`
 - E2E dependency: `tests/e2e/auth.setup.ts:25`
 
+## Implementation Notes
+
+Deviations from the plan, approved during implementation (added by the implementation review, F1):
+
+- **Phase 1, change 5 (favicon)**: the user supplied their own logo set before implementation started: `public/favicon.png` (64×64, "あア"), `public/apple-touch-icon.png` (180×180), `logo.png` (512×512) and `logo.svg`. No `favicon.svg` was drawn and `favicon.png` was kept. `Layout.astro` links `favicon.png` (`sizes="64x64"`) and `apple-touch-icon.png`; the README header shows `logo.png`. After the review (F2), `logo.png` and `logo.svg` moved from `public/` to `docs/`, because nothing in the app uses them. Progress 1.2 was checked as: `template.png` gone, `favicon.png` and `apple-touch-icon.png` present. Progress 1.6 was checked against the "あア" icon. Commit 24b3022.
+- **Phase 2, change 2 (kitchen sink)**: the fixture email was lengthened to `a.very.long.address.for.testing.truncation@subdomain.example.com` (the planned example fitted at 390 px, so no ellipsis showed), and the Topbar card got `min-w-0`, because as a grid item it otherwise grew with the email instead of truncating it. The real landing needs neither: there the Topbar sits in a plain block. Commit f88818b.
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.

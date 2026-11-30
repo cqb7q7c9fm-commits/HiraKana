@@ -1,4 +1,4 @@
-<img src="./public/logo.png" alt="HiraKana logo" width="96" height="96" />
+<img src="./docs/logo.png" alt="HiraKana logo" width="96" height="96" />
 
 # HiraKana
 
