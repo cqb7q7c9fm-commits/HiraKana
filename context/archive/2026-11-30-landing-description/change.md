@@ -1,10 +1,10 @@
 ---
 change_id: landing-description
 title: Strona startowa z opisem aplikacji HiraKana zamiast treści startera
-status: impl_reviewed
+status: archived
 created: 2026-11-30
 updated: 2026-11-30
-archived_at: null
+archived_at: 2026-11-30T17:48:23Z
 ---
 
 ## Notes
