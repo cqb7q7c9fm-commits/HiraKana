@@ -1,8 +1,8 @@
-# 10x Astro Starter
+<img src="./public/logo.png" alt="HiraKana logo" width="96" height="96" />
 
-![](./public/template.png)
+# HiraKana
 
-A modern, opinionated starter template for building fast, accessible web applications.
+Learn hiragana and katakana by recognition: see a character, pick its romaji, or the other way round. Characters you get wrong come back more often, and every session is saved to your account so you can follow your mastery of each group, your five hardest characters and your past results.
 
 ## Tech Stack
 
@@ -23,8 +23,8 @@ A modern, opinionated starter template for building fast, accessible web applica
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/przeprogramowani/10x-astro-starter.git
-cd 10x-astro-starter
+git clone https://github.com/cqb7q7c9fm-commits/HiraKana.git
+cd HiraKana
 ```
 
 2. Install dependencies:
@@ -186,7 +186,7 @@ BASE_URL=http://localhost:4321 npm run smoke
 
 It needs a reachable Supabase instance (local or cloud) with email confirmation disabled.
 
-> **Note:** this script exists primarily to guard the development of the starter itself — it is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for a real test suite. Once you build your own product on top of this starter, add proper tests (unit, integration, end-to-end) suited to your application.
+> **Note:** this script is a fast sanity check that dependency upgrades did not break the build, the Cloudflare adapter or the Supabase auth flow. It is **not** a substitute for the real tests: the Vitest suite (`npm test`) and the Playwright e2e suite.
 
 ## CI
 
