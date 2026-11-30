@@ -214,13 +214,13 @@ None.
 
 #### Automated
 
-- [x] 2.1 `npm run check:ui` passes
-- [x] 2.2 `npm run lint` passes
-- [x] 2.3 `npm run build` passes
-- [x] 2.4 Playwright e2e suite passes (`auth.setup.ts` still finds exactly one "Dashboard" link on `/`)
+- [x] 2.1 `npm run check:ui` passes — 688463c
+- [x] 2.2 `npm run lint` passes — 688463c
+- [x] 2.3 `npm run build` passes — 688463c
+- [x] 2.4 Playwright e2e suite passes (`auth.setup.ts` still finds exactly one "Dashboard" link on `/`) — 688463c
 
 #### Manual
 
-- [x] 2.5 `/dev/kitchen-sink-landing` shows both CTA variants and the new card text
-- [x] 2.6 Screenshots saved in `context/changes/landing-description/screens/`; at 390 px the hero and cards do not overflow horizontally
-- [x] 2.7 Text is readable on the cosmic background (contrast as in the previous landing screenshots)
+- [x] 2.5 `/dev/kitchen-sink-landing` shows both CTA variants and the new card text — 688463c
+- [x] 2.6 Screenshots saved in `context/changes/landing-description/screens/`; at 390 px the hero and cards do not overflow horizontally — 688463c
+- [x] 2.7 Text is readable on the cosmic background (contrast as in the previous landing screenshots) — 688463c
