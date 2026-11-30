@@ -196,31 +196,31 @@ None.
 
 #### Automated
 
-- [x] 1.1 `grep -rn "Astro Starter" src` returns no matches
-- [x] 1.2 `npm run lint` passes
-- [x] 1.3 `npx astro check` passes
-- [x] 1.4 `npm run check:ui` passes
-- [x] 1.5 `npm test` passes
-- [x] 1.6 `npm run build` passes
-- [x] 1.7 `npm run smoke` passes against the preview with local Supabase, including both home steps
+- [x] 1.1 `grep -rn "Astro Starter" src` returns no matches — a9ae723
+- [x] 1.2 `npm run lint` passes — a9ae723
+- [x] 1.3 `npx astro check` passes — a9ae723
+- [x] 1.4 `npm run check:ui` passes — a9ae723
+- [x] 1.5 `npm test` passes — a9ae723
+- [x] 1.6 `npm run build` passes — a9ae723
+- [x] 1.7 `npm run smoke` passes against the preview with local Supabase, including both home steps — a9ae723
 
 #### Manual
 
-- [x] 1.8 Signed out, `/` shows the HiraKana hero, three cards and Sign in / Sign up
-- [x] 1.9 Signed in, `/` shows the same text with Start practice and View progress, and both links open the right pages
-- [x] 1.10 The browser tab on `/` reads "HiraKana"
+- [x] 1.8 Signed out, `/` shows the HiraKana hero, three cards and Sign in / Sign up — a9ae723
+- [x] 1.9 Signed in, `/` shows the same text with Start practice and View progress, and both links open the right pages — a9ae723
+- [x] 1.10 The browser tab on `/` reads "HiraKana" — a9ae723
 
 ### Phase 2: Kitchen sink and visual proof
 
 #### Automated
 
-- [ ] 2.1 `npm run check:ui` passes
-- [ ] 2.2 `npm run lint` passes
-- [ ] 2.3 `npm run build` passes
-- [ ] 2.4 Playwright e2e suite passes (`auth.setup.ts` still finds exactly one "Dashboard" link on `/`)
+- [x] 2.1 `npm run check:ui` passes
+- [x] 2.2 `npm run lint` passes
+- [x] 2.3 `npm run build` passes
+- [x] 2.4 Playwright e2e suite passes (`auth.setup.ts` still finds exactly one "Dashboard" link on `/`)
 
 #### Manual
 
-- [ ] 2.5 `/dev/kitchen-sink-landing` shows both CTA variants and the new card text
-- [ ] 2.6 Screenshots saved in `context/changes/landing-description/screens/`; at 390 px the hero and cards do not overflow horizontally
-- [ ] 2.7 Text is readable on the cosmic background (contrast as in the previous landing screenshots)
+- [x] 2.5 `/dev/kitchen-sink-landing` shows both CTA variants and the new card text
+- [x] 2.6 Screenshots saved in `context/changes/landing-description/screens/`; at 390 px the hero and cards do not overflow horizontally
+- [x] 2.7 Text is readable on the cosmic background (contrast as in the previous landing screenshots)
