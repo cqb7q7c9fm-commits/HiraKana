@@ -202,31 +202,31 @@ Deleting `template.png` removes 1,27 MB from the repo checkout and the Worker's 
 
 #### Automated
 
-- [x] 1.1 No starter references remain: `grep -rniE "10x-astro-starter|astro starter|starter" README.md package.json package-lock.json src public` returns nothing
-- [x] 1.2 `public/template.png` and `public/favicon.png` no longer exist and `public/favicon.svg` exists
-- [x] 1.3 Lockfile is consistent: `npm ci` succeeds
-- [x] 1.4 `npm run lint`, `npx astro check` and `npm test` pass
-- [x] 1.5 `npm run build` succeeds
+- [x] 1.1 No starter references remain: `grep -rniE "10x-astro-starter|astro starter|starter" README.md package.json package-lock.json src public` returns nothing — 24b3022
+- [x] 1.2 `public/template.png` and `public/favicon.png` no longer exist and `public/favicon.svg` exists — 24b3022
+- [x] 1.3 Lockfile is consistent: `npm ci` succeeds — 24b3022
+- [x] 1.4 `npm run lint`, `npx astro check` and `npm test` pass — 24b3022
+- [x] 1.5 `npm run build` succeeds — 24b3022
 
 #### Manual
 
-- [x] 1.6 The browser tab on `npm run dev` shows the "あ" icon, legible at tab size
-- [x] 1.7 README renders on GitHub (or a Markdown preview) with the HiraKana title, no broken image and working clone URL
-- [x] 1.8 With `SUPABASE_URL` unset, the banner link opens the HiraKana README at "Supabase Configuration"
+- [x] 1.6 The browser tab on `npm run dev` shows the "あ" icon, legible at tab size — 24b3022
+- [x] 1.7 README renders on GitHub (or a Markdown preview) with the HiraKana title, no broken image and working clone URL — 24b3022
+- [x] 1.8 With `SUPABASE_URL` unset, the banner link opens the HiraKana README at "Supabase Configuration" — 24b3022
 
 ### Phase 2: Topbar on mobile
 
 #### Automated
 
-- [ ] 2.1 `npm run check:ui` passes
-- [ ] 2.2 `npm run lint` and `npx astro check` pass
-- [ ] 2.3 `npm run build` succeeds
-- [ ] 2.4 E2E suite passes, including `auth.setup` ("Dashboard" link visible after sign-in): `npx playwright test` against a local Supabase
+- [x] 2.1 `npm run check:ui` passes
+- [x] 2.2 `npm run lint` and `npx astro check` pass
+- [x] 2.3 `npm run build` succeeds
+- [x] 2.4 E2E suite passes, including `auth.setup` ("Dashboard" link visible after sign-in): `npx playwright test` against a local Supabase
 
 #### Manual
 
-- [ ] 2.5 At 390 px, signed in on `/`: email on row one (ellipsis for the long fixture in the kitchen sink), Dashboard, Practice, Results and Sign out on row two, nothing clipped and no horizontal scroll
-- [ ] 2.6 At 1280 px the signed-in and signed-out Topbar look as before
-- [ ] 2.7 Sign out from the 390 px layout works and returns to `/` signed out
-- [ ] 2.8 Keyboard focus ring visible on all four controls at 390 px
-- [ ] 2.9 Screenshots saved under `context/changes/starter-leftovers/screens/`
+- [x] 2.5 At 390 px, signed in on `/`: email on row one (ellipsis for the long fixture in the kitchen sink), Dashboard, Practice, Results and Sign out on row two, nothing clipped and no horizontal scroll
+- [x] 2.6 At 1280 px the signed-in and signed-out Topbar look as before
+- [x] 2.7 Sign out from the 390 px layout works and returns to `/` signed out
+- [x] 2.8 Keyboard focus ring visible on all four controls at 390 px
+- [x] 2.9 Screenshots saved under `context/changes/starter-leftovers/screens/`

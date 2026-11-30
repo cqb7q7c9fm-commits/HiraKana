@@ -16,7 +16,7 @@ if (import.meta.env.PROD) {
 const states = [
   {
     state: "default",
-    how: "Shown: Topbar signed out and signed in, the three Banner variants, and the real Welcome landing for a guest (Sign in / Sign up) and a signed-in user (Start practice / View progress), built only from tokens and ui/ components.",
+    how: "Shown: Topbar signed out and signed in, the three Banner variants, and the real Welcome landing for a guest (Sign in / Sign up) and a signed-in user (Start practice / View progress), built only from tokens and ui/ components. Below sm the signed-in Topbar is two rows: the email (cut with an ellipsis when long, see the long-email fixture) and then Dashboard / Practice / Results / Sign out. Evidence: screens/topbar-after-signedin-mobile.png.",
     status: "shown",
   },
   {
@@ -84,11 +84,13 @@ const states = [
     </Card>
 
     <div class="grid w-full max-w-5xl gap-6 md:grid-cols-2">
-      <Card className="gap-0 p-6 backdrop-blur-xl">
+      <Card className="min-w-0 gap-0 p-6 backdrop-blur-xl">
         <p class="text-muted-foreground mb-4 text-xs">Topbar signed out</p>
         <Topbar user={null} />
         <p class="text-muted-foreground mb-4 text-xs">Topbar signed in</p>
         <Topbar user={{ email: "demo@example.com" }} />
+        <p class="text-muted-foreground mb-4 text-xs">Topbar signed in, long email</p>
+        <Topbar user={{ email: "a.very.long.address.for.testing.truncation@subdomain.example.com" }} />
       </Card>
 
       <Card className="gap-0 p-6 backdrop-blur-xl">
