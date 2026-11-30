@@ -148,7 +148,15 @@ const steps = [
     }),
     { status: 200, body: (b) => b.ok },
   ],
-  ["home renders", () => request("/"), { status: 200 }],
+  [
+    "home renders the HiraKana description",
+    () => request("/"),
+    {
+      status: 200,
+      text: (html) =>
+        html.includes("HiraKana") && html.includes('href="/auth/signup"') && !html.includes("Astro Starter"),
+    },
+  ],
   // One anonymous step per protected route, per sub-path and for a result id, generated from the shared route list.
   ...[...PROTECTED_ROUTES, ...PROTECTED_ROUTES.map((route) => `${route}/x`), `/results/${unknownId}`].map((path) => [
     `${path} redirects anonymous user`,
@@ -248,6 +256,11 @@ const steps = [
     "signin page redirects signed-in user to dashboard",
     () => request("/auth/signin"),
     { status: 302, location: "/dashboard" },
+  ],
+  [
+    "home shows signed-in actions",
+    () => request("/"),
+    { status: 200, text: (html) => html.includes("Start practice") && !html.includes('href="/auth/signin"') },
   ],
   [
     "signup page redirects signed-in user to dashboard",
