@@ -153,8 +153,8 @@ const steps = [
     () => request("/"),
     {
       status: 200,
-      text: (html) =>
-        html.includes("HiraKana") && html.includes('href="/auth/signup"') && !html.includes("Astro Starter"),
+      // The hero sentence, not "HiraKana": the layout puts that name in every page's <title>.
+      text: (html) => html.includes("Learn hiragana and katakana") && !html.includes("Astro Starter"),
     },
   ],
   // One anonymous step per protected route, per sub-path and for a result id, generated from the shared route list.

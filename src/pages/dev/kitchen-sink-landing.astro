@@ -3,6 +3,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Topbar from "@/components/Topbar.astro";
 import Banner from "@/components/Banner.astro";
+import Welcome from "@/components/Welcome.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -15,7 +16,7 @@ if (import.meta.env.PROD) {
 const states = [
   {
     state: "default",
-    how: "Shown: Topbar signed out and signed in, the three Banner variants, the landing CTAs for a guest (Sign in / Sign up) and a signed-in user (Start practice / View progress) and a feature card, built only from tokens and ui/ components.",
+    how: "Shown: Topbar signed out and signed in, the three Banner variants, and the real Welcome landing for a guest (Sign in / Sign up) and a signed-in user (Start practice / View progress), built only from tokens and ui/ components.",
     status: "shown",
   },
   {
@@ -104,36 +105,21 @@ const states = [
           </Banner>
         </div>
       </Card>
-
-      <Card className="gap-0 p-6 backdrop-blur-xl">
-        <p class="text-muted-foreground mb-4 text-xs">Landing CTAs, signed out</p>
-        <div class="flex flex-wrap gap-3">
-          <a href="/auth/signin" class:list={buttonVariants({ size: "lg" })}>
-            Sign in
-          </a>
-          <a href="/auth/signup" class:list={buttonVariants({ variant: "outline", size: "lg" })}>
-            Sign up
-          </a>
-        </div>
-        <p class="text-muted-foreground mt-6 mb-4 text-xs">Landing CTAs, signed in</p>
-        <div class="flex flex-wrap gap-3">
-          <a href="/practice" class:list={buttonVariants({ size: "lg" })}>
-            Start practice
-          </a>
-          <a href="/dashboard" class:list={buttonVariants({ variant: "outline", size: "lg" })}>
-            View progress
-          </a>
-        </div>
-      </Card>
-
-      <Card className="gap-0 p-6 backdrop-blur-xl">
-        <p class="text-muted-foreground mb-4 text-xs">Feature card (simplified)</p>
-        <h3 class="text-foreground mb-2 text-lg font-semibold">Mistakes come back</h3>
-        <p class="text-muted-foreground mt-2 text-sm">
-          Characters you get wrong return more often in your next sessions, so practice goes where you need it most.
-        </p>
-      </Card>
     </div>
+
+    <section class="w-full max-w-5xl">
+      <p class="text-muted-foreground mb-2 text-xs">Landing, signed out (the real Welcome on a fixture)</p>
+      <div class="border-border overflow-hidden rounded-xl border">
+        <Welcome user={null} />
+      </div>
+    </section>
+
+    <section class="w-full max-w-5xl">
+      <p class="text-muted-foreground mb-2 text-xs">Landing, signed in (the real Welcome on a fixture)</p>
+      <div class="border-border overflow-hidden rounded-xl border">
+        <Welcome user={{ email: "demo@example.com" }} />
+      </div>
+    </section>
 
     <a href="/" class:list={buttonVariants({ variant: "outline" })}>
       Open the full landing
