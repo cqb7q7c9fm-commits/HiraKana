@@ -11,7 +11,7 @@ target_scale:
   data_volume: # TODO: target_scale.data_volume — see Open Questions
 timeline_budget:
   mvp_weeks: 3
-  hard_deadline: 2026-12-05
+  hard_deadline: 2027-01-10
   after_hours_only: true
 ---
 
